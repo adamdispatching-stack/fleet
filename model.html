@@ -333,6 +333,7 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
 <script src="vendor/three/BufferGeometryUtils.js"></script>
 <script src="course/model-kb.js"></script>
 <script src="course/model-more.js"></script>
+<script src="course/model-shapes.js"></script>
 <script>
 (function(){
 const stage=document.getElementById('stage'), panel=document.getElementById('panel');
@@ -1318,9 +1319,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 /* ================= Three.js scene ================= */
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){document.getElementById('err').hidden=false;return;}
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 stage.prepend(renderer.domElement);
 const scene=new THREE.Scene();
 if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;pm.dispose();}
@@ -1364,8 +1365,15 @@ M.fins=mat('#8F9AA5',{roughness:.5,metalness:.6});M.fins.map=finTex;M.core.map=f
 const treadTex=stripes(64,256,(g,w,h)=>{g.fillStyle='#aaa';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(0,h*.36,w,h*.28);g.fillStyle='#000';[.41,.5,.59].forEach(y=>g.fillRect(0,h*y-3,w,6));g.lineWidth=7;g.strokeStyle='#000';[[.36,.41],[.41,.5],[.5,.59],[.59,.64]].forEach(([a,b],i)=>{g.beginPath();g.moveTo(i%2?10:40,h*a);g.lineTo(i%2?30:20,h*b);g.stroke();});g.fillStyle='#666';for(const y of [.2,.8])g.fillRect(0,h*y,w,4);},44,1);
 M.tire=mat('#17181A',{roughness:.93,side:THREE.DoubleSide});M.tire.bumpMap=treadTex;M.tire.bumpScale=.012;
 M.drumside=M.iron.clone();M.drumside.side=THREE.DoubleSide;M.shell=M.engine2.clone();M.shell.side=THREE.DoubleSide;
+/* cast-metal grain: tiny bumps worked out from the position on the part, so no picture files are needed */
+function grain(m){const g=m.userData.grain;if(!g)return;m.onBeforeCompile=sh=>{sh.uniforms.uGrain={value:g};
+  sh.vertexShader='varying vec3 vGP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGP=position;');
+  sh.fragmentShader='varying vec3 vGP;uniform float uGrain;\nfloat gh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat gn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(gh(i),gh(i+vec3(1,0,0)),f.x),mix(gh(i+vec3(0,1,0)),gh(i+vec3(1,1,0)),f.x),f.y),mix(mix(gh(i+vec3(0,0,1)),gh(i+vec3(1,0,1)),f.x),mix(gh(i+vec3(0,1,1)),gh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'
+   +sh.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat gb=gn(vGP*22.)*.65+gn(vGP*70.)*.35;roughnessFactor=clamp(roughnessFactor+(gb-.5)*.3*uGrain,.05,1.);diffuseColor.rgb*=1.+(gb-.5)*.22*uGrain;')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float fw=length(fwidth(vGP))*190.;float k=uGrain*.34*(1.-smoothstep(.4,1.6,fw));if(k>.005){vec3 q=vGP*190.;float n0=gn(q);vec3 gd=vec3(gn(q+vec3(.6,0,0))-n0,gn(q+vec3(0,.6,0))-n0,gn(q+vec3(0,0,.6))-n0);normal=normalize(normal-k*(normalMatrix*gd));}}');
+  if(!/uniform mat3 normalMatrix/.test(sh.fragmentShader))sh.fragmentShader='uniform mat3 normalMatrix;\n'+sh.fragmentShader;sh.uniforms.normalMatrix=sh.uniforms.normalMatrix||{value:new THREE.Matrix3()};};}
 function add(id,geo,m,pos,rot,parent){
-  const mesh=new THREE.Mesh(geo,m.clone());
+  const mesh=new THREE.Mesh(geo,m.clone());grain(mesh.material);
   mesh.material.userData.base=m.transparent?m.opacity:1;
   if(pos)mesh.position.set(pos[0],pos[1],pos[2]);
   if(rot)mesh.rotation.set(rot[0],rot[1],rot[2]);
@@ -1423,6 +1431,7 @@ function wheel(id,x,z,w,mode){ // mode: 'steer' | 'dualOuter' | 'dualInner'
   add('rims',discGeo,M.rimface,[0,0,dz],null,g);
   {const len=Math.abs(dz-edge),mid=(dz+edge)/2;const cone=add('rims',new THREE.CylinderGeometry(.27,.288,len,48,1,true),M.rimface,[0,0,mid],[Math.sign(dz-edge)*PI/2,0,0],g);}
   if(mode==='dualInner')return;
+  cz('hubs',.168,.016,[0,0,dz-out*.02],M.satin,g,40);
   const face=dz+out*.012; // outer surface of the disc
   // hub body through the center bore
   const hubLen=mode==='steer'?.05:Math.abs((out*(h-.035))-face);
@@ -1643,7 +1652,7 @@ const wiperArms=[];
 /* ---------- body ---------- */
 const hoodShape=shapeOf(s=>{s.moveTo(1.5,1.18);s.lineTo(1.98,1.0);s.lineTo(2.043,.70);
   s.absarc(2.7,.52,.68,PI*.915,PI*.085,true);s.lineTo(3.64,.70);s.lineTo(3.72,1.0);s.lineTo(3.74,1.66);
-  s.quadraticCurveTo(3.74,1.93,3.45,1.96);s.quadraticCurveTo(2.4,2.15,1.5,2.3);s.lineTo(1.5,1.18);});
+  s.quadraticCurveTo(3.74,1.93,3.45,1.96);s.quadraticCurveTo(2.4,2.37,1.5,2.3);s.lineTo(1.5,1.18);});
 const hoodMesh=extrudeShape('hood',hoodShape,2.3,M.body,{bevelThickness:.07,bevelSize:.07,bevelSegments:4,curveSegments:28},0,v=>{
   const t=clamp((v.x-1.5)/2.25);v.z*=1-0.085*Math.pow(t,1.6);const u=clamp((v.y-1.72)/.62);v.z*=1-0.15*u*u;});
 function dropTris(mesh,test){const g=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry,p=g.attributes.position,keep=[];const a=new V(),b=new V(),c=new V(),n=new V(),e=new V();
@@ -1971,6 +1980,7 @@ function steerTick(t,dt){let s=0,g=false;
   ST.diaph.position.x=.212-sv;ST.plate.position.x=.205-sv;ST.coil.scale.x=(.2-sv)-.105;ST.mark.position.set(.1-sv,0,0);ST.gauge.visible=g;}
 const brk={s:0,park:0,cage:0};
 
+if(window.MODEL_SHAPES){try{window.MODEL_SHAPES({THREE,PARTS,M,mat,add,truck,fanG,pickables,cyls,BK,DF,DK,dch,stackPath});}catch(e){console.error('part shapes: '+e.message);}}
 scene.updateMatrixWorld(true);
 document.getElementById('meta').textContent=`6×4 sleeper tractor · DD15 / DT12 · ${Object.keys(PARTS).length} parts · ${FLOWS.length} flows`;
 const partBox=id=>{const b=new THREE.Box3();PARTS[id].meshes.forEach(m=>b.expandByObject(m));return b;};
@@ -2039,15 +2049,19 @@ const trailerShown=()=>S.flow==='couple'||!!(S.hl&&S.hl.on.has('kingpin'))||['ki
 const cutVisible=()=>!!(S.cut||(S.hl&&[...S.hl.on].some(x=>PARTS[x]&&PARTS[x].s==='brake'))||S.flow==='brake'||S.flow==='steerch'||S.flow==='disc'||(S.sel&&PARTS[S.sel].s==='brake'));
 /* ---------- selection outline + see-through glow ---------- */
 const selOutlineMat=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.BackSide,toneMapped:false});
-selOutlineMat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed = vec3( position ) + normalize( normal ) * 0.018;');};
-const selGhostMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3,depthTest:false,depthWrite:false,toneMapped:false});
+selOutlineMat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed = vec3( position ) + normalize( normal ) * 0.009;');};
+const selGhostMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.3,depthFunc:THREE.GreaterDepth,depthWrite:false,toneMapped:false});
+Object.assign(selGhostMat,{stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc});
+let selT=0;
 let selFX=[],selFXid=null;
 function updateSelFX(){const id=S.sel&&PARTS[S.sel]&&PARTS[S.sel].meshes[0]&&PARTS[S.sel].meshes[0].visible?S.sel:null;
   selOutlineMat.color.copy(accent);selGhostMat.color.copy(accent);
-  if(id===selFXid)return;selFX.forEach(o=>o.parent&&o.parent.remove(o));selFX=[];selFXid=id;if(!id)return;
-  PARTS[id].meshes.forEach(m=>{const ol=new THREE.Mesh(m.geometry,selOutlineMat);ol.renderOrder=-1;ol.raycast=()=>{};
+  const want=id&&!S.solo?id:null;if(want===selFXid)return;selFX.forEach(o=>o.parent&&o.parent.remove(o));selFX=[];if(selFXid)PARTS[selFXid].meshes.forEach(m=>{m.material.stencilWrite=false;});selFXid=want;if(!want)return;
+  PARTS[id].meshes.forEach(m=>{Object.assign(m.material,{stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp});const ol=new THREE.Mesh(m.geometry,selOutlineMat);ol.renderOrder=-1;ol.raycast=()=>{};
     const gh=new THREE.Mesh(m.geometry,selGhostMat);gh.renderOrder=40;gh.raycast=()=>{};m.add(ol);m.add(gh);selFX.push(ol,gh);});}
-function refresh(){
+let shadowT=3;
+function refresh(){shadowT=3;
+  if(S.solo&&!S.sel){S.solo=false;controls.minDistance=2.2;}
   const f=S.flow?flowById(S.flow):null;
   const focusSet=f&&S.focus!=null?new Set(f.steps[S.focus].parts):null;
   const fc=f?lin(f.c):null, ic=S.iso?lin(SYS[S.iso].c):null, cv=cutVisible(), trOn=trailerShown(), dcOn=diffShown(), zkOn=greaseShown(), ecOn=engShown();
@@ -2056,6 +2070,7 @@ function refresh(){
   cutG.visible=cv;diffG.visible=dcOn;DFX.forEach(o=>o.visible=dcOn);engG.visible=ecOn;EFX.forEach(o=>o.visible=ecOn);
   for(const id in PARTS){const p=PARTS[id];const isBody=p.s==='body';
     for(const m of p.meshes){const mt=m.material;
+      if(S.solo&&S.sel){m.visible=id===S.sel;if(m.visible){const mt=m.material,o=mt.userData.base,tr=o<.999;if(mt.transparent!==tr)mt.needsUpdate=true;mt.opacity=o;mt.transparent=tr;mt.depthWrite=!tr;m.castShadow=!tr;m.userData.ghost=false;mt.emissive.copy(accent);mt.emissiveIntensity=0;}continue;}
       if((isBody&&S.body==='hidden')||(m.userData.onBody&&S.body==='hidden'&&!(f&&f.partSet.has(id))&&!(hl&&hl.on.has(id))&&!(ptSet&&ptSet.has(id))&&S.sel!==id&&S.iso!==p.s)||(p.s==='brake'&&!cv)||(p.tr&&!trOn)||(p.dc&&!dcOn)||(p.ec&&!ecOn)||(p.zk&&!zkOn)){m.visible=false;continue;}m.visible=true;
       let op=1,em=BLACK,ei=0;
       if(isBody&&S.body==='ghost')op=.1;
@@ -2065,7 +2080,7 @@ function refresh(){
       else if(S.sel&&!S.iso&&id!==S.sel){op=Math.min(op,isBody?.06:.32);}
       else if(S.iso){if(p.s===S.iso){em=ic;ei=.3;}else if(S.ctx)op=Math.min(op,.12);else if(OUTLINE.has(id))op=Math.min(op,.07);else{m.visible=false;m.castShadow=false;continue;}}
       if(id===S.hover){em=accent;ei=Math.max(ei,.3);}
-      if(id===S.sel){em=accent;ei=.4;op=1;}
+      if(id===S.sel){em=accent;ei=0;op=1;}
       const o=op*mt.userData.base;const tr=o<.999;m.userData.ghost=o<.2&&!(id===S.sel);
       if(mt.transparent!==tr)mt.needsUpdate=true;
       mt.opacity=o;mt.transparent=tr;mt.depthWrite=!tr;m.castShadow=!tr;
@@ -2160,6 +2175,7 @@ function labelSpecs(){const out=[];
   if(S.flow&&S.focus!=null&&!(flowById(S.flow).local==='eng'&&stage.clientWidth<600))flowById(S.flow).steps[S.focus].parts.forEach(id=>out.push({key:id,id,text:PARTS[id].n}));
   if(S.hl&&!S.flow)S.hl.on.forEach(id=>out.push({key:id,id,text:PARTS[id].n}));
   if(S.pt&&!S.pt.end)PT[S.pt.i].parts.forEach(id=>{if(!out.some(o=>o.id===id))out.push({key:id,id,text:PARTS[id].n});});
+  if(S.solo)return [];
   if(S.sel){const k=out.findIndex(o=>o.id===S.sel);if(k>=0)out.splice(k,1);out.push({key:'sel_'+S.sel,id:S.sel,text:PARTS[S.sel].n,cls:'selp'});}
   if(cutG.visible)out.push({key:'_cut',pos:brakeG.localToWorld(new V(.1,.72,.2)),text:'Drive axle brake · 2.6× size',cls:'big'});
   if(cutG.visible)out.push({key:'_cut3',pos:discG.localToWorld(new V(0,.5,0)),text:'Air disc brake · on many newer trucks',cls:'big'});
@@ -2190,7 +2206,7 @@ function pick(ev){const r=renderer.domElement.getBoundingClientRect();ndc.set(((
   const list=pickables.filter(m=>{if(!m.visible||m.userData.ghost)return false;const p=PARTS[m.userData.part];return !(p.s==='body'&&S.body!=='solid');});
   const h=ray.intersectObjects(list,false)[0];return h?h.object.userData.part:null;}
 let down=null;
-renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};if(S.solo)S.soloHold=true;});
 renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;
   if(moved>6)return;const id=pick(e);
   const q=S.quiz&&!S.quiz.done?S.quiz.list[S.quiz.i]:null;
@@ -2218,12 +2234,14 @@ let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('sta-seen')|
 function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}catch(e){}}
 const ENG_DIR=new V(.35,.42,1);
 function engBox(){const b=new THREE.Box3();['ec_block','ec_fly','ec_cam','ec_crank'].forEach(id=>b.union(partBox(id)));return b;}
-function select(id,doFly){S.sel=id;if((!S.quiz||S.quiz.done)&&!S.pt&&!S.drv){S.tab='parts';if(!S.tour)setHash(id);if(!seen.has(id)){seen.add(id);try{localStorage.setItem('sta-seen',JSON.stringify([...seen]));}catch(e){}}}
+function select(id,doFly){S.sel=id;selT=t;if((!S.quiz||S.quiz.done)&&!S.pt&&!S.drv){S.tab='parts';if(!S.tour)setHash(id);if(!seen.has(id)){seen.add(id);try{localStorage.setItem('sta-seen',JSON.stringify([...seen]));}catch(e){}}}
   if(doFly){if(PARTS[id].s!=='body'&&PARTS[id].s!=='brake'&&S.body==='solid')setBody('ghost');}
   refresh();
   if(doFly){if(PARTS[id].ec){scene.updateMatrixWorld(true);flyToBox(engBox(),2.4,ENG_DIR);}else if(PARTS[id].dc){scene.updateMatrixWorld(true);flyToBox(diffBox(),2.6,DF_DIR);}else if(PARTS[id].s==='brake')flyToBox(id.startsWith('st_')?steerBox():id.startsWith('dk_')?discBox():cutBox(),id.startsWith('st_')||id.startsWith('dk_')?2.2:3,id.startsWith('dk_')?DK_DIR:BK_DIR);else flyToBox(partBox(id),3);}
+  if(S.solo){S.soloHold=false;setSolo(true);}
+  if(S.solo&&doFly){S.soloHold=false;setSolo(true);}
   render();panel.scrollTop=0;}
-function calm(){S.tour=null;setExplode(0);setHood(false);if(S.lampMode)setLamps(null);if(S.engCut){S.engCut=false;document.getElementById('engBtn').setAttribute('aria-pressed',false);}}
+function calm(){if(S.solo){S.solo=false;controls.minDistance=2.2;}S.tour=null;setExplode(0);setHood(false);if(S.lampMode)setLamps(null);if(S.engCut){S.engCut=false;document.getElementById('engBtn').setAttribute('aria-pressed',false);}}
 function startFlow(id){if(id!=='engine'&&id!=='jakein'||S.explode||S.hood||S.lampMode||S.tour)calm();exitPT(true);clearFix(true);if(S.quiz)S.quiz=null;S.flow=id;S.focus=null;S.playing=false;S.tab='flows';S.iso=null;S.sel=null;
   if(S.body==='solid'&&id!=='brake')setBody('ghost');
   const f=flowById(id);refresh();scene.updateMatrixWorld(true);buildFlow(f);
@@ -2383,7 +2401,7 @@ function trailerTick(dt){let T={dx:0,dy:0,jaw:1,hdl:1,legs:.45};
   trailerG.position.set(-3.1+TR.dx,1.398+TR.dy,0);legG.scale.y=TR.legs;
   jawL.position.z=-(.07-.024*TR.jaw)+0;jawR.position.z=.07-.024*TR.jaw;fwHandle.position.z=-.13*(1-TR.hdl);}
 
-const driveBags=PARTS.airbags.meshes.filter(m=>m.geometry.parameters&&m.geometry.parameters.radiusTop===.13);
+const driveBags=PARTS.airbags.meshes.filter(m=>m.userData.bag);
 /* ---------- regen panel ---------- */
 const rp=document.getElementById('regenPanel');const rEl=id=>document.getElementById(id);
 let rgT0=performance.now(),rgFocus=-2;
@@ -2403,6 +2421,15 @@ function regenTick(){const on=S.flow==='regen';if(rp.hidden===on){rp.hidden=!on;
   if(glow<=0&&rgFocus>=0)PARTS.dpf.meshes.forEach(m=>{m.material.emissiveIntensity=Math.min(m.material.emissiveIntensity,.45);});}
 
 /* ================= Panel ================= */
+/* look at one part by itself, turning slowly */
+function setSolo(on){on=!!(on&&S.sel);if(on===!!S.solo&&!on)return;S.solo=on;if(on){setExplode(0);setHood(false);if(S.lampMode)setLamps(null);}refresh();
+  if(S.sel){scene.updateMatrixWorld(true);if(on){const id=S.sel,ms=PARTS[id].meshes;let b=partBox(id);const whole=['steeraxle','fwdaxle','rearaxle','frame','cab','hood','bumper','fifthwheel','radiator','cac','condenser','cabmount','steergear','driveshaft','engine','rail'];
+      if(b.getSize(new V()).length()>.9&&!whole.includes(id)){ // the part is fitted in several places: look at one of them
+        const bs=ms.map(m=>new THREE.Box3().setFromObject(m));let near=bs[0];bs.forEach(x=>{if(x.getCenter(new V()).z<near.getCenter(new V()).z-.2)near=x;});const L_=near.clone();const used=new Set([bs.indexOf(near)]);
+        for(let g=1;g;){g=0;bs.forEach((x,i)=>{if(!used.has(i)&&x.distanceToPoint(L_.getCenter(new V()))<.16){L_.union(x);used.add(i);g=1;}});}b=L_;}
+      const c=b.getCenter(new V()),s=b.getSize(new V()).length();S.soloC=c;controls.minDistance=.35;flyTo(c,c.clone().add(new V(c.x>1.5?.75:-.6,.5,c.z>.15?1:-1).normalize().multiplyScalar(Math.max(.75,s*1.75)*viewScale())));}
+    else{controls.minDistance=2.2;const id=S.sel;if(PARTS[id])flyToBox(partBox(id),3);}}
+  render();}
 const flowsWith=id=>FLOWS.filter(f=>f.partSet.has(id));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PORD=()=>SYS_ORDER.flatMap(k=>Object.keys(PARTS).filter(id=>PARTS[id].s===k));
@@ -2411,6 +2438,7 @@ function lampButtons(){return `<div class="label">Turn them on</div><div class="
 function partDetail(id,backLabel){const p=PARTS[id],sy=SYS[p.s],k=KB[id]||{};const fl=flowsWith(id);
   let h=backLabel?`<div class="pnav"><button class="back" data-act="list">← ${backLabel}</button><div><button class="btn" data-act="pprev" aria-label="Previous part">←</button><button class="btn" data-act="pnext" aria-label="Next part">→</button></div></div>`:'';
   h+=`<div class="sys"><span class="dot" style="--c:${sy.c}"></span>${sy.n}</div><h2>${p.n}</h2>
+    ${backLabel?`<div class="row" style="margin:8px 0 4px"><button class="btn ${S.solo?'':'primary'}" data-act="solo">${S.solo?'Show it on the truck':'See this part alone'}</button></div>`:''}
     <div class="simple"><div class="label">In simple words</div><p>${SIMPLE[id]}</p></div>`;
   if(k.w)h+=`<div class="label">Why the truck needs it</div><p>${k.w}</p>`;
   h+=`<div class="label">How it works</div><p>${p.d}</p>`;
@@ -2521,7 +2549,8 @@ function updateRibbon(){let html='';
   else if(S.iso){html=`<span class="dot" style="--c:${SYS[S.iso].c}"></span><div><b>${SYS[S.iso].n}</b><br><small>${S.ctx?'Rest of the truck faded':'Shown on its own'}</small></div><button class="btn" data-act="ctx">${S.ctx?'System only':'Show truck'}</button><button class="btn" data-act="isoclear">Show all</button>`;}
   ribbon.hidden=!html;hint.hidden=!!html;ribbon.innerHTML=html;ribbonFit();}
 function onAct(a){
-  if(a==='list'){S.sel=null;setHash('');refresh();render();}
+  if(a==='list'){if(S.solo){S.solo=false;controls.minDistance=2.2;setView('iso');}S.sel=null;setHash('');refresh();render();}
+  else if(a==='solo'){S.soloHold=false;setSolo(!S.solo);}
   else if(a==='tour')startTour();
   else if(a==='tnext'){if(S.tour.i<MORE.tour.length-1)tourStop(S.tour.i+1);else endTour();}
   else if(a==='tprev'){if(S.tour.i>0)tourStop(S.tour.i-1);}
@@ -2599,14 +2628,19 @@ document.getElementById('cutBtn').addEventListener('click',()=>{const on=!S.cut;
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();S.tab='parts';S.sel=null;S.tour=null;if(!S.flow)refresh();render();const q=document.getElementById('q');if(q)q.focus();return;}if(S.tour&&!/INPUT/.test(document.activeElement.tagName)&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();onAct(e.key==='ArrowRight'?'tnext':'tprev');return;}if(S.flow&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();onAct('fnext');return;}if(e.key==='ArrowLeft'){e.preventDefault();onAct('fprev');return;}}if(e.key==='Escape'&&S.sel&&!S.tour&&document.activeElement.id!=='q'&&!(S.quiz&&!S.quiz.done)){S.sel=null;refresh();render();}});
 
 /* ================= Loop ================= */
+stage.__info=()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,meshes:pickables.length});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
 {const [t0,p0]=viewPos('iso');controls.target.copy(t0);camera.position.copy(p0);controls.update();}
 const clock=new THREE.Clock();let t=0;
-function loop(){const dt=Math.min(clock.getDelta(),.05);t+=dt;
+/* slow device: draw fewer pixels instead of letting the picture stutter */
+const Q={n:0,sum:0,last:0,tier:0};
+function autoQuality(){const now=performance.now(),d=now-Q.last;Q.last=now;if(d>600||document.hidden||Q.tier>1)return;Q.sum+=d;if(++Q.n<45)return;
+  if(Q.sum/Q.n>48){Q.tier++;renderer.setPixelRatio(Q.tier===1?1:.75);resize();}Q.n=Q.sum=0;}
+function loop(){autoQuality();const dt=Math.min(clock.getDelta(),.05);t+=dt;
   if(fly){let k=Math.min(1,(performance.now()-fly.s)/fly.dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     controls.target.lerpVectors(fly.t0,fly.t1,k);camera.position.lerpVectors(fly.p0,fly.p1,k);if(k>=1)fly=null;}
-  if(S.spin&&!fly&&!down){const o=camera.position.clone().sub(controls.target).applyAxisAngle(UPV,-dt*.35);camera.position.copy(controls.target).add(o);}
+  if(((S.spin&&!S.solo)||(S.solo&&!reduce&&!S.soloHold))&&!fly&&!down){const o=camera.position.clone().sub(controls.target).applyAxisAngle(UPV,-dt*.35);camera.position.copy(controls.target).add(o);}
   controls.update();
   if(hoverEv){const e=hoverEv;hoverEv=null;setHover(pick(e),e);}
   if(S.flow){tickFlow(t);if(S.flow!=='brake')fanG.rotation.x+=dt*14;
@@ -2628,7 +2662,9 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);t+=dt;
   regenTick();trailerTick(dt);truckTick(dt);
   if(S.pt&&S.pt.run){const r=S.pt.run,sm=SIM[r.key],u=clamp((performance.now()-r.t0)/1000/sm.dur);const st=sm.f(u);drawGauge(st);
     if(u>=1&&!r.done){r.done=true;r.res=st.res;render();}}
-  if(S.sel){const k=.3+.14*Math.sin(t*4);PARTS[S.sel].meshes.forEach(m=>m.material.emissiveIntensity=k);selGhostMat.opacity=.07+.11*(.5+.5*Math.sin(t*4));}
+  if(S.sel){const k=reduce?0:.5*Math.max(0,1-(t-selT)/.9);if(!(S.lampMode&&S.sel==='lights'))PARTS[S.sel].meshes.forEach(m=>m.material.emissiveIntensity=k);selGhostMat.opacity=.07+.11*(.5+.5*Math.sin(t*4));}
+  // shadows are redrawn only when something on the truck moves, which keeps phones smooth
+  if(shadowT>0||S.flow||S.drv||cutG.visible||diffG.visible||engG.visible||trailerG.visible&&S.sel||Math.abs(S.explode-expCur)>.0005||Math.abs((S.hood?1:0)-hoodA)>.0005){renderer.shadowMap.needsUpdate=true;if(shadowT>0)shadowT--;}
   renderer.render(scene,camera);updateLabels();requestAnimationFrame(loop);}
 render();refresh();loop();openHash();
 })();

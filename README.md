@@ -23,5 +23,6 @@ The course is educational. A certified technician has not reviewed it yet.
 - `model.html`: the 3D truck, animations and screens.
 - `course/model-kb.js`: per-part knowledge (why, warning signs, STOP notes, linked parts).
 - `course/model-more.js`: inside-the-engine parts, extra flows, dash lights, tour, quiz questions.
+- `course/model-shapes.js`: the realistic part shapes and metal surfaces.
 - `course/links3d.js`: the "See it in 3D" links under each chapter title.
 - Direct links: `/model#dpf`, `/model#flow-air`, `/model#light-def`, `/model#tour`, `/model#pretrip`.
