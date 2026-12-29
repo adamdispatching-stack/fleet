@@ -1,37 +1,19 @@
 # CMJ Heavy-Duty Masterclass
 
-The complete semi truck maintenance reference for CMJ fleet operations.
+Semi truck maintenance course and fleet tools for CMJ. Live at https://fleet-prod.up.railway.app
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/github?repo=adamdispatching-stack/fleet)
+- `index.html` – the course: 43 chapters in 9 levels
+- `course/` – newer course modules, one job per file:
+  - `questions.js` reasoning questions with a reason for every answer
+  - `cases-data.js`, `cases.js` interactive diagnostic cases (add a case by adding to the data file)
+  - `diagrams.js` diagrams and try-it-yourself walk-throughs
+  - `practical.js` extra task sheets and supervisor sign-off
+  - `exam.js` final knowledge exam and required review
+  - `review.js` **review dates**: update `REV` when a chapter is checked against sources or reviewed by a technician
+- `model.html` – 3D truck (`vendor/three` holds its 3D library, MIT license)
+- `recruiting.html`, `onboarding.html`, `onboarding-oo.html`, `lease.html`, `shops.html`
+- `server.js` – small web server. Only pages, `img/`, `course/` and `vendor/` are public.
 
-- 21 chapters covering every major system on a Class 8 tractor
-- Plain English explanations + full technical depth
-- 14 interactive troubleshooting trees
-- 73 J1939 fault codes with field-truth causes
-- 92-question knowledge quiz with mechanic ranks
-- 17 vector diagrams, PM schedules, glossary
+Run locally: `npm start`, then open http://localhost:3000. Publish: double-click `deploy.bat`.
 
-**Single self-contained HTML file** — no build step, no database, no external dependencies.
-
-## Run locally
-
-Open `index.html` in any browser, or:
-
-```
-npm start
-```
-
-## Deploy to Railway
-
-1. Click the **Deploy on Railway** button above (or go to [railway.com/new](https://railway.com/new) → **Deploy from GitHub repo** → pick `fleet`).
-2. Railway auto-detects Node and runs `npm start` — no configuration needed.
-3. In the service: **Settings → Networking → Generate Domain** to get your public URL.
-
-## Deploy to GitHub Pages (free alternative)
-
-Repo **Settings → Pages → Deploy from branch → main / root**. The app is served at
-`https://adamdispatching-stack.github.io/fleet/` — works because `index.html` is fully self-contained.
-
----
-
-© 2026 CMJ Fleet. All rights reserved. Contact: [t.me/adam_cooper](https://t.me/adam_cooper)
+The course is educational. A certified technician has not reviewed it yet.

@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="CMJ Fleet">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Heavy-Duty Masterclass — CMJ Fleet">
-<meta name="twitter:description" content="Learn to diagnose semi trucks like a veteran. 25 illustrated chapters, quizzes, and a certificate.">
+<meta name="twitter:description" content="Learn to diagnose semi trucks like a veteran. Illustrated chapters, diagnostic cases, and a practice exam.">
 <meta name="twitter:image" content="img/01-diesel.webp">
 <title>CMJ Heavy-Duty Masterclass — The Complete Semi Truck Maintenance Reference</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -563,6 +563,7 @@ h3{margin-top:60px}
 }
 ::selection{background:#f3d9be}
 </style>
+<link rel="stylesheet" href="course/course.css">
 </head>
 <body>
 <button class="mob-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
@@ -600,7 +601,7 @@ h3{margin-top:60px}
 <figure class="sysmap">
   <div class="smwrap">
     <img src="img/00-system-map.webp" alt="Class 8 tractor complete system map — tap any part to open its chapter">
-    <button class="smhot" style="left:1.5%;top:33%;width:23%;height:6%" onclick="go('diesel')" title="1 · Engine → Diesel Fundamentals"></button><button class="smhot" style="left:1.5%;top:40%;width:23%;height:6%" onclick="go('cooling')" title="2 · Radiator & CAC → Cooling System"></button><button class="smhot" style="left:1.5%;top:47%;width:23%;height:6%" onclick="go('air')" title="3 · Air Intake → Air & Turbocharging"></button><button class="smhot" style="left:1.5%;top:54%;width:23%;height:6%" onclick="go('electrical')" title="4 · Battery Box → Electrical"></button><button class="smhot" style="left:1.5%;top:62.5%;width:23%;height:6%" onclick="go('suspension')" title="5 · Steer Axle & Steering → Suspension"></button><button class="smhot" style="left:1.5%;top:70%;width:23%;height:6%" onclick="go('drivetrain')" title="6 · Transmission → Drivetrain"></button><button class="smhot" style="left:83.5%;top:19%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="7 · Exhaust Stack → Aftertreatment"></button><button class="smhot" style="left:83.5%;top:27.5%;width:16.5%;height:6.5%" onclick="go('suspension')" title="8 · Fifth Wheel → Suspension"></button><button class="smhot" style="left:83.5%;top:35.5%;width:16.5%;height:6.5%" onclick="go('drivetrain')" title="9 · Drive Tandem → Drivetrain"></button><button class="smhot" style="left:83.5%;top:43%;width:16.5%;height:6.5%" onclick="go('suspension')" title="10 · Hubs & Bearings → Suspension"></button><button class="smhot" style="left:83.5%;top:50.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="11 · Brakes → Air Brakes"></button><button class="smhot" style="left:83.5%;top:58%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="12 · Aftertreatment One-Box"></button><button class="smhot" style="left:83.5%;top:64.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="13 · Air Tanks → Air Brakes"></button><button class="smhot" style="left:83.5%;top:71.5%;width:16.5%;height:6.5%" onclick="go('fuel')" title="14 · Fuel Tank → Fuel System"></button><button class="smhot" style="left:51.3%;top:3.5%;width:5.8%;height:11%" onclick="go('diesel')" title="Engine · Ch 1–6"></button><button class="smhot" style="left:57.2%;top:3.5%;width:5.8%;height:11%" onclick="go('fuel')" title="Fuel · Ch 3–4"></button><button class="smhot" style="left:63.0%;top:3.5%;width:5.8%;height:11%" onclick="go('air')" title="Air System · Ch 10–11"></button><button class="smhot" style="left:68.7%;top:3.5%;width:5.8%;height:11%" onclick="go('cooling')" title="Cooling · Ch 5"></button><button class="smhot" style="left:74.3%;top:3.5%;width:5.8%;height:11%" onclick="go('electrical')" title="Electrical · Ch 8–9"></button><button class="smhot" style="left:80.0%;top:3.5%;width:5.8%;height:11%" onclick="go('brakes')" title="Brakes · Ch 11"></button><button class="smhot" style="left:85.6%;top:3.5%;width:5.8%;height:11%" onclick="go('drivetrain')" title="Drivetrain · Ch 12–14"></button><button class="smhot" style="left:91.2%;top:3.5%;width:5.8%;height:11%" onclick="go('suspension')" title="Safety & Misc · Ch 15+"></button>
+    <button class="smhot" style="left:1.5%;top:33%;width:23%;height:6%" onclick="go('diesel')" title="1 · Engine → Diesel Fundamentals"></button><button class="smhot" style="left:1.5%;top:40%;width:23%;height:6%" onclick="go('cooling')" title="2 · Radiator & CAC → Cooling System"></button><button class="smhot" style="left:1.5%;top:47%;width:23%;height:6%" onclick="go('air')" title="3 · Air Intake → Air & Turbocharging"></button><button class="smhot" style="left:1.5%;top:54%;width:23%;height:6%" onclick="go('electrical')" title="4 · Battery Box → Electrical"></button><button class="smhot" style="left:1.5%;top:62.5%;width:23%;height:6%" onclick="go('suspension')" title="5 · Steer Axle & Steering → Suspension"></button><button class="smhot" style="left:1.5%;top:70%;width:23%;height:6%" onclick="go('drivetrain')" title="6 · Transmission → Drivetrain"></button><button class="smhot" style="left:83.5%;top:19%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="7 · Exhaust Stack → Aftertreatment"></button><button class="smhot" style="left:83.5%;top:27.5%;width:16.5%;height:6.5%" onclick="go('suspension')" title="8 · Fifth Wheel → Suspension"></button><button class="smhot" style="left:83.5%;top:35.5%;width:16.5%;height:6.5%" onclick="go('drivetrain')" title="9 · Drive Tandem → Drivetrain"></button><button class="smhot" style="left:83.5%;top:43%;width:16.5%;height:6.5%" onclick="go('suspension')" title="10 · Hubs & Bearings → Suspension"></button><button class="smhot" style="left:83.5%;top:50.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="11 · Brakes → Air Brakes"></button><button class="smhot" style="left:83.5%;top:58%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="12 · Aftertreatment One-Box"></button><button class="smhot" style="left:83.5%;top:64.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="13 · Air Tanks → Air Brakes"></button><button class="smhot" style="left:83.5%;top:71.5%;width:16.5%;height:6.5%" onclick="go('fuel')" title="14 · Fuel Tank → Fuel System"></button><button class="smhot" style="left:51.3%;top:3.5%;width:5.8%;height:11%" onclick="go('diesel')" title="Engine"></button><button class="smhot" style="left:57.2%;top:3.5%;width:5.8%;height:11%" onclick="go('fuel')" title="Fuel"></button><button class="smhot" style="left:63.0%;top:3.5%;width:5.8%;height:11%" onclick="go('air')" title="Air System"></button><button class="smhot" style="left:68.7%;top:3.5%;width:5.8%;height:11%" onclick="go('cooling')" title="Cooling"></button><button class="smhot" style="left:74.3%;top:3.5%;width:5.8%;height:11%" onclick="go('electrical')" title="Electrical"></button><button class="smhot" style="left:80.0%;top:3.5%;width:5.8%;height:11%" onclick="go('brakes')" title="Brakes"></button><button class="smhot" style="left:85.6%;top:3.5%;width:5.8%;height:11%" onclick="go('drivetrain')" title="Drivetrain"></button><button class="smhot" style="left:91.2%;top:3.5%;width:5.8%;height:11%" onclick="go('suspension')" title="Safety & Misc"></button>
     <button class="smzoom" onclick="openLB('img/00-system-map.webp','Class 8 System Map')" title="Enlarge to read details">⤢</button>
   </div>
   <figcaption>🖐 <b>Your complete system map — tap any numbered part to jump to its chapter.</b> Hover to see the hotspots; press ⤢ (or pinch on mobile) to zoom in and read the fine print.</figcaption>
@@ -617,7 +618,7 @@ h3{margin-top:60px}
   </div>
 
   <div class="statrow">
-    <div class="stat"><b>29</b><span>Chapters covering every major system on the truck — and the business around it</span></div>
+    <div class="stat"><b id="statCh">43</b><span>Chapters covering every major system on the truck — and the business around it</span></div>
     <div class="stat"><b>14</b><span>Interactive diagnostic trees that walk you through real failures</span></div>
     <div class="stat"><b>73</b><span>J1939 fault codes with real-world root causes</span></div>
     <div class="stat"><b>129</b><span>Glossary terms — talk the language of the shop floor</span></div>
@@ -627,7 +628,7 @@ h3{margin-top:60px}
 <figure class="sysmap fig">
   <div class="smwrap">
     <img src="img/00-system-map.webp" alt="Class 8 tractor complete system map — tap any part to open its chapter" loading="lazy">
-    <button class="smhot" style="left:1.5%;top:33%;width:23%;height:6%" onclick="go('diesel')" title="1 · Engine → Diesel Fundamentals"></button><button class="smhot" style="left:1.5%;top:40%;width:23%;height:6%" onclick="go('cooling')" title="2 · Radiator & CAC → Cooling System"></button><button class="smhot" style="left:1.5%;top:47%;width:23%;height:6%" onclick="go('air')" title="3 · Air Intake → Air & Turbocharging"></button><button class="smhot" style="left:1.5%;top:54%;width:23%;height:6%" onclick="go('electrical')" title="4 · Battery Box → Electrical"></button><button class="smhot" style="left:1.5%;top:62.5%;width:23%;height:6%" onclick="go('suspension')" title="5 · Steer Axle & Steering → Suspension"></button><button class="smhot" style="left:1.5%;top:70%;width:23%;height:6%" onclick="go('drivetrain')" title="6 · Transmission → Drivetrain"></button><button class="smhot" style="left:83.5%;top:19%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="7 · Exhaust Stack → Aftertreatment"></button><button class="smhot" style="left:83.5%;top:27.5%;width:16.5%;height:6.5%" onclick="go('suspension')" title="8 · Fifth Wheel → Suspension"></button><button class="smhot" style="left:83.5%;top:35.5%;width:16.5%;height:6.5%" onclick="go('drivetrain')" title="9 · Drive Tandem → Drivetrain"></button><button class="smhot" style="left:83.5%;top:43%;width:16.5%;height:6.5%" onclick="go('suspension')" title="10 · Hubs & Bearings → Suspension"></button><button class="smhot" style="left:83.5%;top:50.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="11 · Brakes → Air Brakes"></button><button class="smhot" style="left:83.5%;top:58%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="12 · Aftertreatment One-Box"></button><button class="smhot" style="left:83.5%;top:64.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="13 · Air Tanks → Air Brakes"></button><button class="smhot" style="left:83.5%;top:71.5%;width:16.5%;height:6.5%" onclick="go('fuel')" title="14 · Fuel Tank → Fuel System"></button><button class="smhot" style="left:51.3%;top:3.5%;width:5.8%;height:11%" onclick="go('diesel')" title="Engine · Ch 1–6"></button><button class="smhot" style="left:57.2%;top:3.5%;width:5.8%;height:11%" onclick="go('fuel')" title="Fuel · Ch 3–4"></button><button class="smhot" style="left:63.0%;top:3.5%;width:5.8%;height:11%" onclick="go('air')" title="Air System · Ch 10–11"></button><button class="smhot" style="left:68.7%;top:3.5%;width:5.8%;height:11%" onclick="go('cooling')" title="Cooling · Ch 5"></button><button class="smhot" style="left:74.3%;top:3.5%;width:5.8%;height:11%" onclick="go('electrical')" title="Electrical · Ch 8–9"></button><button class="smhot" style="left:80.0%;top:3.5%;width:5.8%;height:11%" onclick="go('brakes')" title="Brakes · Ch 11"></button><button class="smhot" style="left:85.6%;top:3.5%;width:5.8%;height:11%" onclick="go('drivetrain')" title="Drivetrain · Ch 12–14"></button><button class="smhot" style="left:91.2%;top:3.5%;width:5.8%;height:11%" onclick="go('suspension')" title="Safety & Misc · Ch 15+"></button>
+    <button class="smhot" style="left:1.5%;top:33%;width:23%;height:6%" onclick="go('diesel')" title="1 · Engine → Diesel Fundamentals"></button><button class="smhot" style="left:1.5%;top:40%;width:23%;height:6%" onclick="go('cooling')" title="2 · Radiator & CAC → Cooling System"></button><button class="smhot" style="left:1.5%;top:47%;width:23%;height:6%" onclick="go('air')" title="3 · Air Intake → Air & Turbocharging"></button><button class="smhot" style="left:1.5%;top:54%;width:23%;height:6%" onclick="go('electrical')" title="4 · Battery Box → Electrical"></button><button class="smhot" style="left:1.5%;top:62.5%;width:23%;height:6%" onclick="go('suspension')" title="5 · Steer Axle & Steering → Suspension"></button><button class="smhot" style="left:1.5%;top:70%;width:23%;height:6%" onclick="go('drivetrain')" title="6 · Transmission → Drivetrain"></button><button class="smhot" style="left:83.5%;top:19%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="7 · Exhaust Stack → Aftertreatment"></button><button class="smhot" style="left:83.5%;top:27.5%;width:16.5%;height:6.5%" onclick="go('suspension')" title="8 · Fifth Wheel → Suspension"></button><button class="smhot" style="left:83.5%;top:35.5%;width:16.5%;height:6.5%" onclick="go('drivetrain')" title="9 · Drive Tandem → Drivetrain"></button><button class="smhot" style="left:83.5%;top:43%;width:16.5%;height:6.5%" onclick="go('suspension')" title="10 · Hubs & Bearings → Suspension"></button><button class="smhot" style="left:83.5%;top:50.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="11 · Brakes → Air Brakes"></button><button class="smhot" style="left:83.5%;top:58%;width:16.5%;height:6.5%" onclick="go('aftertreatment')" title="12 · Aftertreatment One-Box"></button><button class="smhot" style="left:83.5%;top:64.5%;width:16.5%;height:6.5%" onclick="go('brakes')" title="13 · Air Tanks → Air Brakes"></button><button class="smhot" style="left:83.5%;top:71.5%;width:16.5%;height:6.5%" onclick="go('fuel')" title="14 · Fuel Tank → Fuel System"></button><button class="smhot" style="left:51.3%;top:3.5%;width:5.8%;height:11%" onclick="go('diesel')" title="Engine"></button><button class="smhot" style="left:57.2%;top:3.5%;width:5.8%;height:11%" onclick="go('fuel')" title="Fuel"></button><button class="smhot" style="left:63.0%;top:3.5%;width:5.8%;height:11%" onclick="go('air')" title="Air System"></button><button class="smhot" style="left:68.7%;top:3.5%;width:5.8%;height:11%" onclick="go('cooling')" title="Cooling"></button><button class="smhot" style="left:74.3%;top:3.5%;width:5.8%;height:11%" onclick="go('electrical')" title="Electrical"></button><button class="smhot" style="left:80.0%;top:3.5%;width:5.8%;height:11%" onclick="go('brakes')" title="Brakes"></button><button class="smhot" style="left:85.6%;top:3.5%;width:5.8%;height:11%" onclick="go('drivetrain')" title="Drivetrain"></button><button class="smhot" style="left:91.2%;top:3.5%;width:5.8%;height:11%" onclick="go('suspension')" title="Safety & Misc"></button>
     <button class="smzoom" onclick="openLB('img/00-system-map.webp','Class 8 System Map')" title="Enlarge to read details">⤢</button>
   </div>
   <figcaption><b>The Class 8 tractor, mapped — and clickable.</b> Tap any numbered part to jump straight to the chapter that teaches it. Hover to reveal the hotspots; press ⤢ (or pinch on mobile) to zoom in. One truck, many systems, all connected.</figcaption>
@@ -636,7 +637,7 @@ h3{margin-top:60px}
 
 <h3>How to use this reference</h3>
   <p><strong>Every chapter opens with a dashed "In Plain English" box</strong> — the whole idea in simple words first, so the technical depth underneath always has something to hold onto. Read the simple box, then the deep version, and the language barrier disappears.</p>
-  <p>Read chapters 2–7 in order once — they build on each other, and everything else in the truck makes sense once you understand how the engine breathes, eats, and cools. After that, this becomes a lookup tool: hit <strong>/</strong> to search anything, jump to the <strong>Troubleshooter</strong> when a truck is down, and pull the <strong>Fault Codes</strong> chapter when the dash lights up. When you want to check what stuck, take the <strong>Knowledge Quiz</strong> — ten questions with your coffee.</p>
+  <p>Start with Shop Safety, then read Diesel Fundamentals and the Level 3 engine chapters in order once — they build on each other, and everything else in the truck makes sense once you understand how the engine breathes, eats, and cools. After that, this becomes a lookup tool: hit <strong>/</strong> to search anything, jump to the <strong>Troubleshooter</strong> when a truck is down, and pull the <strong>Fault Codes</strong> chapter when the dash lights up. When you want to check what stuck, take the <strong>Knowledge Quiz</strong> — ten questions with your coffee.</p>
   <p>When you bring me a truck issue in our conversations, reference the chapter it touches. I'll fill the gaps — this page gives us a shared vocabulary so we can skip the basics and go straight to diagnosis.</p>
 
   <h3>The veteran's diagnostic method</h3>
@@ -663,7 +664,7 @@ h3{margin-top:60px}
 
 <!-- ============ 02 DIESEL FUNDAMENTALS ============ -->
 <section class="page" id="diesel">
-  <div class="kicker">Chapter 02 · Foundations</div>
+  <div class="kicker"></div>
   <h2 class="title">Diesel Fundamentals</h2>
   <p class="lede">Why a 3,000-pound iron block can pull 80,000 pounds over a mountain pass for a million miles: <strong>compression ignition</strong>, and everything that flows from it.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A diesel engine is an air squeezer. It squeezes air SO hard that the air gets burning hot — like a bicycle pump getting warm, but a hundred times stronger. Then it squirts a little fuel into that hot air, and the fuel explodes <strong>by itself</strong> — no spark plug needed. The explosion punches a piston down, the piston turns the crank, and the crank turns the wheels. Big, slow, strong punches — that is why a diesel can pull a mountain of weight.</p><details><summary>Read the full simple story</summary>
@@ -802,7 +803,7 @@ h3{margin-top:60px}
 
 <!-- ============ 03 AIR & TURBO ============ -->
 <section class="page" id="air">
-  <div class="kicker">Chapter 03 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">Air Intake &amp; Turbocharging</h2>
   <p class="lede">A diesel is an air pump that happens to burn fuel. Power is limited by <strong>how much air you can cram into the cylinder</strong> — which is why the air system is where most "low power" complaints actually live.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Fire needs air. More air = a bigger fire = more power. The <strong>turbo</strong> is a little windmill that sits in the exhaust smoke: the smoke spins it, and it spins a fan that pushes extra air into the engine. Free power, made from smoke that was leaving anyway! The <strong>charge-air cooler</strong> is a radiator that cools this air down, because cool air is "thicker" and more of it fits inside. When a truck feels weak, the first question is almost always: <em>is the air leaking out of a hose somewhere?</em></p><details><summary>Read the full simple story</summary>
@@ -917,7 +918,7 @@ h3{margin-top:60px}
 
 <!-- ============ 04 FUEL SYSTEM ============ -->
 <section class="page" id="fuel">
-  <div class="kicker">Chapter 04 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">The Fuel System</h2>
   <p class="lede">Modern diesels meter fuel with the precision of a lab instrument at pressures that cut skin. Understand the <strong>low side</strong> and the <strong>high side</strong> and every fuel complaint becomes a two-question diagnosis.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Think of it like the truck&rsquo;s heart and blood. The tank holds the fuel, the filters are the kidneys that clean it, the pump is the heart that squeezes it unbelievably hard, and the <strong>injectors are tiny spray bottles</strong> that turn fuel into a fine mist — because mist burns great and puddles burn badly. The fuel system has three enemies: <strong>dirt, water, and air bubbles</strong>. Almost every fuel problem is one of those three sneaking in.</p><details><summary>Read the full simple story</summary>
@@ -1039,7 +1040,7 @@ h3{margin-top:60px}
 
 <!-- ============ 05 LUBRICATION ============ -->
 <section class="page" id="lube">
-  <div class="kicker">Chapter 05 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">Lubrication</h2>
   <p class="lede">Oil isn't just slippery — it's the engine's <strong>bearing surface, coolant, cleaner, and messenger</strong>. A $30 oil sample tells you more about an engine's future than any other test in the shop.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Oil is the engine&rsquo;s blood — but it is also a magic cushion. Inside the engine, spinning metal parts <strong>never actually touch</strong> each other: they float on a super-thin layer of oil, thinner than a hair. If the oil gets thin, dirty, or low, the metal touches metal — and that is how engines die. And just like a doctor tests your blood, we send a spoonful of oil to a lab, and it tells us what is wearing out <em>before</em> it breaks.</p><details><summary>Read the full simple story</summary>
@@ -1147,7 +1148,7 @@ h3{margin-top:60px}
 
 <!-- ============ 06 COOLING ============ -->
 <section class="page" id="cooling">
-  <div class="kicker">Chapter 06 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">The Cooling System</h2>
   <p class="lede">A working engine turns a third of its fuel into heat the pistons can't use. The cooling system's job is to reject a <strong>furnace's worth of heat</strong> continuously — while keeping the engine <em>hot enough</em>, because a cold diesel is an unhappy, inefficient, sludge-making diesel.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A working engine makes as much heat as a house fire, all day long. The coolant (special water with antifreeze) is a bucket brigade: it picks up heat from the engine and carries it to the <strong>radiator</strong>, where the wind and the fan blow it away. The <strong>radiator cap</strong> is like the lid on a pressure cooker — it squeezes the system so the water cannot boil. A broken $15 cap can kill a $30,000 engine. That is not a joke; it is physics.</p><details><summary>Read the full simple story</summary>
@@ -1256,7 +1257,7 @@ h3{margin-top:60px}
 
 <!-- ============ 07 AFTERTREATMENT ============ -->
 <section class="page" id="aftertreatment">
-  <div class="kicker">Chapter 07 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">EGR &amp; Aftertreatment</h2>
   <p class="lede">The system drivers curse and mechanics master. Emissions hardware causes more downtime than any other system on a modern truck — because it's chemistry riding on top of plumbing. Learn the chemistry and the plumbing stops being mysterious.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>This is the <strong>smoke-cleaning machine</strong> bolted to the exhaust pipe. It works in three steps: first a heater section makes things hot. Then a stone sponge (<strong>DPF</strong>) catches the black dust — and when the sponge gets full, the truck burns the dust away by itself; that is a <strong>regen</strong>. Last, the truck sprays the blue-cap liquid (<strong>DEF</strong>) into the pipe, and it destroys the invisible bad gas, turning it into plain air and water. One big rule: this machine is the <strong>trash can, not the trash maker</strong>. If it fills up too fast, something in the engine is throwing too much garbage.</p><details><summary>Read the full simple story</summary>
@@ -1267,7 +1268,7 @@ h3{margin-top:60px}
 <li><strong>The soot sponge (DPF).</strong> A stone sponge traps the black dust; clean air passes through. When the sponge fills up, the truck does its magic trick: soot is carbon, and carbon BURNS. The truck heats the filter until the dust burns away to nothing — that is a <strong>regen</strong> ("make it new again"). On the highway this happens by itself and nobody notices. City trucks that never get hot need a parked regen in the yard.</li>
 <li><strong>The gas killer (SCR + DEF).</strong> You can&rsquo;t filter an invisible gas — you kill it with chemistry. The truck sprays DEF (the blue-cap liquid) into the hot pipe; it turns into ammonia; ammonia meets NOx and they destroy each other. Out comes plain nitrogen and water — normal air.</li>
 </ol>
-<p><strong>The two rules that save fleets:</strong> First — this machine is <strong>the trash can, not the trash maker</strong>. A filter that fills up every week means the engine is throwing too much garbage (a dripping injector, a leaking hose): fix the thrower, not the can. Second — when the DEF light comes on, a legal countdown starts: warning → less power → crawling speed. The truck WILL slow itself down. Go to the shop the same week, every time.</p>
+<p><strong>The two rules that save fleets:</strong> First — this machine is <strong>the trash can, not the trash maker</strong>. A filter that fills up every week means the engine is throwing too much garbage (a dripping injector, a leaking hose): fix the thrower, not the can. Second — when the DEF light comes on, a countdown starts: warning → less power → a speed limit (how low depends on the truck's software). The truck WILL slow itself down. Go to the shop the same week, every time.</p>
 <p><strong>One thing regens can&rsquo;t fix:</strong> ash. Burned oil leaves a little ash that never burns away, like the gray dust left after a campfire. Every 300,000 miles or so the sponge comes off and gets professionally cleaned.</p>
 <p class="one">In one sentence: heat it, catch the dust and burn it, spray the blue liquid to kill the invisible gas — and if the machine complains a lot, the real problem is upstream in the engine.</p></details></div>
 
@@ -1348,7 +1349,10 @@ h3{margin-top:60px}
   <h4>SCR and DEF</h4>
   <p><strong>DEF</strong> is simple: 32.5% urea mixed into pure water. That exact number is chosen so the liquid freezes evenly (at 12°F) instead of separating into layers. Sprayed into the hot exhaust, the urea turns into <strong>ammonia</strong> — and ammonia destroys NOx inside the SCR chamber. What comes out is nitrogen and water, the same things already in the air.</p>
   <p>A truck drinks DEF slowly: about 2–3 gallons for every 100 gallons of diesel. Two rules keep it out of trouble. First: <strong>buy certified DEF (ISO 22241) and never add tap water</strong> — the system detects watered-down fluid and complains. Second: don&rsquo;t worry when DEF freezes overnight — that is expected and normal; built-in heaters thaw it after start.</p>
-  <div class="callout warn"><span class="ct">The Derate Ladder</span><p>Emissions faults escalate on a federally-mandated schedule: warning lamp → 25% power derate → and if ignored long enough (or DEF runs empty), a <strong>5-mph limp</strong>. The countdown is running whether the driver reports the lamp or not. Fleet rule: an amber DEF/emissions lamp gets a same-week shop visit, every time. A $150 sensor ignored becomes a tow bill plus a missed delivery.</p></div>
+  <div class="callout warn"><span class="ct">The Derate Ladder — it changed in 2025–2026</span><p>When DEF runs out or an emissions fault is ignored, the truck limits itself in steps: warning lamp → reduced power → a final speed limit. <strong>How hard and how fast now depends on the truck's software.</strong></p>
+<p><strong>Trucks still on original software</strong> generally follow the old, harsh ladder that ends in a <strong>5-mph crawl</strong>. <strong>Trucks with the updated software</strong> that EPA asked manufacturers for in August 2025 get about 650 miles or 10 hours of warning, then a mild power cut for up to about 4,200 miles, and a final limit of about <strong>25 mph</strong> at roughly 10,500 miles. Detroit, Cummins, PACCAR, Volvo and Mack all announced updates in 2026. Ask the dealer about your engine serial number. An <strong>empty DEF tank</strong> can still trigger the old limits: Detroit says that part of its logic did not change.</p>
+<p>EPA also finalized a rule in December 2026 dropping required DEF derates on <em>new</em> diesels. None of this makes deletes legal. <strong>Fleet rule stays the same: a DEF or emissions lamp gets a same-week shop visit.</strong> A cheap sensor ignored still becomes a tow bill.</p>
+<p style="font-size:12.5px">Sources, checked December 2026: <a href="https://www.epa.gov/newsreleases/trump-administration-announces-latest-action-address-diesel-exhaust-fluid-def-system" target="_blank" rel="noopener">EPA, March 2026</a> · <a href="https://www.truckinginfo.com/news/dtna-software-update-gives-truckers-more-time-before-def-derates-take-effect" target="_blank" rel="noopener">Detroit update</a> · <a href="https://www.ttnews.com/articles/paccar-cummins-def-updates" target="_blank" rel="noopener">Cummins and PACCAR</a> · <a href="https://www.ttnews.com/articles/mack-vtna-def-updates-2026" target="_blank" rel="noopener">Volvo and Mack</a>. This area is moving fast.</p></div>
 
   <h3>Sensors — where the actual failures live</h3>
   <div class="twrap"><table>
@@ -1371,7 +1375,7 @@ h3{margin-top:60px}
 
 <!-- ============ 08 SENSORS & ECM ============ -->
 <section class="page" id="sensors">
-  <div class="kicker">Chapter 08 · Engine Systems</div>
+  <div class="kicker"></div>
   <h2 class="title">Sensors &amp; the ECM — the Nervous System</h2>
   <p class="lede">The iron makes the power, but a computer runs the show. The <strong>ECM</strong> reads dozens of sensors many times every second, decides, and commands. Understand the nervous system and half the dashboard&rsquo;s mysteries disappear.</p>
 
@@ -1417,7 +1421,7 @@ h3{margin-top:60px}
     <div class="fbox hot">FIRST FIRES<small>Crank &amp; cam signals sync, rail pressure reaches threshold — ECM begins injecting</small></div><div class="farr">→</div>
     <div class="fbox cold">RUN<small>Starter releases; alternator takes over and refills the batteries</small></div>
   </div>
-  <p>Read failures against this sequence and the diagnosis names itself: <strong>silence</strong> = key/interlock/relay side. <strong>Click but no spin</strong> = power delivery or starter. <strong>Slow spin</strong> = batteries and cables (Chapter 12). <strong>Strong spin but no fire</strong> = the electrical side is done — it&rsquo;s fuel, air, or the crank/cam signals now (Chapter 4, and the Hard Start tree).</p>
+  <p>Read failures against this sequence and the diagnosis names itself: <strong>silence</strong> = key/interlock/relay side. <strong>Click but no spin</strong> = power delivery or starter. <strong>Slow spin</strong> = batteries and cables (Chapter 18). <strong>Strong spin but no fire</strong> = the electrical side is done — it&rsquo;s fuel, air, or the crank/cam signals now (Chapter 9, and the Hard Start tree).</p>
 
   <div class="callout vet"><span class="ct">Veteran&rsquo;s Note</span><p>The most profitable sentence in this chapter: <strong>the ECM makes bad decisions from bad information long before it breaks itself.</strong> Genuine ECM failures are rare; lied-to ECMs are everyday. Feed the brain the truth — clean connectors, healthy grounds, honest sensors — and it will run the iron beautifully for a million miles.</p></div>
 
@@ -1429,7 +1433,7 @@ h3{margin-top:60px}
 
 <!-- ============ 08 CUMMINS ============ -->
 <section class="page" id="cummins">
-  <div class="kicker">Chapter 09 · Platform Deep Dive</div>
+  <div class="kicker"></div>
   <h2 class="title">Cummins X15 / ISX15</h2>
   <p class="lede">The most common engine in North American trucking. The ISX (through 2016) and its successor the X15 (2017+) share DNA: single overhead cam, wet liners, Holset VGT — and a very well-documented set of personalities.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Cummins is the most common big truck engine in America — like the most popular phone brand, everyone has one and everyone knows its habits. This chapter is its "personality file": the parts it is famous for breaking (camshaft pieces, fuel leaking where coolant lives, the turbo&rsquo;s little control motor), and the checkups that catch these problems while they are still small and cheap.</p><details><summary>Read the full simple story</summary>
@@ -1538,7 +1542,7 @@ h3{margin-top:60px}
 
 <!-- ============ 09 DETROIT ============ -->
 <section class="page" id="detroit">
-  <div class="kicker">Chapter 10 · Platform Deep Dive</div>
+  <div class="kicker"></div>
   <h2 class="title">Detroit DD13 / DD15</h2>
   <p class="lede">Daimler's workhorse — standard in Freightliner Cascadias, which means it hauls more U.S. freight than any other single engine family. Engineered around fuel economy, integration, and telematics that watch the engine for you.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Detroit is the engine inside most Freightliner trucks. Older ones (before 2017) have a clever extra windmill that recycles even more exhaust power back to the engine. Newer ones put the whole smoke-cleaning machine in one big box. Its special trick: the engine <strong>phones home</strong> — when something goes wrong, it sends a message about what hurts and how urgent it is, before the driver even calls you.</p><details><summary>Read the full simple story</summary>
@@ -1627,7 +1631,7 @@ h3{margin-top:60px}
 
 <!-- ============ 10 AIR BRAKES ============ -->
 <section class="page" id="brakes">
-  <div class="kicker">Chapter 11 · Chassis & Driveline</div>
+  <div class="kicker"></div>
   <h2 class="title">Air Brakes</h2>
   <p class="lede">The most safety-critical system on the truck, and the most elegant: air brakes are designed so that <strong>every failure mode ends with the brakes applied</strong>. Understand that single design principle and the whole system explains itself.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Truck brakes run on squeezed air, like a bicycle pump system. Press the pedal → air pushes → pads squeeze the wheels. But here is the genius part: giant springs are always trying to slam the brakes ON, and the air is what holds them back. So if the air ever leaks out... the springs win and the truck <strong>stops itself</strong>. A broken air brake system doesn&rsquo;t mean no brakes — it means brakes locked on. It fails in the safe direction, on purpose.</p><details><summary>Read the full simple story</summary>
@@ -1644,6 +1648,8 @@ h3{margin-top:60px}
 
   <h3>Why air, and why fail-safe</h3>
   <p>Hydraulics can't serve a combination vehicle — you can't connect and disconnect fluid lines at every trailer swap, and a single line failure would mean total brake loss. Air is free, connects with gladhands, tolerates small leaks, and enables the masterstroke: <strong>spring brakes</strong>. Massive coil springs in the rear chambers are held <em>compressed by air pressure</em>. Service air applies the brakes; but if the system ever loses air, the springs win and clamp the brakes on. The truck doesn't lose its brakes when air fails — it <em>gains</em> them, whether you like it or not.</p>
+
+  <div class="callout warn"><span class="ct">Fail-safe has limits</span><p>The springs only save you if they can do their job. Steer axles usually have <strong>no</strong> spring brakes. A caged spring, a broken spring, linings soaked in oil, or a brake badly out of adjustment gives you little or no holding power even with the air gone. "It fails with the brakes on" describes a healthy system, not every truck in the yard.</p></div>
 
   <h3>The supply side</h3>
   <div class="flow">
@@ -1738,12 +1744,12 @@ h3{margin-top:60px}
   <h4>Pushrod stroke limits (clamp-type chambers)</h4>
   <div class="twrap"><table>
     <tr><th>Chamber Type</th><th>Max Stroke (applied, 90–100 psi)</th><th>Where Used</th></tr>
-    <tr><td>Type 16</td><td class="m">1¾ in</td><td>Light steer axles</td></tr>
-    <tr><td>Type 20</td><td class="m">1¾ in</td><td>Steer axles</td></tr>
+    <tr><td>Type 16</td><td class="m">1¾ in (2 in long-stroke)</td><td>Light steer axles</td></tr>
+    <tr><td>Type 20</td><td class="m">1¾ in (2 in long-stroke)</td><td>Steer axles</td></tr>
     <tr><td>Type 24</td><td class="m">1¾ in (2 in long-stroke)</td><td>Drive/trailer axles</td></tr>
     <tr><td>Type 30</td><td class="m">2 in (2½ in long-stroke)</td><td>Drive/trailer axles — the fleet standard</td></tr>
   </table></div>
-  <p>Measure with the brakes released, then applied at 90–100 psi by a helper; the difference is applied stroke. Long-stroke chambers are identified by square air ports and/or markings — know which you have before condemning.</p>
+  <p>Measure with the brakes released, then applied at 90–100 psi by a helper; the difference is applied stroke. Limits are from 49 CFR 393.47(e), checked December 2026; Type 20 and 24 chambers with a 3-inch rated stroke have their own 2½ in limit. Long-stroke chambers are identified by square air ports and/or markings — know which you have before condemning.</p>
 
   <h3>The tests that keep you legal (and alive)</h3>
   <div class="grid2">
@@ -1766,7 +1772,7 @@ h3{margin-top:60px}
 
 <!-- ============ 11 ELECTRICAL ============ -->
 <section class="page" id="electrical">
-  <div class="kicker">Chapter 12 · Chassis & Driveline</div>
+  <div class="kicker"></div>
   <h2 class="title">Electrical &amp; Charging</h2>
   <p class="lede">Half of all "mystery" faults on a modern truck are electrical, and half of those are a <strong>bad connection pretending to be a bad component</strong>. Learn voltage-drop testing and you will out-diagnose most of the industry.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Two things live here. First, the muscle wires: batteries push power to the starter like water through a hose — and rust in a connection is a kink in that hose; the power just can&rsquo;t get through. Second, the group chat: all the truck&rsquo;s computers talk to each other on one shared wire (called <strong>J1939</strong>). When that wire gets pinched, the computers stop hearing each other, and the dashboard lights up like a Christmas tree even though the parts themselves are fine.</p><details><summary>Read the full simple story</summary>
@@ -1854,7 +1860,7 @@ h3{margin-top:60px}
 
 <!-- ============ 12 DRIVETRAIN ============ -->
 <section class="page" id="drivetrain">
-  <div class="kicker">Chapter 13 · Chassis & Driveline</div>
+  <div class="kicker"></div>
   <h2 class="title">Drivetrain</h2>
   <p class="lede">Between the flywheel and the pavement, torque gets multiplied roughly <strong>15–20×</strong> in first gear. Every component in that chain is a lever — and every one has a known way of dying.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>This is the path the engine&rsquo;s spin takes to reach the road. The <strong>clutch</strong> is a handshake between engine and gearbox — grab and release. The <strong>transmission</strong> is a set of bicycle gears: low gears for hard pulling, high gears for fast cruising. The <strong>driveshaft</strong> is a spinning pole carrying power to the back. And the <strong>differential</strong> lets the left and right wheels spin at different speeds so the truck can turn corners without hopping.</p><details><summary>Read the full simple story</summary>
@@ -1958,7 +1964,7 @@ h3{margin-top:60px}
 
 <!-- ============ 13 SUSPENSION / STEERING / WHEEL END ============ -->
 <section class="page" id="suspension">
-  <div class="kicker">Chapter 14 · Chassis & Driveline</div>
+  <div class="kicker"></div>
   <h2 class="title">Suspension, Steering &amp; Wheel End</h2>
   <p class="lede">Where the truck meets the road — and where DOT inspectors, tire budgets, and driver complaints all converge. Almost everything here is diagnosed with your hands, a pry bar, and a pattern-reading eye.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Think of the truck as a body: the springs and air bags are its <strong>knees</strong>, the steering parts are its <strong>arms</strong>, and the wheel bearings are its <strong>ankles</strong>. And here is the trick of this chapter: <strong>tires are a diary</strong>. The way a tire wears down — one edge, both edges, wavy spots — tells you exactly what is broken above it, like footprints tell you who walked by.</p><details><summary>Read the full simple story</summary>
@@ -2039,7 +2045,7 @@ h3{margin-top:60px}
     <li><strong>Bearings</strong> — opposed tapered rollers that must run with near-zero play and near-zero preload. The classic TMC-style manual adjustment: seat the bearing (torque ~200 lb-ft while rotating), back off, re-torque light (~50 lb-ft), back off a defined fraction of a turn, lock, and <strong>verify end play 0.001–0.005"</strong> with a dial indicator. Pre-adjusted/unitized hubs remove the art — and are replaced, not adjusted.</li>
     <li><strong>Lube</strong> — oil-bath hubs (steer/trailer) with a sight glass: level between lines, oil clear not milky (milky = seal letting water in). Semi-fluid grease hubs run sealed. A hub cap thrown clear of oil = bearing about to make the news.</li>
     <li><strong>Wheel seals</strong> — the drip that oils a brake lining is an OOS violation twice over (leak + contaminated friction). Install with the right driver, never crooked, never reused.</li>
-    <li><strong>Wheel fasteners</strong> — hub-piloted 10-stud, M22 flange nuts: torque to <strong>450–500 lb-ft</strong>, in a star pattern, on clean dry threads and clean mating faces — and <strong>re-torque after 50–100 miles</strong>, because joints settle. Rust streaks radiating from stud holes and shiny witness marks = nuts that have been moving. Stud-piloted (ball-seat) hardware is its own spec — never mix systems or a fluid mind will cost a wheel.</li>
+    <li><strong>Wheel fasteners</strong> — hub-piloted 10-stud, M22 flange nuts: one wheel maker (Accuride) publishes <strong>450–500 lb-ft for M22×1.5 two-piece flange nuts</strong>, with a few drops of SAE 30 oil on the outer stud threads and one drop between the nut and its flange. Star pattern, clean mating faces — and <strong>recheck after the first 50–100 miles</strong>, because joints settle. Other stud sizes take very different values, so look up <em>your</em> wheel and hub. Rust streaks radiating from stud holes and shiny witness marks = nuts that have been moving. Stud-piloted (ball-seat) hardware is its own spec — never mix systems or a fluid mind will cost a wheel.</li>
   </ul>
   <div class="callout vet"><span class="ct">Veteran's Note</span><p>Wheel-end failures announce themselves: a hub warm to the back of your hand compared to its neighbors at a fuel stop, hub oil that darkens, a hum that changes on curves. Teach drivers the walk-around hand-on-hub habit and you'll catch bearings for the cost of a coffee break.</p></div>
 
@@ -2093,7 +2099,7 @@ h3{margin-top:60px}
 
 
   <ul>
-    <li><strong>Red gladhand (supply/emergency):</strong> charges the trailer tanks and holds off the trailer spring brakes. Pull the red valve in the cab (or break this line) and the trailer brakes slam on — that is the breakaway protection working as designed, together with the tractor protection valve from Chapter 10.</li>
+    <li><strong>Red gladhand (supply/emergency):</strong> charges the trailer tanks and holds off the trailer spring brakes. Pull the red valve in the cab (or break this line) and the trailer brakes slam on — that is the breakaway protection working as designed, together with the tractor protection valve from the Air Brakes chapter.</li>
     <li><strong>Blue gladhand (service):</strong> carries the brake <em>signal</em> — pressure in this line mirrors your pedal. A leak here shows up only during brake applications, which is why applied-leak tests exist.</li>
     <li><strong>7-way connector:</strong> seven pins — ground, tail lamps, left turn, right turn, stop lamps, ABS power, and auxiliary. Corroded or spread pins here explain most "trailer lights half working" complaints. Dielectric grease in the plug twice a year prevents almost all of it.</li>
     <li><strong>After every coupling — the tug test:</strong> lock the trailer brakes, pull gently forward in low gear. The trailer must hold you. Then a flashlight on the fifth-wheel jaws to confirm they closed around the kingpin — not behind it. Thirty seconds; prevents the dropped trailer.</li>
@@ -2112,7 +2118,7 @@ h3{margin-top:60px}
 
 <!-- ============ TRAILER & REEFER ============ -->
 <section class="page" id="trailer">
-  <div class="kicker">Chapter 15 · Chassis &amp; Driveline</div>
+  <div class="kicker"></div>
   <h2 class="title">Trailer &amp; Reefer Systems</h2>
   <p class="lede">The tractor earns nothing without the box behind it. Trailers have their own brakes, lights, suspension, and — on a reefer — a whole second diesel engine. <strong>Trailer problems strand loads just as fast as engine problems</strong>, and they&rsquo;re easy to forget because the trailer isn&rsquo;t &ldquo;yours&rdquo; the way the tractor is.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A trailer is a simple machine with four things that break: its <strong>brakes</strong> (same air system as the tractor, fed through the red and blue lines), its <strong>lights</strong> (fed through the 7-way plug), its <strong>tires and wheel ends</strong> (same rules as any axle), and its <strong>landing gear</strong> (the legs that hold it up when unhooked). A <strong>reefer</strong> adds a fifth: a little diesel engine and fridge that keeps the load cold — and it has its own fuel, oil, belts, and alarms to watch.</p></div>
@@ -2121,7 +2127,7 @@ h3{margin-top:60px}
 <figcaption><b>The four trailer systems on one poster — coupling, air &amp; electrical, reefer, and liftgate.</b> Inspect the connection, control the cargo, and find the failure before departure: kingpin locked and jaws closed, glad hands sealed, ABS light out, and the reefer holding its set point.</figcaption></figure>
 
   <h3>The trailer air &amp; brake system</h3>
-  <p>Covered from the tractor side in <a onclick="go('brakes')" style="color:var(--accent);cursor:pointer">Chapter 11</a> — here&rsquo;s the trailer&rsquo;s half. Air arrives through the <strong>red (supply)</strong> line and fills the trailer&rsquo;s own reservoir; the <strong>blue (service)</strong> line carries the brake signal. The trailer has its own <strong>spring brakes</strong> that lock automatically if it loses air — which is the whole safety design: a trailer that breaks away stops itself. Trailer <strong>ABS</strong> is required and has its own light (on the driver&rsquo;s side, visible in the mirror); it self-tests at key-on.</p>
+  <p>Covered from the tractor side in <a onclick="go('brakes')" style="color:var(--accent);cursor:pointer">Chapter 22</a> — here&rsquo;s the trailer&rsquo;s half. Air arrives through the <strong>red (supply)</strong> line and fills the trailer&rsquo;s own reservoir; the <strong>blue (service)</strong> line carries the brake signal. The trailer has its own <strong>spring brakes</strong> that lock automatically if it loses air — which is the whole safety design: a trailer that breaks away stops itself. Trailer <strong>ABS</strong> is required and has its own light (on the driver&rsquo;s side, visible in the mirror); it self-tests at key-on.</p>
   <ul>
     <li><strong>Gladhand seals</strong> — the $3 rubber grommets are the #1 trailer air leak. Carry spares.</li>
     <li><strong>Trailer ABS light staying on</strong> — usually a wheel-speed sensor pushed away from its tone ring, or a chafed lead at the axle. Base brakes still work; fix before the next inspection.</li>
@@ -2165,7 +2171,7 @@ h3{margin-top:60px}
 
 <!-- ============ 16 DIAGNOSTIC THINKING ============ -->
 <section class="page" id="diagthink">
-  <div class="kicker">Chapter 16 · The Master Layer</div>
+  <div class="kicker"></div>
   <h2 class="title">Diagnostic Thinking — How a Master Thinks</h2>
   <p class="lede">Tools are cheap. Parts are expensive. <strong>Thinking is what separates a mechanic from a parts changer</strong> — and thinking can be learned, because it is a method, not a talent.</p>
 
@@ -2220,7 +2226,7 @@ h3{margin-top:60px}
 
 <!-- ============ 14 COMMON FAILURES (by CMJ) ============ -->
 <section class="page" id="failures">
-  <div class="kicker">Chapter 17 · The Master Layer · Written by CMJ</div>
+  <div class="kicker"></div>
   <h2 class="title">Common Failures — Why Trucks Really Break</h2>
   <p class="lede">A truck almost never breaks without warning. <strong>It whispers before it screams.</strong> Strange noises, little leaks, funny smells, weak power, extra smoke, a warning light — the truck is trying to tell you something. The smartest mechanics don&rsquo;t fix the broken part first. They ask: <strong>&ldquo;What made this part die?&rdquo;</strong> Because every broken part has a parent problem.</p>
 
@@ -2258,7 +2264,7 @@ h3{margin-top:60px}
 
 <!-- ============ 15 READING WORN PARTS ============ -->
 <section class="page" id="worn">
-  <div class="kicker">Chapter 18 · The Master Layer</div>
+  <div class="kicker"></div>
   <h2 class="title">Reading Worn Parts</h2>
   <p class="lede">Parts don't just fail — they <strong>testify</strong>. The difference between a parts-changer and a master is that the master reads every component that comes off the truck, because the failure pattern names the cause that's still bolted to the chassis.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A broken part is like a crime scene: it always leaves clues about <em>who did it</em>. A bearing worn on one edge says "something is crooked." Scratches say "there was dirt in the oil." Burnt black color says "there was no oil at all." Never throw a broken part in the bin without reading it first — because the <strong>criminal is still on the truck</strong>, waiting to kill the new part too.</p><details><summary>Read the full simple story</summary>
@@ -2427,7 +2433,7 @@ h3{margin-top:60px}
 
 <!-- ============ 15 PROCEDURES & SPECS ============ -->
 <section class="page" id="procedures">
-  <div class="kicker">Chapter 19 · The Master Layer</div>
+  <div class="kicker"></div>
   <h2 class="title">Procedures &amp; Specs</h2>
   <p class="lede">The bench-tested procedures behind every diagnosis in this reference, step by step — plus the map to the <strong>serial-number-exact data</strong> that no general reference can responsibly print.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>These are recipes — like baking a cake. Follow the steps in order, don&rsquo;t skip any, and you get the same good result every time. Where a number depends on your exact engine (like oven temperature depends on your exact oven), the step tells you to look it up — and the end of this chapter shows exactly where to look.</p><details><summary>Read the full simple story</summary>
@@ -2454,7 +2460,7 @@ h3{margin-top:60px}
     <li>Chock the wheels, release the parking brakes, build full system pressure (engine off).</li>
     <li>Mark each pushrod at the chamber face, brakes released.</li>
     <li>Helper makes and holds a full application at <span class="chip b">90–100 psi</span>.</li>
-    <li>Measure marked point travel = <strong>applied stroke</strong>. Compare against the limit table in Chapter 10 for the chamber type and stroke design.</li>
+    <li>Measure marked point travel = <strong>applied stroke</strong>. Compare against the limit table in the Air Brakes chapter for the chamber type and stroke design.</li>
     <li>Over-stroke on an automatic slack = <strong>function-test the adjuster</strong> (it should ratchet on repeated applications); replace it if it doesn't self-recover. Manually tightening a failed auto-slack hides the violation without fixing it.</li>
   </ol>
 
@@ -2508,7 +2514,7 @@ h3{margin-top:60px}
   <h3>Torque quick reference — typical values, confirm OEM</h3>
   <div class="twrap"><table>
     <tr><th>Fastener</th><th>Typical Spec</th><th>Notes</th></tr>
-    <tr><td>Wheel nuts, hub-piloted M22 flange</td><td class="m">450–500 lb-ft</td><td>Clean dry threads, star pattern, re-torque at 50–100 mi</td></tr>
+    <tr><td>Wheel nuts, hub-piloted M22 flange</td><td class="m">450–500 lb-ft</td><td>Accuride ACC1.009, M22×1.5 two-piece flange nuts only. Oil outer threads and nut-to-flange joint per that sheet; recheck at 50–100 mi. M20 studs are far lower — confirm your wheel/hub maker</td></tr>
     <tr><td>Wheel bearing adjusting nut</td><td class="m">200 → back off → 50 lb-ft</td><td>Per RP-618 sequence above; verify end play</td></tr>
     <tr><td>Spring U-bolts</td><td class="m">270–420 lb-ft (size-dependent)</td><td>Re-torque after settling; never reuse stretched U-bolts</td></tr>
     <tr><td>Driveshaft strap/bearing-cap bolts</td><td class="m">45–60 lb-ft (series-dependent)</td><td>Always with thread locker per maker; torque, not impact</td></tr>
@@ -2533,7 +2539,7 @@ h3{margin-top:60px}
 
 <!-- ============ 16 FLEET ECONOMICS ============ -->
 <section class="page" id="economics">
-  <div class="kicker">Chapter 20 · The Master Layer</div>
+  <div class="kicker"></div>
   <h2 class="title">Fleet Economics</h2>
   <p class="lede">The master mechanic's final skill isn't mechanical: it's knowing <strong>when a repair is a good investment and when it's throwing money at a truck that's already told you its answer</strong>. Every wrench decision is a money decision.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A truck is a worker: it earns money when it drives and costs money when it doesn&rsquo;t. A new truck costs a lot in payments; an old truck costs a lot in repairs; the cheapest years are in the middle. The whole game of this chapter is one idea: <strong>fixing a truck on YOUR schedule in YOUR garage is always cheaper than the truck breaking on the road</strong> — because a breakdown charges you three times: the repair, the tow, and the load that didn&rsquo;t arrive.</p><details><summary>Read the full simple story</summary>
@@ -2617,7 +2623,7 @@ h3{margin-top:60px}
 
 <!-- ============ 20 WINTER SURVIVAL ============ -->
 <section class="page" id="winter">
-  <div class="kicker">Chapter 21 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">Winter Survival</h2>
   <p class="lede">Cold is where fleets lose trucks. Not on the mountain — in the parking lot at 5 a.m., when the truck that ran fine yesterday won&rsquo;t start, won&rsquo;t build air, or won&rsquo;t take fuel. <strong>Winter failures are almost all preventable</strong> — but only by the person who prepared in October.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Cold does four cruel things to a truck. It turns diesel to <strong>wax</strong> (won&rsquo;t flow). It weakens <strong>batteries</strong> right when the engine is hardest to turn. It freezes the <strong>water</strong> hiding in the air system into ice that blocks the brakes. And it freezes the <strong>DEF</strong>. Every one is beaten by preparation, not repair — the driver who fuels right, plugs in, and drains tanks never meets the tow truck.</p></div>
@@ -2631,7 +2637,7 @@ h3{margin-top:60px}
   <h3>Enemy 2 — Batteries lose their muscle</h3>
   <p>A battery at 0&deg;F delivers only about <strong>half</strong> its rated cranking power — at the exact moment cold, thick oil makes the engine hardest to turn. This is why marginal batteries that &ldquo;worked fine&rdquo; in September author January no-starts.</p>
   <ul>
-    <li><strong>Load-test the whole bank in the fall</strong> — every battery, individually. One weak teammate drags the set down (Chapter 12). Replace as a matched set before the cold, not during it.</li>
+    <li><strong>Load-test the whole bank in the fall</strong> — every battery, individually. One weak teammate drags the set down (Chapter 18). Replace as a matched set before the cold, not during it.</li>
     <li><strong>Clean and protect terminals</strong> — corrosion adds resistance exactly when you can least afford voltage loss.</li>
     <li><strong>Use the block heater.</strong> Plugged in overnight, it keeps the coolant &mdash; and the oil around it &mdash; warm enough to crank and fire easily. The single best cold-start tool there is.</li>
     <li><strong>Right winter oil.</strong> A correct-viscosity oil (the &ldquo;W&rdquo; winter number) flows at startup; too-thick oil is like cranking against glue.</li>
@@ -2639,7 +2645,7 @@ h3{margin-top:60px}
   <h3>Enemy 3 — Water in the air system freezes</h3>
   <p>The compressor pushes a little water into the air tanks with every stroke. In summer you drain it; in winter, undrained water <strong>freezes into ice</strong> that blocks valves, sticks brakes, and causes the classic <strong>February morning with no air and no release</strong>.</p>
   <ul>
-    <li><strong>The air dryer is your winter hero</strong> — a fresh desiccant cartridge going into winter keeps water out of the system entirely. Milky water at the wet-tank drain means the cartridge is overdue (Chapter 11).</li>
+    <li><strong>The air dryer is your winter hero</strong> — a fresh desiccant cartridge going into winter keeps water out of the system entirely. Milky water at the wet-tank drain means the cartridge is overdue (Chapter 22).</li>
     <li><strong>Drain all tanks</strong> at the end of each day in deep cold — pull every drain until only air hisses.</li>
     <li><strong>The dryer needs its heater.</strong> The purge valve has an electric heater to keep itself from freezing; verify it works (amp-clamp it) in the fall. A frozen purge valve is a truck that won&rsquo;t build air.</li>
     <li><strong>Alcohol evaporators / air-line antifreeze</strong> help on older trucks, but they treat the symptom — a working dryer treats the cause.</li>
@@ -2672,7 +2678,7 @@ h3{margin-top:60px}
 
 <!-- ============ 17 PM SCHEDULES ============ -->
 <section class="page" id="pm">
-  <div class="kicker">Chapter 22 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">PM Schedules &amp; Checklists</h2>
   <p class="lede">Preventive maintenance is the entire business case of a fleet shop: <strong>every dollar of scheduled work replaces three to ten dollars of breakdown</strong>, plus the tow, the late load, and the driver sitting. Here is the classic A/B/C/D structure, ready to adapt.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>This is the dentist plan for trucks. Small checkups often (clean, look, tighten), medium checkups sometimes (change the oil, test everything), and a big deep checkup once a year. Why? Because a small cavity is cheap and a root canal is not. Every problem found in the garage is a breakdown that never happens on the highway.</p><details><summary>Read the full simple story</summary>
@@ -2743,7 +2749,7 @@ h3{margin-top:60px}
 
 <!-- ============ TOOLS OF THE TRADE ============ -->
 <section class="page" id="tools">
-  <div class="kicker">Chapter 23 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">Tools of the Trade</h2>
   <p class="lede">You can&rsquo;t diagnose what you can&rsquo;t measure. The right tools turn guessing into knowing — and most of the ones that matter cost less than a single wrong part. Here&rsquo;s what to own, what each one actually tells you, and where to spend versus save.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>A mechanic&rsquo;s real tools aren&rsquo;t the wrenches — those just turn bolts. The tools that make you <em>smart</em> are the ones that <strong>measure and reveal</strong>: a laptop that reads the truck&rsquo;s mind, a meter that finds the hidden broken wire, a gauge that shows the leak, a light that sees inside the cylinder. Buy the measuring tools first; they pay for themselves the first day you don&rsquo;t buy a wrong part.</p></div>
@@ -2785,7 +2791,7 @@ h3{margin-top:60px}
 
 <!-- ============ DOT COMPLIANCE ============ -->
 <section class="page" id="dot">
-  <div class="kicker">Chapter 24 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">DOT Compliance &amp; the Driver&rsquo;s Side</h2>
   <p class="lede">The best-maintained truck in the country still gets shut down for a paperwork error or a burned-out lamp. Compliance is a system too — and like every system in this book, it fails at predictable points and rewards the person who prepared. This is the side that keeps your authority alive.</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>The government tracks two things: is the <strong>truck</strong> safe, and is the <strong>driver</strong> safe. The truck side is inspections and repairs (most of this book). The driver side is <strong>hours</strong> (are they too tired?), <strong>logs</strong> (can they prove it?), and <strong>qualifications</strong> (license and medical card current?). Every roadside inspection checks both. A good score keeps your insurance affordable and your trucks rolling; a bad one invites more inspections and can shut you down.</p></div>
@@ -2811,7 +2817,7 @@ h3{margin-top:60px}
     <li><strong>Level 5 — Vehicle only.</strong> The truck inspected without the driver present.</li>
     <li><strong>Level 6 — Radioactive.</strong> Enhanced inspection for certain hazmat.</li>
   </ul>
-  <div class="callout warn"><span class="ct">Out of Service</span><p>An inspection can place the <strong>driver</strong> out of service (no valid license/medical, hours violation, impairment) or the <strong>vehicle</strong> out of service (brakes out of adjustment, steering play, bald tires, bad lights, leaking fuel). Out-of-service means it does not move until fixed — and every violation feeds your CSA score. The annual inspection form in <a onclick="go('pm')" style="color:var(--accent);cursor:pointer">Chapter 22</a> is the same checklist the inspector uses; walk it first.</p></div>
+  <div class="callout warn"><span class="ct">Out of Service</span><p>An inspection can place the <strong>driver</strong> out of service (no valid license/medical, hours violation, impairment) or the <strong>vehicle</strong> out of service (brakes out of adjustment, steering play, bald tires, bad lights, leaking fuel). Out-of-service means it does not move until fixed — and every violation feeds your CSA score. The annual inspection form in <a onclick="go('pm')" style="color:var(--accent);cursor:pointer">Chapter 5</a> is the same checklist the inspector uses; walk it first.</p></div>
 
   <h3>CSA scores — your fleet&rsquo;s report card</h3>
   <p><strong>CSA</strong> (Compliance, Safety, Accountability) is how the FMCSA scores carriers from inspection and crash data, grouped into <strong>BASICs</strong> — categories like Vehicle Maintenance, Unsafe Driving, Hours-of-Service, and Driver Fitness. Every violation adds points weighted by severity and recency. Why it matters to your wallet:</p>
@@ -2825,7 +2831,7 @@ h3{margin-top:60px}
   <h3>The paperwork that keeps you legal</h3>
   <ul>
     <li><strong>Driver:</strong> valid CDL with the right endorsements, current <strong>medical card</strong> (DOT physical), and clean ELD/logs.</li>
-    <li><strong>Truck:</strong> current <strong>annual inspection</strong> (Chapter 22), registration/plates, IFTA and IRP where applicable, and the daily <strong>DVIR</strong> — the driver&rsquo;s defect report.</li>
+    <li><strong>Truck:</strong> current <strong>annual inspection</strong> (Chapter 5), registration/plates, IFTA and IRP where applicable, and the daily <strong>DVIR</strong> — the driver&rsquo;s defect report.</li>
     <li><strong>Carrier:</strong> active operating authority (MC/DOT number), insurance on file, and a maintenance file per unit proving the work was done.</li>
   </ul>
   <div class="callout vet"><span class="ct">Veteran&rsquo;s Note</span><p>The DVIR ties the whole book together: the driver reports a defect, the shop fixes it, and the signed record proves it — which satisfies FMCSA, protects your CSA score, and builds the maintenance history that wins warranty claims and resale value. The cheapest compliance tool you own is a driver who reports problems and a shop that fixes them fast. Everything else is paperwork around that one habit.</p></div>
@@ -2837,7 +2843,7 @@ h3{margin-top:60px}
 
 <!-- ============ 15 TROUBLESHOOTER ============ -->
 <section class="page" id="troubleshoot">
-  <div class="kicker">Chapter 25 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">The Troubleshooter</h2>
   <p class="lede">Pick the symptom, answer the questions the way a 20-year tech would ask them, and walk to a diagnosis. Every path here follows the shop discipline: <strong>cheap tests before expensive parts.</strong></p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>This works like a game of 20 Questions. Tell me what the truck is doing wrong, answer a few simple questions, and the path leads you to the answer — always trying the cheap and easy checks first, because guessing with expensive parts is how repair bills get fat.</p><details><summary>Read the full simple story</summary>
@@ -2860,9 +2866,9 @@ h3{margin-top:60px}
 
 <!-- ============ 16 FAULT CODES ============ -->
 <section class="page" id="codes">
-  <div class="kicker">Chapter 26 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">Fault Code Reference</h2>
-  <p class="lede">The J1939 codes you'll actually meet, with the <strong>field-truth causes</strong> behind them — not just the textbook definition. SPN = what parameter; FMI = how it failed (see the FMI table in <a onclick="go('electrical')" style="color:var(--accent);cursor:pointer">Chapter 11</a>).</p>
+  <p class="lede">The J1939 codes you'll actually meet, with the <strong>field-truth causes</strong> behind them — not just the textbook definition. SPN = what parameter; FMI = how it failed (see the FMI table in <a onclick="go('electrical')" style="color:var(--accent);cursor:pointer">Chapter 22</a>).</p>
   <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>When the truck feels sick, its computer writes little notes. Each note has two parts: <strong>SPN</strong> = <em>which body part hurts</em> (the oil? a sensor? the turbo?), and <strong>FMI</strong> = <em>how it hurts</em> (too high? too low? not answering?). One important rule: a code is a <strong>witness, not the criminal</strong>. It tells you where it hurts — finding out why is your job, and this table gives you the usual suspects.</p><details><summary>Read the full simple story</summary>
 <p><strong>The idea:</strong> when the truck feels sick, its computers write little notes. Each note has two halves: <strong>SPN = which body part</strong> (oil pressure? a NOx sensor? the turbo control?), and <strong>FMI = how it hurts</strong>. The FMI is the half people skip, and it changes everything:</p>
 <ol>
@@ -2893,7 +2899,7 @@ h3{margin-top:60px}
 
 <!-- ============ 17 GLOSSARY ============ -->
 <section class="page" id="glossary">
-  <div class="kicker">Chapter 27 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">Glossary</h2>
   <p class="lede">The language of the shop floor. Use the letters to jump; use <strong>/</strong> to search everything.</p>
   <div class="alpha" id="alphabar"></div>
@@ -2903,10 +2909,11 @@ h3{margin-top:60px}
 
 <!-- ============ 21 QUIZ ============ -->
 <section class="page" id="quiz">
-  <div class="kicker">Chapter 28 · Shop Tools</div>
+  <div class="kicker"></div>
   <h2 class="title">Knowledge Quiz</h2>
-  <p class="lede">Test yourself on everything in this reference. Instant feedback, plain-language explanations, and a mechanic rank at the end. <strong>Wrong answers teach more than right ones</strong> — every miss links you back to the chapter to re-read.</p>
-  <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Reading builds knowledge, but <strong>answering questions builds memory</strong> — your brain keeps what it has to work for. Take the 10-question quick quiz often (coffee-break size), and the full exam once you feel strong. Don&rsquo;t fear wrong answers: each one shows the explanation AND where to re-read. Miss it twice, and you&rsquo;ll never miss it again.</p></div>
+  <p class="lede">Practice on any chapter, or take the final knowledge exam when you are ready. Every answer comes with a plain-language reason. <strong>Wrong answers teach more than right ones</strong> — every miss links you back to the chapter to re-read.</p>
+  <div class="callout plain"><span class="ct">In Plain English — the simple version</span><p>Reading builds knowledge, but <strong>answering questions builds memory</strong> — your brain keeps what it has to work for. Take the 10-question quick quiz often (coffee-break size), and the final knowledge exam once you feel strong. Don&rsquo;t fear wrong answers: each one shows the explanation AND where to re-read. Miss it twice, and you&rsquo;ll never miss it again.</p></div>
+  <div id="exampanel"></div>
   <div id="qzhome"></div>
   <div id="qzplay" style="display:none">
     <div class="qzmeta"><span id="qzcount"></span><span id="qzrun"></span></div>
@@ -2925,7 +2932,7 @@ h3{margin-top:60px}
 
 <!-- ============ 25 CAPSTONE ============ -->
 <section class="page" id="capstone">
-  <div class="kicker">Chapter 29 · The Capstone · Designed by CMJ</div>
+  <div class="kicker"></div>
   <h2 class="title">How Everything Works Together</h2>
   <p class="lede">No new parts in this chapter. Instead: <strong>five real problems traveling through many systems at once</strong> — because that is what real trucks do. Chapters teach components. This chapter teaches the connections. Walk these five stories and you are not learning the truck anymore — you are diagnosing it.</p>
 
@@ -2964,7 +2971,7 @@ h3{margin-top:60px}
 
   <h3>Story 3 — &ldquo;It won&rsquo;t start&rdquo;</h3>
   <div class="complaint">&ldquo;Dead this morning. Put a starter in it?&rdquo;</div>
-  <p>The wake-up sequence from Chapter 8 IS the diagnostic ladder — failures happen in order:</p>
+  <p>The wake-up sequence from Chapter 13 IS the diagnostic ladder — failures happen in order:</p>
   <ol>
     <li><strong>Batteries</strong> — rested voltage, each tested alone.</li>
     <li><strong>Connections</strong> — voltage-drop both sides while cranking. <em>There: 1.8 volts lost across a green-crusted ground cable.</em></li>
@@ -2979,7 +2986,7 @@ h3{margin-top:60px}
 
   <h3>Story 4 — &ldquo;Three warning lights at once&rdquo;</h3>
   <div class="complaint">&ldquo;ABS, check engine, AND transmission lights all just came on. It&rsquo;s a disaster.&rdquo;</div>
-  <p>The beginner sees three broken systems and starts pricing three repairs. The master remembers Chapter 12: all those computers talk on <strong>one shared wire</strong> — and when the group chat goes down, every member looks broken at once.</p>
+  <p>The beginner sees three broken systems and starts pricing three repairs. The master remembers Chapter 18: all those computers talk on <strong>one shared wire</strong> — and when the group chat goes down, every member looks broken at once.</p>
   <p>One measurement settles it: resistance across the J1939 pair. <strong>60 ohms</strong> = healthy chat, look elsewhere. <strong>120</strong> = half the network unplugged. <strong>Near zero</strong> = the pair is pinched together somewhere. This story read 0.3 ohms — a harness rubbed through at a crossmember, one winter of vibration deep. One wire repaired; three &ldquo;failed systems&rdquo; resurrected simultaneously.</p>
   <p><strong>The lesson: many alarms at once usually means one messenger down — not many emergencies.</strong></p>
 
@@ -3058,10 +3065,10 @@ h3{margin-top:60px}
   <p><strong>What it is:</strong> wedges placed snug against the tires so the truck physically cannot roll, even if the brakes release or a line is opened.</p>
   <ol class="stepnums">
     <li>Park on level ground where you can. Apply the parking brakes.</li>
-    <li>Place chocks on <strong>both</strong> sides of a tire (front and back), on at least one axle — more if the ground slopes or you'll be releasing air.</li>
-    <li>Only then begin work. If your job will release system air (and therefore the spring brakes), the chocks are the <em>only</em> thing holding the truck. Treat them that seriously.</li>
+    <li>Place chocks on <strong>both</strong> sides of a tire (front and back), on at least one axle — more if the ground slopes, or if the job will release the parking brakes.</li>
+    <li>Only then begin work. Some jobs <strong>release the parking brakes on purpose</strong> — measuring brake stroke, the air-leak test, or caging a spring brake. During those jobs the chocks are the <em>only</em> thing holding the truck. Treat them that seriously.</li>
   </ol>
-  <div class="callout vet"><span class="ct">What a professional notices</span><p>A veteran chocks before they do anything else, and they chock <em>against the direction of any slope</em>. They also know that draining the air releases the spring parking brakes — so on an air-released job, the wheel chocks are not a backup, they are the primary restraint. New techs forget this and let a "parked" truck roll the instant the air hisses out.</p></div>
+  <div class="callout vet"><span class="ct">What a professional notices</span><p>A veteran chocks before anything else, on the <em>downhill</em> side first. They also keep one rule straight in their head: <strong>air OUT = spring brakes ON. Air IN (or a caged spring) = spring brakes OFF.</strong> So the dangerous moments are not when the air drains away. They are when someone builds air and pushes in the yellow knob, or when a spring has been caged with its bolt — a caged spring cannot hold the truck at all, no matter what the gauges say.</p></div>
 
   <h3>Lifting, jack stands, cribbing &amp; working underneath</h3>
   <p><strong>What it is:</strong> raising the truck with a rated jack, then transferring the entire load onto rated <strong>jack stands</strong> (or solid cribbing) before any body part goes underneath. A jack is for <em>lifting</em>; a stand is for <em>holding</em>.</p>
@@ -3082,7 +3089,8 @@ h3{margin-top:60px}
   <div class="callout stop"><span class="ct">STOP — spring-brake chambers store lethal force</span><p>The parking brake on a heavy truck is held by a <strong>giant coiled spring</strong> inside the brake chamber, held back only by air pressure. Releasing that air lets the spring slam the brakes on — and if the chamber is opened or the clamp band is cut without the spring being <strong>caged</strong> (mechanically wound back with the correct tool), the spring can launch out with enough force to kill. <strong>Do not disassemble, cut, or unclamp a spring-brake chamber.</strong> Caging and replacing spring brakes is a trained procedure with a specific tool and sequence. Get qualified help.</p></div>
 
   <h3>Bleeding off stored air &amp; stored hydraulic pressure</h3>
-  <p><strong>Air:</strong> before opening any air line, fitting, or valve, drain the system through the tank drain valves until the gauges read zero and the hiss stops. Remember: draining air also releases the spring parking brakes, so the wheels must already be chocked.</p>
+  <p><strong>Air:</strong> before opening any air line, fitting, or valve, drain the system through the tank drain valves until the gauges read zero and the hiss stops. </p>
+  <div class="callout why"><span class="ct">Get this one the right way round</span><p><strong>Draining the air makes the spring brakes come ON</strong> — the springs are no longer held back, so pushrods and slack adjusters <em>move with force</em> as the pressure falls. Keep hands clear of them while air drains. Do not rely on those brakes to hold the truck, though: a caged spring, a broken spring, a badly worn or out-of-adjustment brake, or an axle with no spring brakes will not hold. That is why you chock first, every time.</p></div>
   <p><strong>Hydraulics:</strong> a raised dump body, liftgate, or wet-kit cylinder holds its load on trapped oil. That oil can hold tons in the air for days. <strong>Never</strong> work under a raised body supported only by hydraulics — install the body prop or safety stand the manufacturer provides, then relieve pressure at the control valve before opening any hydraulic fitting.</p>
   <div class="callout stop"><span class="ct">STOP — high-pressure fluid injection</span><p>A pinhole leak in a common-rail fuel line (over 30,000 psi, example) or a hydraulic hose can inject a jet of fluid <em>through your skin</em> without you feeling a cut. It looks minor and becomes a limb-threatening surgical emergency within hours. <strong>Never</strong> run a hand along a hose to find a pressurized leak. Look with a piece of cardboard and your eyes protected, diagnose the high side with data and gauges, and if injection is even possible, get to an ER immediately and tell them it's an injection injury.</p></div>
 
@@ -3090,7 +3098,7 @@ h3{margin-top:60px}
   <p><strong>What goes wrong:</strong> a hot cooling system is <em>pressurized</em>, which raises coolant's boiling point above 212°F. Crack the cap while it's hot and the pressure drops, the superheated coolant flashes to steam, and it erupts — scalding face and arms. <strong>Let the engine cool</strong> and relieve pressure slowly through the proper steps before opening a cooling system. The same patience applies to exhaust and aftertreatment components, which stay dangerously hot long after shutdown and reach extreme temperatures during a DPF regeneration.</p>
 
   <h3>Rotating equipment &amp; the automatic fan</h3>
-  <div class="callout stop"><span class="ct">STOP — the fan can start with the key off</span><p>Many trucks have a <strong>thermostatically or ECM-controlled cooling fan</strong> that can spin up on its own — even with the ignition off — if the engine or A/C is hot. Keep hands, tools, and rags out of the fan shroud whenever the engine is warm, and disable the fan per OEM procedure before reaching in. Belts, driveshafts, and PTO shafts are just as unforgiving. Assume anything that <em>can</em> spin <em>will</em>, at the worst moment.</p></div>
+  <div class="callout stop"><span class="ct">STOP — fans and engines can start without you</span><p>Three separate traps. <strong>(1) Engine running:</strong> the fan clutch can lock up at any second when coolant, intake air or A/C pressure rises — a still fan is not a safe fan. <strong>(2) Engine off, but the truck restarts itself:</strong> idle-management and battery-protection systems can crank the engine on their own to charge batteries or hold cab temperature. Disable the system and isolate the batteries before you reach in. <strong>(3) Electric fans</strong> (common on APUs, reefers, and electric or hybrid trucks) can run with the key off. Belts, driveshafts and PTO shafts are just as unforgiving. Assume anything that <em>can</em> spin <em>will</em>.</p></div>
 
   <h3>Battery hazards: explosion, acid &amp; arc; and safe jump-starting</h3>
   <p><strong>What goes wrong:</strong> a charging or hard-worked battery vents <strong>hydrogen</strong>, which is explosive. A spark near it — from a dropped tool, a last-connected clamp, or a cigarette — can detonate the gas and spray acid. That's why the final jumper connection is made <em>away</em> from the battery.</p>
@@ -3104,7 +3112,7 @@ h3{margin-top:60px}
 
   <h3>Welding, tire, and multi-piece wheel precautions</h3>
   <p><strong>Welding:</strong> before welding on a truck, disconnect the batteries and protect electronic modules, keep fuel and DEF vapors away, have a fire watch and extinguisher ready, and never weld on or near a charged air tank, a fuel tank, or a mounted, inflated tire.</p>
-  <div class="callout stop"><span class="ct">STOP — tire &amp; wheel service can be fatal</span><p>A large truck tire holds enormous energy. If it lets go during inflation or if a <strong>multi-piece (split-rim) wheel</strong> separates, the parts fly with lethal force. Servicing truck tires is covered by a specific OSHA standard (29 CFR 1910.177) that requires training, a clip-on chuck with a remote gauge and inline valve, and inflating inside a <strong>safety cage</strong> or restraining device — with no one standing in the trajectory. <strong>Do not</strong> inflate or service a truck tire, and never re-inflate a run-flat or seat a bead, without that training and equipment. Get a qualified tire technician.</p></div>
+  <div class="callout stop"><span class="ct">STOP — tire &amp; wheel service can be fatal</span><p>A large truck tire holds enormous energy. If it lets go during inflation or if a <strong>multi-piece (split-rim) wheel</strong> separates, the parts fly with lethal force. Servicing truck tires is covered by a specific OSHA standard (29 CFR 1910.177) that requires training, a clip-on chuck, an in-line valve with a gauge or preset regulator, enough hose to stand clear, and a <strong>safety cage</strong> or other restraint (a one-piece wheel may instead be fully bolted on the vehicle or behind a barrier) — with no one standing in the trajectory. A tire that has been driven at 80% or less of its proper pressure may be damaged inside: the rule says to let all the air out by removing the valve core <em>before</em> the wheel comes off. <strong>Do not</strong> inflate or service a truck tire without that training and equipment. Get a qualified tire technician.</p></div>
 
   <h3>Chemicals, spills, fire &amp; housekeeping</h3>
   <p><strong>Chemical safety:</strong> every chemical in the shop has a <strong>Safety Data Sheet (SDS)</strong> that lists its hazards, PPE, and first aid, and containers must be labeled. Know where the SDS binder (or system) is before you need it. This is required under OSHA's Hazard Communication Standard.</p>
@@ -3117,7 +3125,7 @@ h3{margin-top:60px}
 
   <div class="callout why"><span class="ct">Why this matters — the analogy</span><p>Controlling energy is like <strong>making a gun safe before you clean it</strong>: you don't clean around the danger, you remove it first — drop the magazine, clear the chamber, and check with your own eyes. A truck is the same. You don't work around the stored air, the coiled spring, and the raised body — you release each one on purpose and prove it's safe before your hands go in. Every experienced tech does this automatically, and it's why they still have all their fingers.</p></div>
 
-  <div class="failbox"><h5>Realistic troubleshooting example — "just a quick brake job"</h5><div class="fsym">Situation: a new tech is told to replace a leaking brake chamber on a trailer parked on a slight downhill.</div><p><strong>The trap:</strong> the chamber is a <em>spring brake</em>. The tech drains the air to stop the leak, not realizing that draining the air (a) released the spring parking brakes — and the trailer, on a slope with no chocks, is now held by nothing — and (b) the leaking chamber still has a caged-or-not spring inside. <strong>The right sequence:</strong> chock both sides of the wheels first; confirm the trailer cannot roll; recognize the spring-brake hazard; and because caging/replacing a spring chamber is a trained procedure, get qualified help and the caging tool rather than cutting the clamp band. <strong>Why the shortcut is deadly:</strong> unclamping a loaded spring brake has launched components through sheet metal and through people. The two-minute chock-and-ask step is what separates a routine job from a fatality.</p></div>
+  <div class="failbox"><h5>Realistic troubleshooting example — "just a quick brake job"</h5><div class="fsym">Situation: a new tech is told to replace a leaking spring-brake chamber on a trailer parked on a slight downhill.</div><p><strong>The trap:</strong> with the air gone, the trailer's spring brakes are ON and the trailer feels rock solid, so nobody bothers with chocks. But the job requires <em>caging</em> the spring — winding it back with a bolt — and a caged brake no longer holds anything. Cage one and the trailer has less parking brake than you think; cage the rest "to free it up" and it has none. On a slope, it rolls. <strong>The right sequence:</strong> chock both sides of the wheels first; confirm the trailer cannot move even with every brake released; then stop, because caging and replacing a spring chamber is a trained procedure needing the right tool and the maker's instructions. <strong>Why the shortcut is deadly:</strong> taking the clamp band off a chamber whose spring is not caged can fire the housing off with lethal force.</p></div>
 
   <div class="kcheck"><span class="ct">Knowledge check</span>
     <ol>
@@ -3185,7 +3193,7 @@ h3{margin-top:60px}
   <h3>Interviewing the driver</h3>
   <p>The driver is your first and best sensor. Ask open questions, then narrow: <em>When did it start? Does it happen cold, hot, loaded, on hills, in the rain? Does a light come on? Did anything change — a repair, a fuel stop, a wash? Is it getting worse?</em> A precise complaint aims the whole diagnosis; a vague one wastes hours. Repeat back what you heard so the driver can correct you.</p>
 
-  <div class="callout oops"><span class="ct">Common beginner mistake</span><p>Treating "handle my complaint list" or a driver's guess as the diagnosis. The driver reports <em>symptoms</em>, not causes. "It needs injectors" from a driver is a symptom of frustration, not a test result. Log what they observed; then prove the cause yourself.</p></div>
+  <div class="callout oops"><span class="ct">Common beginner mistake</span><p>Treating the driver's guess as the diagnosis. The driver reports <em>symptoms</em>, not causes. "It needs injectors" from a driver is a symptom of frustration, not a test result. Log what they observed; then prove the cause yourself.</p></div>
 
   <h3>Writing the repair order (RO)</h3>
   <p>The repair order is the legal and financial record of the job. A good RO captures the <strong>three C's</strong>: the <strong>Complaint</strong> (what the driver reported, in their words), the <strong>Cause</strong> (what you proved was wrong, with the measurements that prove it), and the <strong>Correction</strong> (what you did, the parts by number, and the verification result). Note the VIN, ESN, odometer/hours, date, and your name. Clear, honest ROs protect the shop in a warranty claim or a dispute, and they build the service history the <em>next</em> diagnosis will rely on.</p>
@@ -3232,14 +3240,14 @@ h3{margin-top:60px}
 
   <span class="reviewed">Last reviewed: August 2026 · A/C service requires EPA Section 609 certification — see notes below</span>
 
-  <div class="callout stop"><span class="ct">STOP — refrigerant work is regulated and hazardous</span><p>You may <strong>not</strong> legally vent refrigerant to the atmosphere, and opening the A/C system requires <strong>EPA Section 609 certification</strong> and approved recovery equipment. Liquid refrigerant hitting skin or eyes causes instant frostbite, and refrigerant under pressure can injure. This chapter teaches you how the system <em>works</em> and how it's <em>tested</em> — it does not qualify you to open, recover, or charge a system. That work is done by a 609-certified technician with the right machine.</p></div>
+  <div class="callout stop"><span class="ct">STOP — refrigerant work is regulated and hazardous</span><p>Knowingly venting refrigerant is illegal. And anyone who services a vehicle A/C system <strong>for payment of any kind — which includes a paid fleet mechanic working on company trucks — must hold EPA Section 609 certification</strong> and use approved equipment. Liquid refrigerant hitting skin or eyes causes instant frostbite, and refrigerant under pressure can injure. This chapter teaches you how the system <em>works</em> and how it's <em>tested</em> — it does not qualify you to open, recover, or charge a system. That work is done by a 609-certified technician with the right machine.</p></div>
 
   <h3>The refrigeration cycle — follow the refrigerant around the loop</h3>
   <div class="flow">
     <div class="fbox cold">EVAPORATOR<small>Inside the cab. Refrigerant boils here, soaking up cab heat → cold air blows out the vents</small></div><div class="farr">→</div>
     <div class="fbox">COMPRESSOR<small>Belt-driven pump. Squeezes the low-pressure gas into a hot, high-pressure gas</small></div><div class="farr">→</div>
     <div class="fbox hot">CONDENSER<small>In front of the radiator. The hot gas dumps its heat to outside air and turns back to liquid</small></div><div class="farr">→</div>
-    <div class="fbox">RECEIVER-DRIER<br>/ ACCUMULATOR<small>Stores liquid, removes moisture &amp; debris</small></div><div class="farr">→</div>
+    <div class="fbox">RECEIVER-DRIER<small>Expansion-valve systems: sits here, stores liquid, traps moisture. (Orifice-tube systems use an ACCUMULATOR instead, placed after the evaporator, before the compressor)</small></div><div class="farr">→</div>
     <div class="fbox cold">EXPANSION VALVE<br>/ ORIFICE TUBE<small>A tiny restriction. Drops the pressure so the liquid can boil again — back to the evaporator</small></div>
   </div>
   <p><strong>The two sides:</strong> everything from the compressor outlet to the expansion device is the <strong>high side</strong> (hot, high pressure). Everything from the expansion device back to the compressor inlet is the <strong>low side</strong> (cold, low pressure). The expansion valve and the compressor are the two "gates" that divide them. Nearly every A/C diagnosis is a story about pressure and temperature on these two sides.</p>
@@ -3251,7 +3259,7 @@ h3{margin-top:60px}
   <h3>The major components — what each one is and does</h3>
   <p><strong>Compressor:</strong> the belt-driven pump and the only moving heart of the A/C. It squeezes low-pressure gas into high-pressure gas. It's engaged by an electric <strong>clutch</strong> (or is a variable-displacement type) and needs the right oil circulating with the refrigerant, or it fails.</p>
   <p><strong>Condenser:</strong> a radiator for the A/C, mounted in the airflow ahead of the engine radiator. The hot high-pressure gas gives up its heat here and condenses to liquid. Bent fins, bugs, or poor airflow cripple it.</p>
-  <p><strong>Receiver-drier</strong> (used with expansion-valve systems) or <strong>accumulator</strong> (used with orifice-tube systems): stores refrigerant and, critically, contains a <strong>desiccant</strong> that traps moisture. Moisture is the silent killer of A/C — it forms acids and can freeze at the expansion device.</p>
+  <p><strong>Receiver-drier</strong> (expansion-valve systems, between condenser and valve) or <strong>accumulator</strong> (orifice-tube systems, between evaporator and compressor, where it also keeps liquid out of the compressor): stores refrigerant and, critically, contains a <strong>desiccant</strong> that traps moisture. Moisture is the silent killer of A/C — it forms acids and can freeze at the expansion device.</p>
   <p><strong>Expansion valve (TXV) or orifice tube:</strong> the restriction that separates high side from low side. It meters liquid into the evaporator and drops its pressure so it can boil. A TXV adjusts flow with load; an orifice tube is a fixed hole.</p>
   <p><strong>Evaporator:</strong> the cold coil inside the HVAC case. Refrigerant boils here, absorbing cab heat; the blower pushes cab air across it and cold air comes out the vents. Because it's cold, water condenses on it and drains out a tube under the truck — that "puddle" is normal.</p>
   <p><strong>Heater core:</strong> a small radiator fed by hot engine coolant. The blend door decides how much air passes through it, mixing hot and cold to hit the set temperature. It also drives the defroster.</p>
@@ -3261,7 +3269,7 @@ h3{margin-top:60px}
   <p>Automatic climate control adds sensors (in-cab temperature, sometimes sunload and ambient) and a module that positions the actuators to hold a set temperature. Sleeper cabs often add a second evaporator/heater in the bunk. To avoid idling the big diesel all night just for climate, many trucks use an <strong>Auxiliary Power Unit (APU)</strong> — a small separate engine or a battery-based system — to run cab heat and A/C while parked. These are additional systems with their own controls, refrigerant circuits (on some), and maintenance, and anti-idling rules make them common.</p>
 
   <h3>Refrigerant identification: R-134a vs R-1234yf</h3>
-  <p>Older mobile systems use <strong>R-134a</strong>. Newer vehicles increasingly use <strong>R-1234yf</strong>, which has a much lower global-warming impact but is mildly flammable and uses different fittings and oils. <strong>They are not interchangeable</strong>, and mixing them (or topping off with the wrong one) contaminates the system. Always identify the refrigerant — from the underhood label and, when in doubt, with a <strong>refrigerant identifier</strong> that verifies purity — before connecting any equipment.</p>
+  <p>Older mobile systems use <strong>R-134a</strong>. Most new cars and light trucks have moved to <strong>R-1234yf</strong>, which has a much lower global-warming impact but is mildly flammable and uses its own unique fittings. Heavy trucks have been slower to change, so never assume from the truck's age — read the label. <strong>They are not interchangeable</strong>, and mixing them (or topping off with the wrong one) contaminates the system. Always identify the refrigerant — from the underhood label and, when in doubt, with a <strong>refrigerant identifier</strong> that verifies purity — before connecting any equipment.</p>
   <div class="callout oops"><span class="ct">Common beginner mistake</span><p>Grabbing a can of "A/C recharge" from a parts store and topping off a truck. That guesses the charge (which must be weighed, not eyed), can add the wrong refrigerant or sealant that wrecks the recovery machine, and skips finding <em>why</em> it was low — every low charge is a leak until proven otherwise.</p></div>
 
   <h3>How the system is tested (by a qualified tech)</h3>
@@ -3287,16 +3295,16 @@ h3{margin-top:60px}
 
   <div class="callout vet"><span class="ct">What a professional notices</span><p>A veteran checks the simple, cheap stuff before touching the sealed system: is the belt slipping, is the clutch engaging, is the condenser packed with bugs, is a blend door stuck (cold at floor, warm at dash), is the cabin filter plugged, is the evaporator drain clogged (water on the floor mat, musty smell)? Many "A/C is broken" complaints never needed the gauges at all.</p></div>
 
-  <div class="failbox"><h5>Realistic troubleshooting example — "A/C works in town, quits on the highway"</h5><div class="fsym">Complaint: cold at idle and low speed, blows warm once cruising at highway speed.</div><p><strong>Reasoning:</strong> at speed the compressor spins faster and moves more refrigerant, and ram air should <em>help</em> the condenser — so warm-at-speed points to the high side struggling to reject heat or a charge/restriction issue that only shows under higher flow. A qualified tech identifies the refrigerant, connects gauges, and finds the high side climbing abnormally while cooling fades — consistent with a condenser that can't shed heat (blocked fins/airflow) or an overcharge/air-in-system condition. <strong>Why the tempting shortcut is wrong:</strong> "just add a can" would raise the charge further, make the high side worse, and hide the real airflow or contamination problem. The fix follows the gauges and the OEM chart, not a guess.</p></div>
+  <div class="failbox"><h5>Realistic troubleshooting example — "ice cold for 30 minutes, then it fades"</h5><div class="fsym">Complaint: cold when it starts, then airflow drops and the vents go warm on a long highway run. Park it for 20 minutes and it works again.</div><p><strong>Reasoning:</strong> at highway speed the condenser gets plenty of ram air, so "can't dump heat" is <em>not</em> the first suspect — that problem shows up at idle and low speed. Working, then fading, then recovering after a rest is the pattern of <strong>ice</strong>. Either the evaporator is freezing over and blocking the air (weak airflow at the vents), or moisture in the refrigerant is freezing at the expansion valve and blocking the flow (airflow stays strong but warm, and the low side pulls down very low). <strong>The deciding clue:</strong> is the airflow weak or strong when it goes warm? <strong>What was found:</strong> weak airflow, a frosted evaporator, and a cabin filter packed solid. New filter, evaporator dried and cleaned, temperature control checked — fixed without opening the sealed system. <strong>Why the shortcut is wrong:</strong> "just add a can" would overcharge a system that was never low.</p></div>
 
   <div class="kcheck"><span class="ct">Knowledge check</span>
     <ol>
       <li>Does an A/C system "make cold"? Explain in one sentence what it actually does.</li>
       <li>Which two components divide the high side from the low side?</li>
       <li>Why must the receiver-drier/accumulator be replaced whenever the system is opened?</li>
-      <li>Why can't you legally "top off" a low system yourself with a parts-store can?</li>
+      <li>Why shouldn't a fleet mechanic "top off" a low system with a parts-store can?</li>
     </ol>
-    <details><summary>Show answers</summary><p>1) No — it moves heat: it boils refrigerant inside the cab to absorb heat, then squeezes it outside to release that heat. 2) The compressor and the expansion valve/orifice tube. 3) Its desiccant becomes saturated with moisture once exposed to air; moisture forms acids and can freeze at the expansion device. 4) Opening/charging a system requires EPA Section 609 certification and approved equipment; charge must be weighed, refrigerant identified, and the leak found — a can guesses all three and can contaminate the system.</p></details>
+    <details><summary>Show answers</summary><p>1) No — it moves heat: it boils refrigerant inside the cab to absorb heat, then squeezes it outside to release that heat. 2) The compressor and the expansion valve/orifice tube. 3) Its desiccant becomes saturated with moisture once exposed to air; moisture forms acids and can freeze at the expansion device. 4) If you are paid to work on the truck, EPA Section 609 certification and approved equipment are required. And it is bad practice for anyone: charge must be weighed, refrigerant identified, and the leak found — a can guesses all three and can contaminate the system.</p></details>
   </div>
 
   <div class="srcbox"><b>Sources &amp; further reading</b>
@@ -3418,24 +3426,24 @@ h3{margin-top:60px}
   <h3>Modules, data links &amp; the standards</h3>
   <p><strong>ECMs and control modules:</strong> the ECM (Engine Control Module) is the best-known, but a truck has many — transmission, brakes/ABS, instrument cluster, body/chassis controllers, and more. Each is a small computer with inputs (sensors, switches) and outputs (actuators), sharing data over the bus.</p>
   <p><strong>J1939 on CAN:</strong> the modern heavy-truck network. <strong>CAN</strong> (Controller Area Network) is the electrical "how"; <strong>J1939</strong> is the language "what" — the SAE standard that defines the messages trucks use.</p>
-  <p><strong>J1587/J1708 (legacy):</strong> older trucks used this slower network. You'll still meet it on older equipment and some trailers; the diagnostic idea is the same, the speed and connectors differ.</p>
+  <p><strong>J1587/J1708 (legacy):</strong> older trucks used this slower network. You'll still meet it on older equipment; the diagnostic idea is the same, the speed and connectors differ.</p>
   <p><strong>LIN:</strong> a cheaper, slower single-wire network used for simple local jobs (a wiper, a small actuator, a smart switch) that report up to a main module. It's a "side conversation" off the main bus.</p>
   <p><strong>Data links &amp; the diagnostic connector:</strong> the truck exposes the networks at a diagnostic port so a scan tool can listen and talk. A <strong>diagnostic gateway</strong> on many newer trucks sits between that port and the internal buses, passing approved traffic and protecting the vehicle.</p>
 
   <h3>Terminating resistors &amp; the two core measurements</h3>
   <p>Because the bus needs a 120-ohm terminator at each end, two of them sit in parallel across the line. Two 120-ohm resistors in parallel measure <strong>60 ohms</strong> — and that gives you the single most useful network test:</p>
   <ol class="stepnums">
-    <li><strong>Network resistance:</strong> with the key OFF and modules asleep, measure resistance across CAN-High and CAN-Low. About <strong>60 ohms</strong> is healthy. Around 120 ohms means one terminator (or half the bus) is missing/disconnected. Near 0 means the two wires are shorted together. Very high/open means the backbone is broken.</li>
+    <li><strong>Network resistance:</strong> key OFF, batteries disconnected (any voltage on the line spoils an ohm reading), measure resistance across CAN-High and CAN-Low. About <strong>60 ohms</strong> is healthy. Around 120 ohms means one terminator (or half the bus) is missing/disconnected. Around <strong>40 ohms means a third terminator</strong> has been added somewhere — often an accessory or a wrong replacement part. Near 0 means the two wires are shorted together. Very high/open means the backbone is broken.</li>
     <li><strong>Network voltage:</strong> with the key on, the two lines idle around a bias voltage and swing toward/away from each other as data flows. Readings far off spec point to a wire shorted to power, to ground, or to each other. The exact voltages come from the OEM spec.</li>
   </ol>
   <div class="callout why"><span class="ct">Why this matters</span><p>That 60-ohm reading is your fastest triage. Multiple unrelated modules "not communicating," a cluster full of warning lights, or intermittent no-starts often trace to a single backbone problem — a chafed wire, a corroded connector, a missing terminator, or a failed module dragging the bus down. Measuring 60 ohms first tells you whether you're chasing the shared line or a single module before you spend an hour.</p></div>
 
   <h3>Module communication faults &amp; how to read the codes</h3>
-  <p>When one module can't reach another, you'll see "no communication" or U-type codes across several modules — the trick is finding the <em>one</em> cause. On J1939, faults are described by three numbers you'll use constantly:</p>
+  <p>When one module can't reach another, you'll see "no communication" faults across several modules (often FMI 9 or 19, meaning a message arrived late or arrived damaged) — the trick is finding the <em>one</em> cause. On J1939, faults are described by three numbers you'll use constantly:</p>
   <p><strong>Source Address (SA):</strong> <em>who</em> is talking (which module the message came from). <strong>SPN — Suspect Parameter Number:</strong> <em>what</em> the fault is about (which parameter/circuit, e.g., a specific sensor or system). <strong>FMI — Failure Mode Identifier:</strong> <em>how</em> it's failing (e.g., voltage high, voltage low, not responding, out of range). Read together: <em>this module (SA) reports this parameter (SPN) is failing this way (FMI)</em>. As in the electrical chapter, an FMI pointing at "voltage high/low" usually means a circuit problem, not the sensed component.</p>
 
   <h3>Multiplexed switches, body/chassis controllers &amp; trailers</h3>
-  <p><strong>Multiplexed switches:</strong> a dash switch may no longer run a wire to what it controls — instead it sends a <em>message</em> ("headlight switch = on") that a controller reads and acts on. So a "dead" accessory can be a network or module problem, not a switch or a bulb. <strong>Body/chassis controllers</strong> manage lighting, wipers, doors, and vocational equipment, often bridging the main bus to LIN side-networks and to <strong>body-builder</strong> add-ons. <strong>Trailers</strong> communicate too — trailer ABS and lighting exchange information with the tractor over defined lines (and, increasingly, data), so a trailer fault can appear as a tractor message.</p>
+  <p><strong>Multiplexed switches:</strong> a dash switch may no longer run a wire to what it controls — instead it sends a <em>message</em> ("headlight switch = on") that a controller reads and acts on. So a "dead" accessory can be a network or module problem, not a switch or a bulb. <strong>Body/chassis controllers</strong> manage lighting, wipers, doors, and vocational equipment, often bridging the main bus to LIN side-networks and to <strong>body-builder</strong> add-ons. <strong>Trailers</strong> communicate too — North American trailer ABS sends its warning-lamp message to the cab <em>over the trailer's power wire</em> (power line carrier, SAE J2497). So one corroded 7-way pin can kill the trailer ABS power and its message together, and the fault shows up in the tractor.</p>
 
   <h3>Scan tools, bidirectional controls &amp; live data</h3>
   <p>A scan tool does far more than read codes. It shows <strong>live data</strong> (the same values the modules trade — boost, rail pressure, wheel speeds), and <strong>bidirectional controls</strong> let you command an output on purpose to test it: cycle a solenoid, run a regen, actuate a door, spin a fan. This turns diagnosis from guessing into asking the truck to prove a part works. Use the OEM tool or an approved equivalent so the data and commands are correct for that vehicle.</p>
@@ -3450,7 +3458,7 @@ h3{margin-top:60px}
 
   <div class="callout vet"><span class="ct">What a professional notices</span><p>When many modules drop offline at once, a veteran doesn't panic — they measure 60 ohms across the bus, check the diagnostic port's power and ground, and look for one damaged backbone connector or a module pulling the line down. They also confirm the truck's <em>batteries and grounds</em> first, because low voltage during cranking makes healthy networks throw a storm of false "no-comm" codes.</p></div>
 
-  <div class="failbox"><h5>Realistic troubleshooting example — "the whole dash lit up after a trailer swap"</h5><div class="fsym">Symptom: multiple warning lights, several modules reporting no communication, started after hooking a different trailer.</div><p><strong>Reasoning:</strong> many modules failing together points at the shared line or power, not many parts. Measure across CAN-H/CAN-L: reads ~40 ohms instead of ~60 — lower than normal, suggesting an added path (a short-ish) on the bus. Inspection finds a chafed, wet backbone connector near the trailer connection point bridging the two lines intermittently. <strong>Why the shortcut is wrong:</strong> replacing a "non-communicating" module would fix nothing — the module was fine; the shared conversation was being shorted. Repair and seal the connector, resistance returns to ~60 ohms, codes clear, dash normal.</p></div>
+  <div class="failbox"><h5>Realistic troubleshooting example — "random warning lights since the new gadget went in"</h5><div class="fsym">Symptom: several modules drop off and come back at random. Started the week a telematics box was installed.</div><p><strong>Reasoning:</strong> many modules failing together points at the shared line or power, not at many parts. Batteries disconnected, measure across CAN-H/CAN-L: about <strong>40 ohms</strong> instead of 60. That number is a fingerprint. Two 120-ohm resistors in parallel make 60; <em>three</em> make 40. Somebody added a third terminator. The installer's harness has one built in. Remove it (or fit the correct unterminated harness), and the reading returns to 60. Reconnect, clear codes, road-test. <strong>Why the shortcut is wrong:</strong> replacing a "non-communicating" module would fix nothing. The module was fine; the line was overloaded.</p></div>
 
   <div class="kcheck"><span class="ct">Knowledge check</span>
     <ol>
@@ -3459,7 +3467,7 @@ h3{margin-top:60px}
       <li>Why do several modules often show "no communication" from a single fault?</li>
       <li>Why must module programming be done by an authorized/equipped facility?</li>
     </ol>
-    <details><summary>Show answers</summary><p>1) About 60 ohms — two 120-ohm terminators in parallel. ~120 = one terminator/half the bus missing; near 0 = wires shorted together. 2) SA = which module is speaking; SPN = what parameter/circuit the fault is about; FMI = how it's failing. 3) They share one bus; damage to that shared line (or low system voltage) knocks out the conversation for many modules at once. 4) A bad flash (wrong file, interrupted power, low battery) can brick a module or cause unsafe behavior; it needs stable power, licensed software, and the exact VIN/serial file.</p></details>
+    <details><summary>Show answers</summary><p>1) About 60 ohms — two 120-ohm terminators in parallel. ~120 = one terminator/half the bus missing; ~40 = an extra third terminator; near 0 = wires shorted together. 2) SA = which module is speaking; SPN = what parameter/circuit the fault is about; FMI = how it's failing. 3) They share one bus; damage to that shared line (or low system voltage) knocks out the conversation for many modules at once. 4) A bad flash (wrong file, interrupted power, low battery) can brick a module or cause unsafe behavior; it needs stable power, licensed software, and the exact VIN/serial file.</p></details>
   </div>
 
   <div class="srcbox"><b>Sources &amp; further reading</b>
@@ -3649,12 +3657,12 @@ h3{margin-top:60px}
     <div class="pahd"><b>PA-01 · Safe Vehicle Preparation &amp; Wheel Chocking</b><small>Prerequisite for every task below</small></div>
     <div class="pabody">
       <h6>Required tools</h6><ul><li>Wheel chocks (rated), PPE, parking-brake access</li></ul>
-      <h6>Safety precautions</h6><ul><li>Level ground where possible; identify slope direction; know that releasing air releases the spring parking brakes</li></ul>
+      <h6>Safety precautions</h6><ul><li>Level ground where possible; identify slope direction; know that air OUT puts the spring brakes ON, while air IN or a caged spring takes them OFF</li></ul>
       <h6>Starting condition</h6><ul><li>Truck parked, engine off, keys controlled, parking brake set</li></ul>
-      <h6>Procedure</h6><ul><li>Set parking brake; place chocks front and back of a tire on at least one axle; add chocks for slope or air-release jobs; confirm truck cannot roll</li></ul>
-      <h6>Measurements to record</h6><ul><li>Number and placement of chocks; slope direction; whether the task will release system air</li></ul>
-      <div class="passfail"><div class="pf p"><b>PASS:</b> truck physically restrained from rolling; chocks correct for slope and job type</div><div class="pf f"><b>FAIL:</b> single-side chock on a slope, or no chocks before an air-release task</div></div>
-      <h6>Common mistakes</h6><ul><li>Forgetting that draining air releases the spring brakes; relying on the parking brake alone</li></ul>
+      <h6>Procedure</h6><ul><li>Set parking brake; place chocks front and back of a tire on at least one axle; add chocks for a slope, or for any job that releases or cages the parking brakes; confirm truck cannot roll</li></ul>
+      <h6>Measurements to record</h6><ul><li>Number and placement of chocks; slope direction; whether the task will release or cage the parking brakes</li></ul>
+      <div class="passfail"><div class="pf p"><b>PASS:</b> truck physically restrained from rolling; chocks correct for slope and job type</div><div class="pf f"><b>FAIL:</b> single-side chock on a slope, or no chocks before a task that releases or cages the parking brakes</div></div>
+      <h6>Common mistakes</h6><ul><li>Relying on the parking brake alone; forgetting that a caged spring brake holds nothing</li></ul>
       <div class="signoff">Learner: <span></span> Supervisor: <span></span> Date: <span></span> Unit/VIN: <span></span></div>
     </div>
   </div>
@@ -3691,7 +3699,7 @@ h3{margin-top:60px}
     <div class="pahd"><b>PA-04 · Air-System Leakage &amp; Build-Up Test</b><small>Links to: Air Brakes · DOT Compliance</small></div>
     <div class="pabody">
       <h6>Required tools</h6><ul><li>Dash gauges/known-good test gauges, timing method, soapy water</li></ul>
-      <h6>Safety precautions</h6><ul><li>Chock wheels (releasing air releases spring brakes); stand clear of slack adjusters during applications</li></ul>
+      <h6>Safety precautions</h6><ul><li>Chock wheels — the parking brakes must be released for this test, so the chocks are all that holds the truck; stand clear of slack adjusters during applications</li></ul>
       <h6>Starting condition</h6><ul><li>System charged to governor cut-out; engine off for the leak-down portion per procedure</li></ul>
       <h6>Procedure</h6><ul><li>Check build-up time to operating pressure; perform static (released) and applied leak-down tests over the timed interval; confirm low-air warning and spring-brake activation points</li></ul>
       <h6>Measurements to record</h6><ul><li>Build time; static leak (psi/min); applied leak (psi/min); low-air warning pressure; the FMCSA/OEM limits used</li></ul>
@@ -3705,7 +3713,7 @@ h3{margin-top:60px}
     <div class="pahd"><b>PA-05 · Brake-Stroke (Pushrod Travel) Measurement</b><small>Regulated task — see note</small></div>
     <div class="pabody">
       <h6>Required tools</h6><ul><li>Ruler/marking tool, chamber-type reference, OEM/CVSA stroke-limit table</li></ul>
-      <h6>Safety precautions</h6><ul><li>Chock wheels; keep hands clear of pushrods/slack adjusters during applications; coordinate the brake application with a helper</li></ul>
+      <h6>Safety precautions</h6><ul><li>Chock wheels — the parking brakes are released for this measurement; keep hands clear of pushrods/slack adjusters during applications; coordinate the brake application with a helper</li></ul>
       <h6>Starting condition</h6><ul><li>System at the specified pressure; chamber type identified</li></ul>
       <h6>Procedure</h6><ul><li>Mark pushrod position released; apply brakes at the specified pressure; measure the travel to the applied mark; compare to the limit for that chamber type</li></ul>
       <h6>Measurements to record</h6><ul><li>Chamber type/size; released &amp; applied marks; measured stroke; the applicable limit</li></ul>
@@ -3785,6 +3793,8 @@ h3{margin-top:60px}
       <div class="signoff">Learner: <span></span> Supervisor: <span></span> Date: <span></span> Unit/VIN: <span></span></div>
     </div>
   </div>
+
+  <div id="pamore"></div>
 
   <div class="callout vet"><span class="ct">What a professional notices</span><p>The best techs treat every task as a chance to record a number and prove a result. "It felt about right" is not a measurement. A dial indicator, a timed leak-down, a voltage-drop reading, a stroke measurement — these are the difference between a supervised learner and a trusted technician, and they're exactly what a supervisor is signing off.</p></div>
 
@@ -3908,7 +3918,7 @@ h3{margin-top:60px}
   <div class="callout stop"><span class="ct">STOP — tire inflation &amp; servicing</span><p>As covered in Shop Safety, mounting, inflating, and servicing truck tires is a trained task under OSHA 29 CFR 1910.177 — use a safety cage/restraint, a clip-on chuck with remote gauge, and stay out of the trajectory. Multi-piece rims are especially dangerous. Get a qualified tire technician.</p></div>
 
   <h3>Hub-piloted wheels, fasteners &amp; torque</h3>
-  <p>Most modern trucks use <strong>hub-piloted</strong> wheels: the wheel centers on the hub's machined pilots and is held by flange nuts on studs. Correct installation means clean, lightly-lubricated (per spec) contact surfaces, hand-starting the nuts, and tightening in a <strong>star/crisscross pattern</strong> in stages to the OEM torque — then a <strong>re-torque</strong> after the specified distance because joints settle. Inspect studs and nuts for stretch, cracks, thread damage, and rust streaking (a sign of looseness). <strong>Torque-angle</strong> fasteners (used on some driveline/engine parts) are tightened to a starting torque and then a measured number of degrees — follow that method exactly where specified.</p>
+  <p>Most modern trucks use <strong>hub-piloted</strong> wheels: the wheel centers on the hub's machined pilots and is held by flange nuts on studs. Correct installation means clean mating faces, lubrication <em>exactly</em> where the wheel maker says and nowhere else (oil changes how tight a given torque really is), hand-starting the nuts, and tightening in a <strong>star/crisscross pattern</strong> in stages to the OEM torque — then a <strong>re-torque</strong> after the specified distance because joints settle. Inspect studs and nuts for stretch, cracks, thread damage, and rust streaking (a sign of looseness). <strong>Torque-angle</strong> fasteners (used on some driveline/engine parts) are tightened to a starting torque and then a measured number of degrees — follow that method exactly where specified.</p>
   <div class="callout oops"><span class="ct">Common beginner mistake</span><p>Air-gunning wheel nuts to "however tight the gun goes." That gives random, often excessive clamp load, can stretch studs, and skips the pattern and re-torque. Rust streaks weeping from a stud hole are the truck's warning letter that a nut is loose — never ignore them.</p></div>
 
   <h3>Frame, cab suspension &amp; body hardware</h3>
@@ -3953,7 +3963,7 @@ h3{margin-top:60px}
 
   <span class="reviewed">Last reviewed: August 2026 · regulations change — verify current text at fmcsa.dot.gov &amp; epa.gov</span>
 
-  <div class="callout warn"><span class="ct">Regulations change — always verify</span><p>The rule numbers and links below are a starting map, not legal advice. Regulations are amended over time. Before relying on any requirement, confirm the current text at the official source and consult your employer's compliance program.</p></div>
+  <div class="callout warn"><span class="ct">Regulations change — always verify</span><p>The rule numbers and links below are a starting map, not legal advice. Regulations are amended over time. Federal text above was checked against eCFR Part 396 (July 2026 edition) in December 2026. Before relying on any requirement, confirm the current text at the official source and consult your employer's compliance program.</p></div>
 
   <h3>FMCSA Part 393 — parts &amp; accessories necessary for safe operation</h3>
   <p><strong>49 CFR Part 393</strong> defines the minimum condition of safety-critical systems: brakes, lighting, tires and wheels, steering, coupling devices, glazing/mirrors, and more. It's the "what good looks like" standard a technician builds toward. When a component falls below 393, the vehicle isn't legal to operate until it's repaired.</p>
@@ -3962,10 +3972,10 @@ h3{margin-top:60px}
   <p><strong>49 CFR Part 396</strong> requires carriers to systematically inspect, repair, and maintain their vehicles and to keep records. Key pieces you'll touch:</p>
   <ul>
     <li><strong>Periodic (annual) inspection (396.17):</strong> every CMV must pass a documented inspection at least once every 12 months to the Part 393/Appendix A standard.</li>
-    <li><strong>Inspector qualifications (396.19):</strong> the person performing the annual inspection must meet defined training/experience qualifications.</li>
-    <li><strong>Brake inspector qualifications (396.25):</strong> anyone who inspects, services, or adjusts brakes on a CMV must be a qualified brake inspector by training or experience.</li>
-    <li><strong>Records &amp; retention:</strong> maintenance and inspection records must be kept for defined periods (and the annual-inspection record retained per the rule), so the history is provable.</li>
-    <li><strong>Driver vehicle inspection reports (DVIR, 396.11/396.13):</strong> drivers report defects; the carrier must repair those affecting safety and certify the repair before the vehicle returns to service.</li>
+    <li><strong>Inspector qualifications (396.19):</strong> the inspector must know the Part 393 / Appendix A standards and be qualified by a government-sponsored program or certificate, or by at least 1 year of training or experience.</li>
+    <li><strong>Brake inspector qualifications (396.25):</strong> whoever is <em>responsible</em> for brake inspection, service or repair on the carrier's vehicles must be qualified by an approved apprenticeship, training program or certificate, or by at least 1 year of brake training or experience.</li>
+    <li><strong>Records &amp; retention:</strong> maintenance records for 1 year where the vehicle is housed, plus 6 months after it leaves your control (396.3); annual inspection reports for 14 months (396.21); driver defect reports for 3 months (396.11); proof of an inspector's or brake inspector's qualifications for as long as they do the work, plus 1 year (396.19, 396.25).</li>
+    <li><strong>Driver vehicle inspection reports (DVIR, 396.11/396.13):</strong> the driver writes a report when a safety defect is found or reported to them (no report is required if there is none); the carrier must repair safety defects and certify the repair before the vehicle runs again.</li>
   </ul>
   <div class="callout why"><span class="ct">Why this matters</span><p>These rules divide responsibility. The <strong>driver</strong> inspects and reports (pre-trip/post-trip, DVIR) but is not the one who certifies a brake adjustment. The <strong>technician</strong> — when qualified — performs and certifies safety-critical work. Signing an inspection or brake job you're not qualified to certify isn't just a paperwork error; it's a safety and legal exposure. Know which tasks require which qualification.</p></div>
 
@@ -3979,7 +3989,7 @@ h3{margin-top:60px}
   <p>Shop waste is regulated. <strong>Used oil</strong> must be collected, stored in labeled containers, and recycled — never poured on the ground or down a drain. <strong>Used coolant</strong> is often hazardous and is recycled or disposed of properly. <strong>Batteries</strong> (lead-acid and, increasingly, lithium) are recycled as hazardous/universal waste. <strong>Used filters, solvents, aerosols, and shop rags</strong> have their own handling rules. The governing framework is EPA's <strong>RCRA</strong> hazardous-waste rules, plus state and local requirements that can be stricter.</p>
 
   <h3>Emissions systems: the law, and the prohibition on tampering</h3>
-  <p>Trucks must keep their emissions controls — <strong>EGR, DOC, DPF, and SCR/DEF</strong> — functional. <strong>Tampering</strong> with or defeating these systems (deletes, defeat devices, DEF-system workarounds) is <strong>illegal under the Clean Air Act</strong>, carries serious penalties for shops and owners, and is prohibited on this course. When an emissions system faults, the compliant fix is to <em>repair</em> it to OEM condition — never to disable it.</p>
+  <p>Trucks must keep their emissions controls — <strong>EGR, DOC, DPF, and SCR/DEF</strong> — functional. <strong>Tampering</strong> with or defeating these systems (deletes, defeat devices, DEF-system workarounds) is <strong>illegal under the Clean Air Act</strong>. In January 2026 the Justice Department said it would stop bringing <em>criminal</em> charges for tampering with onboard diagnostics, but deletes did not become legal: federal <strong>civil</strong> penalties remain (reported at up to $45,268 per vehicle), and states such as California enforce separately. This course does not teach it. When an emissions system faults, the compliant fix is to <em>repair</em> it to OEM condition — never to disable it.</p>
   <div class="callout stop"><span class="ct">STOP — no tampering, no bypassing</span><p>This course does not teach, and you must not perform, emissions <strong>tampering</strong> (DPF/SCR/EGR deletes or defeat devices) or the bypassing/disabling of any safety system (ABS, stability, ADAS). Both are illegal and dangerous. The correct response to a fault is a proper diagnosis and repair.</p></div>
 
   <h3>OSHA — the technician's own safety</h3>
@@ -4031,7 +4041,7 @@ h3{margin-top:60px}
   <div class="callout warn"><span class="ct">Scope note</span><p>This chapter teaches common <em>architecture and strategy</em>, not platform-specific specifications. Torque values, clearances, pressures, fluid types, and procedures differ by platform and build — always confirm them in that manufacturer's service information for the specific unit.</p></div>
 
   <h3>Engines</h3>
-  <p><strong>PACCAR MX (Kenworth/Peterbilt):</strong> a modern overhead-cam heavy-duty diesel with common-rail fuel and the usual EGR + DOC/DPF/SCR aftertreatment. Diagnostic strategy is the same as any modern diesel — verify air (boost leaks), fuel (rail pressure), and aftertreatment health with the OEM tool — using PACCAR's data and specs.</p>
+  <p><strong>PACCAR MX (Kenworth/Peterbilt):</strong> an inline-six heavy-duty diesel family (MX-11 and MX-13) with common-rail fuel and the usual EGR + DOC/DPF/SCR aftertreatment. Diagnostic strategy is the same as any modern diesel — verify air (boost leaks), fuel (rail pressure), and aftertreatment health with the OEM tool — using PACCAR's data and specs.</p>
   <p><strong>Volvo &amp; Mack (shared powertrain family):</strong> Volvo D-series and the closely-related Mack engines use common-rail fuel, wave-piston designs on newer models, and integrated aftertreatment. Volvo/Mack pair their engines with their own automated transmissions (I-Shift / mDRIVE), and the engine and transmission are tightly integrated — so, as with any AMT, engine data problems can show up as shift problems. Use Volvo/Mack's tool and specs.</p>
   <p><strong>The universal engine strategy:</strong> regardless of brand, low power with no codes is a boost/air leak until proven otherwise; a hard start relates to fuel supply/air-in-fuel; over-sooting/frequent regens point upstream to the engine, not the filter; and "confirm OEM by serial number" always applies.</p>
 
@@ -4195,15 +4205,17 @@ h3{margin-top:60px}
   <h3>Case 13 — Derate once, never again <span class="chip g">no fault found</span></h3>
   <p><strong>Complaint:</strong> a single derate event a week ago; truck fine since. <strong>Data:</strong> one logged event, no active codes, freeze-frame shows conditions consistent with a one-time bad-fuel/DEF-quality or a transient sensor glitch; all systems test normal now. <strong>Decision path:</strong> (1) Read the freeze-frame for the conditions at the event. (2) Test the relevant systems thoroughly — all in spec. (3) When nothing is currently wrong and the event fits a transient cause, the honest answer is <strong>no fault found</strong>: document it, note the freeze-frame, advise the driver what to watch for, and monitor. <strong>Shortcut trap:</strong> replacing a sensor "just in case" to look busy — spending money to fix nothing and hiding the real story if it recurs. <strong>Root cause:</strong> transient event, no current fault. <strong>Verification:</strong> documented, monitored; if it recurs, the freeze-frame history guides the next step.</p>
 
-  <h3>Case 14 — Brakes pull and one drum smokes <span class="chip b">adjustment, not parts</span></h3>
-  <p><strong>Complaint:</strong> pull under braking, smell after a run. <strong>Data:</strong> one chamber's pushrod stroke measured over the limit; lining still has thickness. <strong>Decision path:</strong> (1) Measure stroke against the chamber-type limit at the specified pressure (numbers, not feel). (2) One long stroke = that brake applying late/weak = the others do more work and it drags/heats. (3) Check the slack adjuster/foundation for the cause of the long stroke. <strong>Shortcut trap:</strong> relining all the brakes because one smoked — the linings aren't worn out; the adjustment/foundation is the issue. <strong>Root cause:</strong> out-of-adjustment (or failing auto-slack/foundation) causing excessive stroke. <strong>Verification:</strong> correct per OEM (qualified brake inspector), re-measure stroke within limit, even braking, no drag.</p>
+  <h3>Case 14 — Truck pulls left and a left drum smokes <span class="chip b">adjustment, not parts</span></h3>
+  <p><strong>Complaint:</strong> pulls left under braking, hot smell from the left drive wheel after a hill. <strong>Data:</strong> left stroke measures well inside its limit; <em>right</em> stroke measures over the limit; linings on both sides still thick. <strong>Decision path:</strong> (1) Measure stroke on every chamber, not just the smoking one, at the specified pressure. (2) The over-stroke right brake arrives late and weak, so the good left brake does the work of two — that is why it is hot and why the truck pulls toward it. (3) Find out <em>why</em> the right automatic slack adjuster did not keep up: worn clevis, seized adjuster, worn cam bushings. <strong>Shortcut trap:</strong> replacing the parts on the smoking side. The hot brake is the healthy one. Hand-tightening the lazy automatic adjuster is the second trap: it hides the fault until next week. <strong>Root cause:</strong> failed slack adjuster on the cool side. <strong>Verification:</strong> repaired by a qualified brake inspector, stroke within limit on both sides, even drum temperatures, no pull.</p>
 
   <h3>Case 15 — "New" cheap sensor reads wrong out of the box <span class="chip r">defective replacement part</span></h3>
   <p><strong>Complaint:</strong> replaced a temperature sensor; code came back immediately. <strong>Data:</strong> wiring tests good (voltage-drop, reference, continuity all in spec); the brand-new aftermarket sensor reads implausibly. <strong>Decision path:</strong> (1) Verify the <em>circuit</em> first (it's good). (2) Compare the new sensor's reading to a known-good/expected value at a known temperature — it's off. (3) Suspect a defective new part. <strong>Shortcut trap:</strong> assuming a new part must be good and tearing further into the truck. <strong>Root cause:</strong> defective (or wrong-spec) replacement sensor. <strong>Verification:</strong> install a correct, verified part; reading and code resolve. Lesson: new does not mean good.</p>
 
-  <div class="callout vet"><span class="ct">What these cases teach</span><p>Across all fifteen, the same disciplines win: <strong>verify the complaint, read the data before touching parts, test the cheap likely cause first, and refuse the tempting shortcut.</strong> Notice how many ended in a wire, a ground, an adjustment, a calibration, contamination, an install error, or "no fault found" — <em>not</em> a big expensive component. That ratio is the real trucking shop, and learning to expect it is what makes a diagnostician.</p></div>
+  <div id="caselab"></div>
 
-  <div class="callout warn"><span class="ct">Keep building your case library</span><p>These fifteen cover the core failure <em>types</em> (misleading symptom, many-codes-one-cause, intermittent, prior misrepair, defective new part, contamination, install error, calibration/software, hidden path, system interaction, adjustment, no-fault-found). A working shop grows this library continuously — add your own solved cases with the same structure (complaint, data, decision path, shortcut trap, root cause, verification) so the whole team learns from each truck.</p></div>
+  <div class="callout vet"><span class="ct">What these cases teach</span><p>Across all of these cases, the same disciplines win: <strong>verify the complaint, read the data before touching parts, test the cheap likely cause first, and refuse the tempting shortcut.</strong> Notice how many ended in a wire, a ground, an adjustment, a calibration, contamination, an install error, or "no fault found" — <em>not</em> a big expensive component. That ratio is the real trucking shop, and learning to expect it is what makes a diagnostician.</p></div>
+
+  <div class="callout warn"><span class="ct">Keep building your case library</span><p>These cases cover the core failure <em>types</em> (misleading symptom, many-codes-one-cause, intermittent, prior misrepair, defective new part, contamination, install error, calibration/software, hidden path, system interaction, adjustment, no-fault-found). A working shop grows this library continuously — add your own solved cases with the same structure (complaint, data, decision path, shortcut trap, root cause, verification) so the whole team learns from each truck.</p></div>
 
   <div class="srcbox"><b>Sources &amp; further reading</b>
     <ul>
@@ -4339,8 +4351,8 @@ const TREES=[
  f:{diag:['Fuel supply restriction','Classic pattern: fine at cruise, falls on its face on hills. Filters first (including any tank sock/pickup screens), then suction-side vacuum test, then lift pump output. High-pressure pump last — it’s rarely the villain when supply is starved.','Filters → suction vacuum gauge → lift pump pressure → HP pump','Also ask about fuel purchases — one load of bad fuel plugs filters in a day.']},
  g:{diag:['Not the engine: driveline drag or the trailer','Boost + fuel + no codes = engine is making power; something is absorbing it. Check for dragging brakes (hub temp walk-around after a pull), a slipping clutch (RPM flare vs. road speed), trailer brake imbalance, or even low tires. Verify with a before/after coast-down or fuel-rate comparison against a known-good truck.','Hub temp check → clutch slip test → trailer brake stroke & timing','Drivers report "no power" — trucks report "something’s dragging." Believe the truck.']}
 }},
-{id:'derate',sys:'Aftertreatment',title:'Emissions Derate / DEF Lamp',desc:'Amber or flashing DEF/MIL, power cut, or 5-mph countdown.',start:'a',nodes:{
- a:{q:'What does the DEF gauge and lamp state show?',how:'The inducement ladder is staged: lamp → 25% derate → 5 mph. The stage tells you the clock.',opts:[['DEF low or empty','b'],['DEF full — SCR/NOx fault codes','c'],['DPF/soot related codes or frequent regens','d']]},
+{id:'derate',sys:'Aftertreatment',title:'Emissions Derate / DEF Lamp',desc:'Amber or flashing DEF/MIL, power cut, or a speed-limit countdown.',start:'a',nodes:{
+ a:{q:'What does the DEF gauge and lamp state show?',how:'The ladder is staged: lamp → power cut → final speed limit. Original software ends at 5 mph; trucks with the 2026 updates end near 25 mph. The stage tells you the clock.',opts:[['DEF low or empty','b'],['DEF full — SCR/NOx fault codes','c'],['DPF/soot related codes or frequent regens','d']]},
  b:{diag:['DEF inducement — fill and verify','Fill with fresh ISO 22241 DEF. If the gauge doesn’t recover or the derate persists, the in-tank level/quality sensor unit is the usual suspect (they fail as an assembly). Verify fluid with a refractometer: 32.5% urea.','Fresh DEF → refractometer test → tank sensor unit','Old DEF from a hot storeroom fails quality checks — it degrades in heat and time.']},
  c:{q:'Verify the basics before sensors: DEF quality confirmed at 32.5%, and doser tip clean?',how:'Refractometer on tank fluid; pull the doser at the decomp tube and inspect for white crystal buildup restricting the spray.',opts:[['Doser crystallized / DEF marginal','c1'],['Both verified good','c2']]},
  c1:{diag:['Dosing problem — clean/replace doser, purge system, run SCR test','Crystallized dosers under-deliver ammonia; the outlet NOx sensor sees poor conversion and flags SCR efficiency. Clean or replace the doser, verify DEF pressure, then run the OEM’s SCR efficiency/dosing service routine to confirm and reset the inducement.','Doser service → DEF pump pressure test → forced SCR efficiency test','Fix dosing first — replacing NOx sensors around a crusted doser is the classic wasted $1,200.']},
@@ -4514,7 +4526,7 @@ const CODES=[
 [4765,'DOC intake temperature','Aftertreatment','2, 3, 16','DOC can’t light off fuel dosing if inlet temps lie. Affects every active regen.','soon'],
 [4766,'DOC outlet temperature','Aftertreatment','2, 10, 16','Low outlet-vs-inlet rise during regen = DOC face contamination or doser under-delivery.','soon'],
 [3031,'DEF tank temperature','Aftertreatment','3, 4, 9','In-tank sensor, usually part of the level/quality header unit — they fail as an assembly.','plan'],
-[1761,'DEF tank level','Aftertreatment','1, 3, 4, 18','Low DEF starts the federal inducement countdown. If the tank is actually full, the header unit sensor is the repair.','stop'],
+[1761,'DEF tank level','Aftertreatment','1, 3, 4, 18','Low DEF starts the derate countdown. If the tank is actually full, the header unit sensor is the repair.','stop'],
 [3363,'DEF tank heater','Aftertreatment','3, 4, 5, 7','Heater circuit or control valve. Shows up the first freezing week. DEF freezing is normal; failure to thaw is not.','soon'],
 [3364,'DEF quality','Aftertreatment','1, 2, 18','Contaminated/diluted DEF or a quality sensor fault. Refractometer: 32.5% urea. Somebody’s water top-off triggers this one.','stop'],
 [4334,'DEF dosing pressure','Aftertreatment','1, 3, 18','DEF pump can’t build/hold pressure: crystallized lines, failing pump, frozen system, or a stuck-open doser.','soon'],
@@ -4522,7 +4534,7 @@ const CODES=[
 [5394,'DEF doser valve','Aftertreatment','5, 7, 17','Crystallized tip restricting spray = poor NOx conversion downstream, SCR efficiency faults follow. Pull and inspect at the decomp tube.','soon'],
 [4364,'SCR conversion efficiency','Aftertreatment','1, 17, 18','The system-level verdict: NOx isn’t being destroyed. Order: DEF quality → doser spray → NOx sensor rationality → catalyst last. The catalyst itself is the LEAST likely part.','stop'],
 [4360,'SCR intake temperature','Aftertreatment','2, 3, 16','SCR needs its temperature window to convert; a lying sensor fakes efficiency faults.','soon'],
-[5246,'SCR inducement — severe','Aftertreatment','0, 15, 16','The 5-mph code. The countdown ran out: DEF empty/quality/tampering fault went unaddressed. Fix root cause; may require service-tool inducement reset.','stop'],
+[5246,'SCR inducement — severe','Aftertreatment','0, 15, 16','The end-of-the-line code: final speed limit active (5 mph on original software, about 25 mph on many updated trucks). The countdown ran out: DEF empty/quality/tampering fault went unaddressed. Fix root cause; may require service-tool inducement reset.','stop'],
 [1569,'Engine protection torque derate','Engine','31','Companion code — the ECM cut power to protect itself. Find the code that CAUSED it (coolant temp, oil pressure, aftertreatment…). This one is the effect, not the cause.','stop'],
 [190,'Engine speed','Engine','0, 2, 8','Overspeed events (downhill in too low a gear — driver conversation) or crank sensor signal issues (erratic = cranks-no-start candidates).','soon'],
 [723,'Camshaft position sensor','Engine','2, 8, 9','Cam/crank disagreement: sensor, wiring, or timing-side mechanical. Engine may start on one sensor in backup mode with reduced quality.','soon'],
@@ -4617,7 +4629,7 @@ const GLOSS=[
 ['HPCR','Fuel','High-Pressure Common Rail — fuel system architecture with a shared pressurized rail and electronically fired injectors.'],
 ['Hydrodynamic lubrication','Lubrication','Full-film condition where a rotating journal floats on pressurized oil with zero metal contact.'],
 ['IAD / power divider','Drivetrain','Inter-Axle Differential splitting torque between tandem drive axles; lockable for traction, destroyable by wheelspin flare.'],
-['Inducement','Aftertreatment','Federally mandated escalation (lamp → derate → 5 mph) forcing repair of emissions faults or DEF refill.'],
+['Inducement','Aftertreatment','Stepped limits (lamp → power cut → final speed limit) that force a DEF refill or emissions repair. EPA eased the schedule in 2025–2026, so the final limit depends on the truck’s software.'],
 ['INSITE','Cummins','Cummins’ PC diagnostic/service software.'],
 ['DDDL','Detroit','Detroit Diesel Diagnostic Link — Detroit’s PC diagnostic/service software.'],
 ['J1939','Electrical','The heavy-truck CAN network standard: 250/500k twisted pair, 120 Ω terminators, SPN/FMI fault format.'],
@@ -4798,7 +4810,7 @@ const QZ=[
 ['aftertreatment','DEF works by…',['Becoming ammonia that destroys NOx into nitrogen and water','Coating the filter walls so soot cannot stick to them','Cooling the exhaust below the smog-forming temperature','Dissolving the stored ash so it blows out the stack'],'You can’t filter a gas — you kill it with chemistry. What exits is plain air components.'],
 ['aftertreatment','What can a regen NOT remove from the DPF?',['Ash left over from burned engine oil','The soot packed deepest into the filter walls','Unburned diesel trapped during long cold idling','Rust scale washed down from the exhaust piping'],'Ash is the incombustible residue, like campfire ash. Every ~300k miles the filter comes off for professional cleaning.'],
 ['aftertreatment','A DPF that plugs every three weeks means…',['Something upstream is making too much soot','The DPF ceramic was defective from manufacture','The driver is braking too hard and idling too little','The DEF mix is too strong for that filter size'],'The aftertreatment is the trash can, not the trash maker. A lazy injector, boost leak, or stuck EGR is writing checks the filter has to cash.'],
-['aftertreatment','Ignore the DEF warning long enough and the truck will legally…',['Limit itself to 5 mph','Shut down and refuse to restart until refilled','Log the event but keep running at full power','Void its emissions warranty but drive normally'],'The inducement ladder is federal law: warning → 25% derate → 5 mph crawl. The countdown runs whether the driver reports it or not.'],
+['aftertreatment','Ignore the DEF warning long enough and the truck will…',['Limit its own power, and finally its road speed','Shut down and refuse to restart until refilled','Log the event but keep running at full power','Void its emissions warranty but drive normally'],'Warning → less power → a final speed limit. Original software ends at 5 mph; trucks with the 2026 updates end near 25 mph. The countdown runs whether the driver reports it or not.'],
 ['aftertreatment','EGR reduces NOx by…',['Cooling the flame with already-burned gas','Filtering the nitrogen out of the intake air stream','Adding extra oxygen so combustion completes fully','Raising exhaust heat past the smog-forming point'],'NOx forms in extreme heat. Already-burned gas soaks up flame heat like a wet log in a fire — less heat, much less NOx.'],
 ['cummins','The ESN (engine serial number) matters because…',['It unlocks the exact specs and repair data for that engine','It must appear on fuel receipts for IFTA audits','It stores the factory-programmed road speed limit','It identifies the original selling dealer for recalls'],'Engines built months apart can differ. QuickServe + the ESN gives you that engine’s own medical records — never guess from the model year.'],
 ['cummins','An "overhead run" on an X15 is…',['Adjusting valve and engine-brake lash on schedule','A preventive rebuild of the turbo and its actuator','Replacing the rocker covers and their gaskets','Cleaning the DPF and recalibrating its sensors'],'Valve clearances drift with wear. On a platform with known cam/follower history, the on-time overhead is the cheapest insurance you can buy.'],
@@ -4829,7 +4841,7 @@ const QZ=[
 ['suspension','Wrong ride height on an air-ride truck causes…',['Wrong driveline angles — which means vibration','Better fuel economy from a lower stance','Nothing, as long as the bags hold pressure','Softer braking because the axles sit closer'],'Ride height is a spec, not a preference: it sets the u-joint working angles. A lazy $80 leveling valve can fake a $2,000 "driveline problem."'],
 ['suspension','Cupped / scalloped wear spots around a tire usually mean…',['Worn shocks or wheel bearings letting the wheel hop','Overinflation crowning the tread at the center','A perfectly aligned axle wearing its tires evenly','Normal break-in scuffing on newer rubber'],'The tire is a diary. Waves and cups = something above it letting it dance. Read the tire before replacing the tire.'],
 ['suspension','The hand-on-hub habit at every stop catches…',['Wheel bearings failing early — a warm hub tells on itself','Low tire pressure heating up the sidewalls','A brake adjusted one click too loose','Summer road heat soaking into the wheel ends'],'One hub warmer than its brothers is a bearing starting to die. A free habit that prevents the worst failure in trucking — a wheel-off.'],
-['suspension','Wheel nut torque for hub-piloted M22 flange nuts, and the follow-up:',['450–500 lb-ft in a star pattern, re-torque after 50–100 miles','100 lb-ft with thread locker and no recheck needed','As tight as a one-inch impact gun will drive them','700 lb-ft once, verified again at each oil change'],'Joints settle like new shoes loosening. The re-torque is not optional — rust streaks from stud holes are the warning letter.'],
+['suspension','You are about to torque hub-piloted wheel nuts. The right approach is…',['Look up the wheel/hub maker’s value, star pattern, recheck after 50–100 miles','Use one number for every truck so nobody has to remember more','As tight as a one-inch impact gun will drive them','Torque once, then check again at the next oil change'],'M22 flange nuts are commonly published at 450–500 lb-ft, but M20 studs are far lower, so the size decides. Joints settle like new shoes loosening. The re-torque is not optional — rust streaks from stud holes are the warning letter.'],
 ['suspension','Correct wheel-bearing end play is…',['0.001–0.005 inch, verified with a dial indicator','A quarter inch, checked by rocking with a pry bar','Zero — locked down as tight as the nut will go','Snug by feel with the wheel mounted and loaded'],'The difference between perfect and dangerous is thinner than a hair — which is exactly why it gets measured, never felt.'],
 ['suspension','An air-ride truck that kneels down overnight has…',['An air leak in a bag, fitting, or the leveling valve','Normal settling that every air suspension does','Cargo weight compressing the springs as they cool','Cold night air shrinking inside the air bags'],'Healthy suspensions hold height for days. Soapy water on bags, lines and the valve finds the hiss.'],
 ['worn','A bearing shell worn on one edge only tells you…',['Something is crooked — a bent rod or distorted bore','The oil film ran too thick along that one side','That side ran hotter from a blocked piston jet','Normal wear from the engine leaning in the frame'],'Edge loading is geometry, not lubrication. Fix the crooked part or the new bearing inherits the same death.'],
@@ -4873,62 +4885,62 @@ const QZ=[
 ['tools','"Tight" is not a number — which tool makes it one?',['A torque wrench','An impact gun','A breaker bar','A cheater pipe'],'Wheel nuts, head bolts, and axle hardware all have specs. A cheap click-type torque wrench beats the best impact for anything that matters.'],
 ['dot','The ELD in the truck automatically records the driver&rsquo;s…',['Hours of service (driving and on-duty time)','Fuel mileage','Tire pressure','Engine oil life'],'It plugs into the datalink and logs driving time — making the 11-hour and 14-hour limits hard to fudge. That is the point.'],
 ['dot','A high Vehicle Maintenance CSA score causes…',['More roadside inspections and higher insurance','A one-time fine only','Automatic loss of CDL','Nothing measurable'],'Bad scores attract inspections (a compounding problem) and raise premiums. The fix is upstream: clean pre-trips and fast defect repair.'],
-['codes','SPN 5246 means…',['Severe SCR inducement — the 5 mph crawl is active','Washer fluid critically low in the reservoir circuit','Turbocharger overspeed detected at high altitude','Cruise control locked out by a brake system fault'],'The end of the federal countdown. Fix the root emissions fault; a service tool may be needed to reset the inducement.'],
+['codes','SPN 5246 means…',['Severe SCR inducement — the final speed limit is active','Washer fluid critically low in the reservoir circuit','Turbocharger overspeed detected at high altitude','Cruise control locked out by a brake system fault'],'The end of the countdown. Fix the root emissions fault; a service tool may be needed to reset the inducement.'],
 
 /* ===== Level 1: Safety & Energy Control ===== */
-['safety','You must work under a truck to reach a component. What supports it?',['Rated jack stands (or cribbing), with the load lowered onto them','A hydraulic jack, as long as the handle is removed','The parking brake and chocks alone','The air suspension pumped to full height'],'A jack lifts; a stand holds. People die under vehicles held only by a jack. Lower onto rated stands and shake-test before going under.'],
-['safety','Why disconnect the battery GROUND cable first?',['A slipped wrench to the frame won’t complete a circuit and arc','Ground cables are always easier to reach','The positive cable holds a lethal charge','It resets the ECM faster'],'Ground-off-first means a dropped/slipped wrench on the frame does nothing. Positive-first risks a dead short, arc, and battery explosion.'],
-['safety','A spring-brake chamber needs to come off. As a beginner you should…',['Stop — caging/replacing spring brakes is a trained job; get qualified help','Cut the clamp band once the air is drained','Pry the spring out with a long bar','Heat the housing to relax the spring'],'The parking spring stores lethal force. Uncaging or cutting a spring brake has killed people. It requires the caging tool and training.'],
-['safety','The cooling-system cap should only be opened when…',['The engine has cooled and pressure is relieved slowly','The engine is hot so you can see the coolant flow','The truck is running at high idle','Immediately after a DPF regen'],'A hot system is pressurized; cracking the cap flashes superheated coolant to scalding steam. Let it cool and relieve pressure first.'],
-['safety','Servicing a large truck tire requires…',['Training, a clip-on chuck with remote gauge, and a safety cage/restraint','Only safety glasses and a good impact gun','Airing it up quickly to seat the bead by hand','Standing directly over it to watch the bead'],'OSHA 1910.177 governs this; tires and multi-piece rims can separate with lethal force. Untrained beginners get a qualified tire tech.'],
+['safety','You must work under a truck to reach a component. What supports it?',['Rated stands carrying the full load','A hydraulic jack with its handle removed','The parking brake and a set of wheel chocks','The air suspension pumped to full height'],'A jack lifts; a stand holds. People die under vehicles held only by a jack. Lower onto rated stands and shake-test before going under.'],
+['safety','Why disconnect the battery GROUND cable first?',['A slip against the frame cannot short','Ground cables are always easier to reach','The positive cable holds a lethal charge','It resets the engine computer much faster'],'Ground-off-first means a dropped/slipped wrench on the frame does nothing. Positive-first risks a dead short, arc, and battery explosion.'],
+['safety','A spring-brake chamber needs to come off. As a beginner you should…',['Stop and get a trained person','Cut the clamp band once the air is drained','Pry the spring out slowly with a long bar','Heat the housing to relax the spring first'],'The parking spring stores lethal force. Uncaging or cutting a spring brake has killed people. It requires the caging tool and training.'],
+['safety','The cooling-system cap should only be opened when…',['The engine has cooled down','The engine is hot so you can see the flow','The truck is running at high idle','A DPF regen has just finished'],'A hot system is pressurized; cracking the cap flashes superheated coolant to scalding steam. Let it cool and relieve pressure first.'],
+['safety','Servicing a large truck tire requires…',['Training, a cage and a remote gauge','Safety glasses and a good impact gun','Airing it up fast so the bead seats at once','Standing close enough to watch the bead'],'OSHA 1910.177 governs this; tires and multi-piece rims can separate with lethal force. Untrained beginners get a qualified tire tech.'],
 
 /* ===== Level 1: Service-Information Workflow ===== */
-['workflow','In the 15-step workflow, replacing the part is step 12. Why so late?',['Steps 1–11 make sure you replace the RIGHT part; 13–15 prove the fix','Parts take a long time to order','The computer must be flashed first','It is only late for electrical repairs'],'Most of diagnosis is confirming the true cause before spending money, then verifying the repair actually worked.'],
-['workflow','A driver says “it needs injectors.” You should treat that as…',['A symptom/observation to verify — not a confirmed diagnosis','A confirmed cause; order injectors','Proof the ECM is bad','A reason to skip testing'],'Drivers report symptoms, not test results. Log it, then prove the cause yourself before replacing anything.'],
-['workflow','The three C’s of a repair order are…',['Complaint, Cause, Correction','Cost, Cores, Cleanup','Codes, Coolant, Compression','Customer, Charge, Close'],'Complaint (what was reported), Cause (what you proved, with measurements), Correction (what you did and how you verified it).'],
+['workflow','In the 15-step workflow, replacing the part is step 12. Why so late?',['Earlier steps prove it is the right part','Parts usually take a long time to arrive','The computer always has to be flashed first','It is only that late for electrical repairs'],'Most of diagnosis is confirming the true cause before spending money, then verifying the repair actually worked.'],
+['workflow','A driver says “it needs injectors.” You should treat that as…',['An observation to verify','A confirmed cause, so order injectors','Proof that the engine computer is bad','A reason to skip the testing and save time'],'Drivers report symptoms, not test results. Log it, then prove the cause yourself before replacing anything.'],
+['workflow','The three C’s of a repair order are…',['Complaint, Cause, Correction','Codes, Coolant, Compression','Customer, Condition, Charges','Cost, Cores, Cleanup'],'Complaint (what was reported), Cause (what you proved, with measurements), Correction (what you did and how you verified it).'],
 
 /* ===== Level 6: HVAC ===== */
-['hvac','An air conditioner does NOT make cold. What does it actually do?',['Moves heat — boils refrigerant inside to absorb heat, squeezes it outside to release it','Creates cold air by freezing water on a coil','Blows engine coolant through the vents','Pumps outside cold air into the cab'],'Cold is the absence of heat. A/C is a heat-moving machine: absorb heat in the evaporator, reject it at the condenser.'],
-['hvac','Legally opening or charging a vehicle A/C system requires…',['EPA Section 609 certification and approved recovery equipment','Only a set of manifold gauges','A CDL and a torque wrench','Nothing — anyone may recharge A/C'],'Venting refrigerant is prohibited; recovery/charge is a 609-certified task. Charge is weighed to OEM spec, not guessed by a can.'],
-['hvac','A/C is cold in town but warm at highway speed. A tempting but WRONG move is…',['Adding a can of refrigerant to “top it off”','Identifying the refrigerant first','Connecting gauges to read both sides','Checking condenser airflow'],'“Topping off” guesses the charge, can overcharge/contaminate, and hides the real airflow or high-side problem. Diagnose with gauges and the OEM chart.'],
-['hvac','Whenever the sealed A/C system has been opened, you must replace the…',['Receiver-drier / accumulator (its desiccant is now moisture-saturated)','Compressor, every time','Condenser and evaporator together','Blower motor'],'Once exposed to air, the desiccant is saturated; moisture forms acids and can freeze the expansion device. Always renew it after opening.'],
+['hvac','An air conditioner does NOT make cold. What does it actually do?',['Moves heat from inside to outside','Freezes water on a coil to make cold air','Blows engine coolant through the vents','Pumps cold outside air into the cab'],'Cold is the absence of heat. A/C is a heat-moving machine: absorb heat in the evaporator, reject it at the condenser.'],
+['hvac','A paid fleet mechanic wants to recharge the A/C on a company truck. The law requires…',['EPA Section 609 certification','Only a good set of manifold gauges','A CDL with an air-brake endorsement','Nothing, because the company owns the truck'],'The rule covers anyone servicing vehicle A/C for payment of any kind, and a fleet mechanic is paid. Owning the truck does not exempt the shop. Venting is illegal for everyone.'],
+['hvac','A/C blows cold for 30 minutes on the highway, then airflow gets weak and warm. After a 20-minute stop it works again. First suspect…',['The evaporator icing over','A condenser that cannot reject heat','A compressor belt that has come off','A heater core that has sprung a leak'],'Fades, then recovers after a rest = ice melting. Weak airflow points at the evaporator. A condenser problem is worst at idle, when there is no ram air.'],
+['hvac','Whenever the sealed A/C system has been opened, you must replace the…',['Receiver-drier or accumulator','Compressor, every single time','Condenser and evaporator together','Blower motor and its resistor'],'Once exposed to air, the desiccant is saturated; moisture forms acids and can freeze the expansion device. Always renew it after opening.'],
 
 /* ===== Level 4: Advanced Electrical ===== */
-['elecdiag','To find a corroded connection, voltage-drop beats a resistance test because…',['It measures the fault while real current flows, forcing it to show','It uses less battery power','It works with the circuit disconnected','Ohmmeters cannot read low values'],'An ohmmeter uses almost no current, so a bad joint still “passes.” Voltage drop under load makes the bad connection confess.'],
-['elecdiag','A sensor code reads FMI 3 (voltage above normal). Suspect first…',['The circuit — wiring/connection — before the sensor','The sensor itself; replace it','The ECM power supply','A weak battery bank'],'FMI 3/4 usually points at the circuit (open/short/high-resistance), not the sensed component. Check wiring and grounds first.'],
-['elecdiag','A battery is dead every morning. The correct test is…',['Measure parasitic (key-off) current draw, then pull fuses to isolate it','Replace all batteries as a set','Add a bigger alternator','Charge it nightly and ignore it'],'Overnight discharge = a parasitic draw. Measure the key-off current after modules sleep, then find the circuit that won’t shut down.'],
-['elecdiag','Weird, wandering electronic glitches with normal DC charging voltage suggest…',['Excessive alternator AC ripple from a failed diode','A discharged battery','A blown main fuse','A software bug in the cluster'],'A failed rectifier diode lets AC ripple through, upsetting sensitive electronics. Check AC ripple/scope the charging output.'],
+['elecdiag','To find a corroded connection, voltage-drop beats a resistance test because…',['It tests while real current flows','It uses less power from the battery','It works with the circuit disconnected','Ohmmeters cannot read very low values'],'An ohmmeter uses almost no current, so a bad joint still “passes.” Voltage drop under load makes the bad connection confess.'],
+['elecdiag','A sensor code reads FMI 3 (voltage above normal). Suspect first…',['The wiring and connections','The sensor itself, so replace it','The power supply inside the computer','A weak set of batteries'],'FMI 3/4 usually points at the circuit (open/short/high-resistance), not the sensed component. Check wiring and grounds first.'],
+['elecdiag','A battery is dead every morning. The correct test is…',['Measure the key-off current draw','Replace all of the batteries as a set','Fit a bigger alternator to keep up','Charge it every night and carry on'],'Overnight discharge = a parasitic draw. Measure the key-off current after modules sleep, then find the circuit that won’t shut down.'],
+['elecdiag','Weird, wandering electronic glitches with normal DC charging voltage suggest…',['AC ripple from a bad alternator diode','A battery that has lost most of its charge','A main fuse that has blown completely','A software bug in the instrument cluster'],'A failed rectifier diode lets AC ripple through, upsetting sensitive electronics. Check AC ripple/scope the charging output.'],
 
 /* ===== Level 4: Vehicle Networks ===== */
-['networks','Key-off, a healthy J1939 bus reads about ___ across CAN-H/CAN-L.',['60 ohms','120 ohms','0 ohms','Infinite / open'],'Two 120-ohm terminators in parallel = 60. ~120 means one terminator/half the bus is missing; near 0 means the wires are shorted together.'],
-['networks','Several modules show “no communication” at once. Most likely…',['One shared-bus problem (backbone damage or low voltage), not many parts','Every module failed simultaneously','The scan tool is wrong','Each module needs replacing'],'Many modules dropping together points at the shared line or system voltage. Measure 60 ohms and check port power/grounds first.'],
-['networks','In a J1939 fault, the FMI tells you…',['HOW it’s failing (e.g., voltage high/low, not responding)','WHO is talking (the module)','WHAT parameter it is','The mileage at failure'],'SA = who (source module), SPN = what parameter, FMI = how it’s failing. Read together they describe the fault.'],
-['networks','Reprogramming a module should be done…',['By an authorized/equipped facility with stable power and the correct VIN file','By any tech with any laptop','With the batteries nearly dead to save time','Only after deleting the emissions software'],'A bad flash (wrong file, interrupted/low power) can brick a module or cause unsafe behavior. Never disable emissions/safety software.'],
+['networks','Batteries disconnected, a healthy J1939 bus reads about ___ across CAN-H/CAN-L.',['60 ohms','120 ohms','0 ohms','Infinite / open'],'Two 120-ohm terminators in parallel = 60. ~120 means one terminator/half the bus is missing; near 0 means the wires are shorted together.'],
+['networks','Several modules show “no communication” at once. Most likely…',['One shared fault on the line or power','Every one of those modules has failed','The scan tool is giving a wrong reading','Each module needs to be replaced in turn'],'Many modules dropping together points at the shared line or system voltage. Measure 60 ohms and check port power/grounds first.'],
+['networks','In a J1939 fault, the FMI tells you…',['How it is failing','Who is talking on the network','What parameter the fault is about','The mileage when the fault was set'],'SA = who (source module), SPN = what parameter, FMI = how it’s failing. Read together they describe the fault.'],
+['networks','Reprogramming a module should be done…',['By a shop equipped for it, on stable power','By anyone who owns a laptop and a data cable','With the batteries nearly flat to save time','Only after the emissions software is removed'],'A bad flash (wrong file, interrupted/low power) can brick a module or cause unsafe behavior. Never disable emissions/safety software.'],
 
 /* ===== Level 7: ADAS ===== */
-['adas','After a windshield replacement, a forward-camera system usually needs…',['Calibration — the new glass changed the camera’s aim','Nothing; it self-corrects','Only a fault-code clear','A wheel alignment only'],'The camera is often windshield-mounted; new glass shifts its aim. It must be recalibrated per OEM, or it misreads the road.'],
-['adas','Before a STATIC ADAS calibration, which must be correct?',['Level floor, correct ride height, and correct tire pressures','A running engine at high idle','Rain on the windshield','The truck moving at highway speed'],'Static calibration uses targets at documented positions on a level floor with the truck at spec ride height/pressure. A slope or low tire ruins the aim.'],
-['adas','A safe, correct response to an AEB that false-brakes after body work is to…',['Perform the OEM calibration and post-scan to restore correct aim','Unplug the camera to stop the braking','Clear the code and return the truck','Lower the tire pressures to compensate'],'Disabling a safety system leaves a dangerous truck. Only a correct calibration (with pre/post-scan) fixes the aim.'],
+['adas','After a windshield replacement, a forward-camera system usually needs…',['Calibration to the maker’s procedure','Nothing, because it corrects its own aim','Only the fault codes to be cleared','A four-wheel alignment and nothing more'],'The camera is often windshield-mounted; new glass shifts its aim. It must be recalibrated per OEM, or it misreads the road.'],
+['adas','Before a STATIC ADAS calibration, which must be correct?',['Level floor, ride height, tire pressure','The engine running at a steady high idle','Rain or water spray on the windshield','The truck moving at normal highway speed'],'Static calibration uses targets at documented positions on a level floor with the truck at spec ride height/pressure. A slope or low tire ruins the aim.'],
+['adas','A safe, correct response to an AEB that false-brakes after body work is to…',['Calibrate it and scan afterward','Unplug the camera to stop the braking','Clear the code and return the truck','Lower the tire pressures to compensate'],'Disabling a safety system leaves a dangerous truck. Only a correct calibration (with pre/post-scan) fixes the aim.'],
 
 /* ===== Level 7: Electric & High-Voltage ===== */
-['hv','An orange cable on a truck means…',['Lethal high voltage — do not touch; treat as live until a qualified tech verifies it dead','A high-current 12V circuit','A ground strap','A data cable'],'Orange = high-voltage warning. Only an HV-qualified tech may de-energize and verify it before any work.'],
-['hv','After shutting an EV down, before HV work you must…',['Wait the OEM time for capacitors to discharge, then verify absence of voltage with a rated meter','Immediately open the battery to inspect it','Assume it is safe because it is off','Disconnect the 12V battery only'],'Power electronics store lethal energy and the pack can stay live. “Prove it’s dead” (live-dead-live) is mandatory before touching HV.'],
-['hv','A high-voltage battery is hot, swollen, and hissing. You should…',['Evacuate, keep clear, and follow OEM/fire emergency response — it may be thermal runaway','Open it to find the bad cell','Spray it with a small extinguisher and keep working','Drive the truck outside quickly'],'These are thermal-runaway signs: intense, toxic, re-igniting fire. Never open a damaged HV battery; follow emergency procedures.'],
+['hv','An orange cable on a truck means…',['Lethal high voltage','A high-current 12-volt circuit','A ground strap for the frame','A data cable for the network'],'Orange = high-voltage warning. Only an HV-qualified tech may de-energize and verify it before any work.'],
+['hv','After shutting an EV down, before HV work you must…',['Wait the set time, then prove it is dead','Open the battery straight away to inspect it','Assume it is safe because the power is off','Disconnect only the ordinary 12-volt battery'],'Power electronics store lethal energy and the pack can stay live. “Prove it’s dead” (live-dead-live) is mandatory before touching HV.'],
+['hv','A high-voltage battery is hot, swollen, and hissing. You should…',['Get everyone away and call for help','Open it up to find the one bad cell','Use a small extinguisher and keep working','Drive the truck outside as fast as you can'],'These are thermal-runaway signs: intense, toxic, re-igniting fire. Never open a damaged HV battery; follow emergency procedures.'],
 
 /* ===== Level 6: Hydraulics & PTO ===== */
-['hydraulics','A dump body raises slowly and the pump growls; the oil looks foamy. Suspect…',['Cavitation/aeration — the pump is starved (low level, clogged suction, air leak)','A worn-out pump; replace it','Too much relief pressure','A bad control valve solenoid'],'Growl + foam = the pump isn’t getting clean, full oil. Fix the supply first, or a new pump dies the same way.'],
-['hydraulics','Before working under a raised dump body you must…',['Install the manufacturer’s body prop/safety stand','Trust the hydraulic cylinder to hold it','Rev the engine to keep pressure up','Only chock the wheels'],'Trapped oil can leak down or a hose can fail, dropping tons. The body prop is the mechanical safety — hydraulics alone are not.'],
+['hydraulics','A dump body raises slowly and the pump growls; the oil looks foamy. Suspect…',['The pump is starved of oil','The pump is worn out, so replace it','The relief pressure is set too high','The control valve solenoid has failed'],'Growl + foam = the pump isn’t getting clean, full oil. Fix the supply first, or a new pump dies the same way.'],
+['hydraulics','Before working under a raised dump body you must…',['Fit the body prop','Trust the hydraulic cylinder to hold it','Rev the engine to keep the pressure up','Chock the wheels and nothing else'],'Trapped oil can leak down or a hose can fail, dropping tons. The body prop is the mechanical safety — hydraulics alone are not.'],
 
 /* ===== Level 5: Chassis & Alignment / Regulations ===== */
-['chassisadv','Feathered wear across the steer-tire ribs points to…',['A toe alignment error scrubbing the tread sideways','Over-inflation','A worn shock absorber','Normal highway wear'],'Feathering is the toe signature. Fix the toe (and any worn steering parts) or the next tires wear the same way.'],
-['chassisadv','Correct wheel-fastener practice is…',['Star-pattern torque to OEM spec, then re-torque after the specified break-in distance','Air-gun them as tight as the gun goes','One value fits all trucks','Torque once; re-torque is optional'],'There is no universal wheel torque. Joints settle, so the re-torque after break-in is required where specified — a wheel-off is deadly.'],
-['regs','Who may inspect, service, or adjust brakes on a commercial vehicle?',['A qualified brake inspector (FMCSA 49 CFR 396.25)','Any driver with a CDL','Anyone in the shop','Only the OEM dealer'],'Brake work on CMVs requires a qualified brake inspector by training/experience. Finishing a course does not confer this qualification.'],
-['regs','A customer asks for a DPF “delete.” The correct response is…',['Decline — it’s illegal tampering — and diagnose why the engine over-soots','Do it if they sign a waiver','Delete it but keep the parts','Only delete the SCR, not the DPF'],'Emissions tampering violates the Clean Air Act. Fix the upstream cause (injector, boost/EGR, idling) to cut regens legally.'],
+['chassisadv','Feathered wear across the steer-tire ribs points to…',['A toe setting that is wrong','Too much air pressure in the tires','A shock absorber that is worn out','Normal wear from highway driving'],'Feathering is the toe signature. Fix the toe (and any worn steering parts) or the next tires wear the same way.'],
+['chassisadv','Correct wheel-fastener practice is…',['Star pattern, maker’s torque, recheck','As tight as the air gun will drive them','One torque value that fits every truck','Torque once, and treat a recheck as optional'],'There is no universal wheel torque. Joints settle, so the re-torque after break-in is required where specified — a wheel-off is deadly.'],
+['regs','Who may inspect, service, or adjust brakes on a commercial vehicle?',['A qualified brake inspector','Any helper who has watched it done','Anyone who works in the shop','Only the dealer that sold the truck'],'Brake work on CMVs requires a qualified brake inspector by training/experience. Finishing a course does not confer this qualification.'],
+['regs','A customer asks for a DPF “delete.” The correct response is…',['Decline, and find the source of the soot','Do it as long as they sign a waiver','Delete it but keep the parts in storage','Delete the SCR and leave the DPF alone'],'Emissions tampering violates the Clean Air Act. Fix the upstream cause (injector, boost/EGR, idling) to cut regens legally.'],
 
 /* ===== Level 3: Platforms / Level 9: Parts & Cases ===== */
-['platforms','An automated (AMT) transmission shifts badly right after engine work. Suspect first…',['The engine data/datalink — an AMT shifts on engine data','The clutch discs; pull the transmission','The shift forks','The driveshaft'],'Bad data in, bad shifts out. Fix engine/network faults before condemning the gearbox — true across Eaton, Volvo, and others.'],
-['partsqc','A warranty turbo failed again. Good quality control means you…',['Kept and photographed the failed part and found the contamination that killed it','Threw it out and warranted another','Blamed the supplier without evidence','Installed a cheaper brand'],'The dead part names its killer (e.g., intake debris). Evidence supports the claim AND reveals the root cause to fix before reinstalling.'],
-['cases','In most real diagnostic cases, the root cause turns out to be…',['A wire, ground, adjustment, contamination, install error, or calibration — not a big new part','A failed ECM','Always the injectors','The transmission'],'Read the data, test the cheap likely cause, resist the shortcut. The expensive component is usually innocent.']
+['platforms','An automated (AMT) transmission shifts badly right after engine work. Suspect first…',['The engine data it is being sent','The clutch, so pull the transmission','The shift forks inside the gearbox','The driveshaft and its U-joints'],'Bad data in, bad shifts out. Fix engine/network faults before condemning the gearbox — true across Eaton, Volvo, and others.'],
+['partsqc','A warranty turbo failed again. Good quality control means you…',['Kept the old part and read what killed it','Threw it away and asked for another one','Blamed the supplier without any evidence','Fitted a cheaper brand to save money'],'The dead part names its killer (e.g., intake debris). Evidence supports the claim AND reveals the root cause to fix before reinstalling.'],
+['cases','In the cases in this course, the root cause usually turns out to be…',['Something small: a wire, setting or dirt','A failed engine computer','A worn-out set of injectors','A transmission that needs a rebuild'],'Read the data, test the cheap likely cause, resist the shortcut. The expensive component is usually innocent.']
 ];
 /* engine */
 
@@ -5026,6 +5038,7 @@ function qzRender(){
   const box=document.getElementById('qzopts');box.innerHTML='';
   if(it.k==='m'){
     document.getElementById('qzq').textContent=q[1];
+    if(q[4]&&q[4].fig)document.getElementById('qzq').insertAdjacentHTML('beforeend',q[4].fig);
     const correct=q[2][0];
     qzShuffle(q[2].slice()).forEach(o=>{
       const b=document.createElement('button');b.className='qzopt';b.textContent=o;
@@ -5060,6 +5073,8 @@ function qzAnswer(btn,right,q){
   if(!right)btn.classList.add('wrong');
   const exp=document.getElementById('qzexp');
   exp.innerHTML='<b>'+(right?'Correct. ':'Not quite. ')+'</b>'+q[3];
+  if(q[4]&&q[4].why)document.querySelectorAll('#qzopts .qzopt').forEach(b=>{const w=q[4].why[b.textContent];if(w){const s=document.createElement('span');s.className='qzwhy';s.textContent=(b.classList.contains('correct')?'✓ ':'✗ ')+w;b.appendChild(s);}});
+  if(q[4]&&q[4].why)exp.innerHTML='<b>'+(right?'Correct.':'Not quite.')+'</b> The reason for every answer is shown above.';
   exp.className='qzexp show';
   qzFinishItem(right,q);
 }
@@ -5091,10 +5106,10 @@ function qzFinish(){
   const pct=Math.round(qzScore/qzPool.length*100);
   let rank,msg;
   if(pct>=95){rank='🏆 The 20-Year Wrench';msg='This is master territory. The reference is now a lookup tool for you, not a textbook.';}
-  else if(pct>=85){rank='🔧 Master Tech';msg='You diagnose with evidence and think in systems. Review the misses below and take the full exam.';}
+  else if(pct>=85){rank='🔧 Lead Wrench';msg='You diagnose with evidence and think in systems. Review the misses below and take the full exam.';}
   else if(pct>=70){rank='⚙️ Journeyman';msg='Solid foundation. Your misses point exactly at the chapters to re-read this week.';}
   else if(pct>=50){rank='🛠 Apprentice';msg='Good start — the simple stories in each chapter are your fastest path up. Re-read, then retake.';}
-  else{rank='📦 Parts Changer (for now)';msg='Everyone starts here. Read the Plain English boxes across chapters 2–7, then come back — the score will jump.';}
+  else{rank='📦 Parts Changer (for now)';msg='Everyone starts here. Read the Plain English boxes in the Level 1 and Level 3 chapters, then come back — the score will jump.';}
   let breakdown='';
   Object.entries(qzByCh).forEach(([id,s])=>{breakdown+='<tr><td>'+QCH[id]+'</td><td class="m">'+s.r+' / '+s.t+'</td><td>'+(s.r===s.t?'<span class="chip g">SOLID</span>':(s.r/s.t>=0.5?'<span class="chip o">REVIEW</span>':'<span class="chip r">RE-READ</span>'))+'</td></tr>';});
   let misses='';
@@ -5133,7 +5148,7 @@ applyTheme(store.get('theme','light'));
 
 /* ---- XP & levels ---- */
 function xpTotal(){return store.get('xp_ch',0)+store.get('xp_quiz',0);}
-function levelName(xp){return xp>=1400?'🏆 20-Year Wrench':xp>=800?'🔧 Master Tech':xp>=400?'⚙️ Journeyman':xp>=150?'🛠 Apprentice':'📦 Parts Changer';}
+function levelName(xp){return xp>=1400?'🏆 20-Year Wrench':xp>=800?'🔧 Lead Wrench':xp>=400?'⚙️ Journeyman':xp>=150?'🛠 Apprentice':'📦 Parts Changer';}
 function renderProgress(){
   const learned=store.get('learned',{});
   const n=Object.keys(learned).length;
@@ -5227,14 +5242,14 @@ Object.entries(CONNECT).forEach(([id,links])=>{
 
 /* ---- what-if explorer ---- */
 const WHATIF=[
-{t:'A turbo hose leaks',chain:[['Boost escapes',''],['ECM fuels for air that never arrives',''],['Black smoke + high exhaust heat','hot'],['Low power on every hill','hot'],['Extra soot loads the DPF → regens multiply','hot']],l:'A $40 boot, ignored, becomes a DPF cleaning and a fuel-economy tax. Chapter 3 & 7.'},
-{t:'The DEF light is ignored',chain:[['Amber warning — countdown starts',''],['25% power derate','hot'],['5 mph crawl — federal law','hot'],['Tow + missed delivery','hot']],l:'The countdown runs whether the driver reports it or not. Same-week shop rule. Chapter 7.'},
-{t:'Oil change goes 15k over',chain:[['Soap additives used up',''],['Soot & acid circulate uncaptured',''],['Bearings wear in dirty oil','hot'],['Hot-idle pressure starts whispering','hot'],['In-frame overhaul arrives early','hot']],l:'The oil looked fine. The sponge was full. Chapters 5 & 17.'},
-{t:'A small air leak hisses',chain:[['Compressor pumps far more often',''],['Dryer overwhelmed → water in tanks',''],['Compressor wears out early','hot'],['Slow build, morning no-release in winter','hot']],l:'Your own fleet lived this one — the RO that started it all. Chapter 11.'},
-{t:'EGR valve sticks open',chain:[['Exhaust dilutes idle air',''],['Rough idle, low power',''],['Extra soot into the DPF','hot'],['Regens multiply → fuel burns','hot']],l:'One sticky valve taxes three systems. Chapters 7 & 3.'},
-{t:'One battery shorts a cell',chain:[['It drains its 3 brothers all night',''],['Cold morning: slow crank',''],['Starter works overtime → dies early','hot'],['"Bad starter" bought — problem returns','hot']],l:'Test each battery alone; replace as a matched set. Chapter 12.'},
-{t:'A brake drifts out of adjustment',chain:[['Pushrod stroke grows quietly',''],['Pedal feels EXACTLY the same',''],['Stopping distance stretches','hot'],['Roadside inspection: OUT OF SERVICE','hot']],l:'The #1 violation in trucking — invisible without a tape measure. Chapter 11.'},
-{t:'Water sits in the fuel',chain:[['Rust forms in precision parts',''],['At the hot tip: water flashes to steam',''],['Injector tip pops like popcorn','hot'],['White smoke, rough running, injector bill','hot']],l:'The 30-second weekly drain against a five-figure repair. Chapter 4.'}];
+{t:'A turbo hose leaks',chain:[['Boost escapes',''],['ECM fuels for air that never arrives',''],['Black smoke + high exhaust heat','hot'],['Low power on every hill','hot'],['Extra soot loads the DPF → regens multiply','hot']],l:'A $40 boot, ignored, becomes a DPF cleaning and a fuel-economy tax. Chapter 8 & 12.'},
+{t:'The DEF light is ignored',chain:[['Amber warning — countdown starts',''],['Power cut','hot'],['Final speed limit (5–25 mph)','hot'],['Tow + missed delivery','hot']],l:'The countdown runs whether the driver reports it or not. Same-week shop rule. Chapter 12.'},
+{t:'Oil change goes 15k over',chain:[['Soap additives used up',''],['Soot & acid circulate uncaptured',''],['Bearings wear in dirty oil','hot'],['Hot-idle pressure starts whispering','hot'],['In-frame overhaul arrives early','hot']],l:'The oil looked fine. The sponge was full. Chapters 10 & 32.'},
+{t:'A small air leak hisses',chain:[['Compressor pumps far more often',''],['Dryer overwhelmed → water in tanks',''],['Compressor wears out early','hot'],['Slow build, morning no-release in winter','hot']],l:'Your own fleet lived this one — the RO that started it all. Chapter 22.'},
+{t:'EGR valve sticks open',chain:[['Exhaust dilutes idle air',''],['Rough idle, low power',''],['Extra soot into the DPF','hot'],['Regens multiply → fuel burns','hot']],l:'One sticky valve taxes three systems. Chapters 12 & 8.'},
+{t:'One battery shorts a cell',chain:[['It drains its 3 brothers all night',''],['Cold morning: slow crank',''],['Starter works overtime → dies early','hot'],['"Bad starter" bought — problem returns','hot']],l:'Test each battery alone; replace as a matched set. Chapter 18.'},
+{t:'A brake drifts out of adjustment',chain:[['Pushrod stroke grows quietly',''],['Pedal feels EXACTLY the same',''],['Stopping distance stretches','hot'],['Roadside inspection: OUT OF SERVICE','hot']],l:'The #1 violation in trucking — invisible without a tape measure. Chapter 22.'},
+{t:'Water sits in the fuel',chain:[['Rust forms in precision parts',''],['At the hot tip: water flashes to steam',''],['Injector tip pops like popcorn','hot'],['White smoke, rough running, injector bill','hot']],l:'The 30-second weekly drain against a five-figure repair. Chapter 9.'}];
 const wg=document.getElementById('wifgrid');
 WHATIF.forEach((w,i)=>{
   const b=document.createElement('button');b.className='wifbtn';b.textContent=w.t+'…';
@@ -5263,7 +5278,7 @@ const SYMPTOMS=[
 ['Overheating','Load-only = heat rejection (fan, fins). Always = flow (stat, pump). Engine is usually innocent.','cooling'],
 ['Coolant loss','Four hiding places: overflow, oil, cylinder, heater. EGR cooler = #1 secret thief.','cooling'],
 ['Oil consumption','Leaks → turbo → blow-by → guides. Measure the rate first, then the ladder.','lube'],
-['DEF light / derate','Legal countdown running: lamp → 25% → 5 mph. Same-week shop rule, every time.','aftertreatment'],
+['DEF light / derate','Countdown running: lamp → power cut → speed limit. Same-week shop rule, every time.','aftertreatment'],
 ['Many warning lights at once','Usually ONE broken wire — the J1939 group chat. Measure 60 ohms across the pair.','electrical'],
 ['Slow air build','Leak test first, then dryer, then compressor. Milky wet-tank water = dryer overdue.','brakes'],
 ['Vibration','Road-speed = tires/driveline. RPM = engine. Torque-only = u-joint angles. The fingerprint tells.','troubleshoot'],
@@ -5296,10 +5311,10 @@ const ACH=[
  {id:'first',e:'🥾',n:'First Steps',d:'Mark your first chapter as learned'},
  {id:'five',e:'📚',n:'Getting Serious',d:'Learn 5 chapters'},
  {id:'half',e:'⛰️',n:'Over the Summit',d:'Learn 13 chapters — halfway'},
- {id:'all',e:'🚛',n:'The Whole Machine',d:'Learn all 29 chapters'},
+ {id:'all',e:'🚛',n:'The Whole Machine',d:'Learn every chapter'},
  {id:'quiz1',e:'✏️',n:'First Test',d:'Finish any quiz'},
  {id:'perfect',e:'💯',n:'Perfect Run',d:'Score 100% on a quiz'},
- {id:'exam',e:'🎓',n:'Certified',d:'Pass a 25+ question exam at 85% or better'},
+ {id:'exam',e:'🎓',n:'Course Complete',d:'Pass the final knowledge exam'},
  {id:'streak3',e:'🔥',n:'Habit Forming',d:'A 3-day learning streak'},
  {id:'streak7',e:'⚙️',n:'Week of Iron',d:'A 7-day learning streak'},
  {id:'xp500',e:'💪',n:'Heavy Lifter',d:'Earn 500 XP'},
@@ -5310,7 +5325,7 @@ const ACH=[
 function achState(){
   const learned=Object.keys(store.get('learned',{})).length;
   return {
-    first:learned>=1, five:learned>=5, half:learned>=13, all:learned>=25,
+    first:learned>=1, five:learned>=5, half:learned>=Math.ceil(CHAPTERS.length/2), all:learned>=CHAPTERS.length,
     quiz1:store.get('quiz_runs',0)>=1, perfect:store.get('quiz_best',0)>=100,
     exam:!!store.get('cert',null),
     streak3:store.get('streak',1)>=3, streak7:store.get('streak',1)>=7,
@@ -5320,7 +5335,7 @@ function achState(){
 }
 let toastTimer=null;
 function toast(t,d,e){
-  const el=document.getElementById('toast');
+  const el=document.getElementById('toast');if(!el)return;
   document.getElementById('toastt').textContent=t;
   document.getElementById('toastd').textContent=d;
   el.querySelector('.te').textContent=e||'🏆';
@@ -5377,26 +5392,14 @@ qzHome=function(){
 qzHome();
 
 /* ---- certificate ---- */
-const _qzF2=qzFinish;
-qzFinish=function(){
-  const pct=Math.round(qzScore/qzPool.length*100);
-  const qualifies=qzPool.length>=25&&pct>=85;
-  if(qualifies)store.set('cert',{pct,date:new Date().toLocaleDateString(),n:qzPool.length});
-  _qzF2();
-  checkAch();
-  const cert=store.get('cert',null);
-  if(cert){
-    const sc=document.querySelector('#qzdone .qzscore');
-    if(sc)sc.insertAdjacentHTML('beforeend','<div><button class="certbtn" onclick="showCert()">🎓 Get your certificate</button></div>');
-  }
-};
+/* earned only through the final knowledge exam: see course/exam.js */
 function showCert(){
   const cert=store.get('cert',null);if(!cert)return;
   let name=store.get('certname','');
   if(!name){name=prompt('Your name, as it should appear on the certificate:','CMJ')||'CMJ';store.set('certname',name);}
   document.getElementById('certname').textContent=name;
   document.getElementById('certscore').textContent=cert.pct+'% — '+cert.n+' questions';
-  document.getElementById('certlevel').textContent=levelName(xpTotal());
+  document.getElementById('certlevel').textContent=window.certNote?window.certNote():'';
   document.getElementById('certdate').textContent=cert.date;
   document.getElementById('certoverlay').classList.add('open');
 }
@@ -5425,7 +5428,7 @@ checkAch();
       <div class="cname" id="certname">—</div>
       <p>has completed the knowledge examination of the Heavy-Duty Masterclass —<br>an educational course covering the major systems of the Class 8 truck —<br>with a score of</p>
       <div class="cscore" id="certscore">—</div>
-      <p id="certlevel" style="font-weight:600"></p>
+      <p id="certlevel" style="font-size:13px;color:#3d4149"></p>
       <div class="certrow"><div>Date<br><b id="certdate" style="color:#1b1d22"></b></div><div>Issued by<br><b style="color:#1b1d22">The Heavy-Duty Masterclass · CMJ Fleet</b></div></div>
       <p style="font-size:10.5px;color:#6b7078;margin-top:16px;line-height:1.5;max-width:640px">This is a certificate of <b>course completion</b> for an educational program. It is <b>not</b> an ASE certification, a government or FMCSA qualification, a brake-inspector or annual-inspector qualification, or any professional license. It does not by itself qualify the holder to inspect, adjust, or repair commercial vehicles. Those credentials must be earned separately. Knowledge-test completion is recorded separately from any supervised hands-on competency sign-off.</p>
     </div>
@@ -5503,7 +5506,7 @@ window.renderDash=function(){
    +'<div class="daction" onclick="go(\'start\')"><span class="di">📚</span><b>Browse the course</b><span>All '+total+' chapters, from shop safety to advanced diagnostics.</span></div>'
    +'<div class="daction" onclick="location.href=\'/model\'"><span class="di">🚛</span><b>See it in 3D</b><span>Spin a full sleeper tractor — x-ray the body, open brake &amp; differential cutaways, click any part.</span></div>'
    +'</div>'
-   +(nDone<total?'<div class="dsug"><span>📌</span><div><b>Suggested next:</b> '+nextName+' — the next chapter you haven\'t marked as learned.</div><button onclick="go(\''+nextId+'\')">Open →</button></div>':'<div class="dsug"><span>🎓</span><div><b>All chapters learned.</b> Pass the full exam at 85%+ to earn your certificate.</div><button onclick="go(\'quiz\')">Final exam →</button></div>');
+   +(nDone<total?'<div class="dsug"><span>📌</span><div><b>Suggested next:</b> '+nextName+' — the next chapter you haven\'t marked as learned.</div><button onclick="go(\''+nextId+'\')">Open →</button></div>':'<div class="dsug"><span>🎓</span><div><b>All chapters learned.</b> Pass the final knowledge exam to earn your certificate.</div><button onclick="go(\'quiz\')">Final exam →</button></div>');
   box.querySelectorAll('.count').forEach(el=>countUp(el,parseInt(el.dataset.to)));
 };
 /* make the brand logo a home button */
@@ -5513,5 +5516,12 @@ renderDash();navGroupCounts();
 const _rp=renderProgress;renderProgress=function(){_rp();navGroupCounts();if(document.getElementById('home').classList.contains('active'))renderDash();};
 </script>
 
+<script src="course/questions.js"></script>
+<script src="course/cases-data.js"></script>
+<script src="course/cases.js"></script>
+<script src="course/diagrams.js"></script>
+<script src="course/practical.js"></script>
+<script src="course/exam.js"></script>
+<script src="course/review.js"></script>
 </body>
 </html>

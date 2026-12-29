@@ -288,11 +288,11 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
   <aside id="panel" aria-live="polite"></aside>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/OrbitControls.js"></script>
+<script src="vendor/three/RoomEnvironment.js"></script>
+<script src="vendor/three/RoundedBoxGeometry.js"></script>
+<script src="vendor/three/BufferGeometryUtils.js"></script>
 <script>
 (function(){
 const stage=document.getElementById('stage'), panel=document.getElementById('panel');
@@ -1194,7 +1194,7 @@ const DRIVE=[
 const DLAMP={lowair:['LOW AIR','red'],dpf:['DPF','amb'],hest:['HEST','amb'],cel:['CHECK ENG','amb'],stop:['STOP ENG','red'],def:['DEF','amb'],abs:['ABS','amb'],wif:['WATER IN FUEL','amb'],batt:['BATTERY','red'],oil:['OIL PRESS','red'],jake:['ENG BRAKE','grn'],trl:['TRAILER AIR','red'],coll:['COLLISION','red']};
 
 /* ================= Troubleshooter (from the CMJ Masterclass) ================= */
-const SITE='/';
+const SITE='/troubleshoot';
 const FIX=[
  {id:'hardstart',sys:'Fuel · Electrical',t:'Hard start / no start (cranks)',d:'Engine spins but won’t fire, or takes forever to catch.',causes:[
   ['Air intrusion / fuel drain-back','Suction-side pressure test → filter housing o-rings → primer pump → check valve',['fueltanks','fuelfilter','fuelpump']],
