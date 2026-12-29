@@ -42,6 +42,30 @@ h1{margin:0;font:700 24px/1.1 var(--display);letter-spacing:.04em;text-transform
 .seg span{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 5px}
 .seg button{font:500 13px/1 var(--body);padding:7px 9px;border:0;border-radius:6px;background:transparent;cursor:pointer}
 .seg button:hover{background:var(--chip)}
+.tools2{display:contents}
+.moretools{display:none;font:600 12.5px/1 var(--body);padding:9px 11px;cursor:pointer}
+.slide{cursor:pointer}.slide input{width:110px;height:28px;margin:0 6px 0 0;accent-color:var(--accent)}
+.paints i{display:flex;gap:2px;font-style:normal;padding-right:3px}
+.seg .sw{width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center}
+.seg .sw b{display:block;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(127,127,127,.6)}
+.seg .sw[aria-pressed="true"]{background:none}.seg .sw[aria-pressed="true"] b{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.signs{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.signs li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;line-height:1.45}
+.signs li::before{content:"!";display:grid;place-items:center;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#E8A21A;color:#1B1303;font:700 11px/1 var(--mono)}
+.stopbox{margin-top:18px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--no);background:color-mix(in srgb,var(--no) 9%,var(--panel))}
+.stopbox b{display:block;margin-bottom:4px;font:700 15px/1 var(--display);letter-spacing:.08em;color:var(--no)}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.pnav .back{padding:8px 0}
+.pnav div{display:flex;gap:6px}
+.learn{display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.learn:hover{background:var(--chip)}.learn small{display:block;font-weight:400;color:var(--muted)}
+.seenbar{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.seenbar .qbar{flex:1;margin:0}
+.item .tick{margin-left:auto;color:var(--ok);font:600 12px var(--mono)}
+.lampcard .pip{width:14px;height:14px;border-radius:4px;background:var(--c);align-self:center;grid-row:span 2}
+.lampbig{display:inline-block;margin-top:14px;padding:9px 13px;border-radius:8px;font:700 15px/1 var(--mono);letter-spacing:.06em;background:var(--c);color:var(--k)}
+.tourcard{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.lampset{display:flex;flex-wrap:wrap;gap:6px}.lampset [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .hint{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:12px;bottom:12px;font:400 11.5px/1.4 var(--mono);color:var(--muted);pointer-events:none}
 .ribbon{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:12px;z-index:3;
@@ -213,9 +237,11 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
   .gtitle{display:none}
 }
 @media (max-width:760px){
+  .moretools{display:block}.tools2{display:none}.tools2.open{display:flex;flex-wrap:wrap;gap:8px}
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,56fr) minmax(0,44fr)}
   aside{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
-  h1{font-size:20px}
+  h1{font-size:18px}
+  header{flex-wrap:nowrap;align-items:center}header .meta{display:none}header .btn{font-size:12px;padding:8px 10px}header .lng{display:none}
   .seg span{display:none}
   .tabs button{font-size:13.5px;letter-spacing:.02em}
   .ribbon{gap:8px;padding:6px 8px}
@@ -234,7 +260,7 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
   <header>
     <h1>Sleeper Tractor Anatomy</h1>
     <span class="meta" id="meta">6×4 sleeper tractor · DD15 / DT12</span>
-    <a href="/" class="btn" style="margin-left:auto;align-self:center;text-decoration:none;white-space:nowrap">← Back to the Masterclass</a>
+    <a href="/" class="btn" style="margin-left:auto;align-self:center;text-decoration:none;white-space:nowrap">←&nbsp;<span class="lng">Back to the&nbsp;</span>Masterclass</a>
   </header>
   <main class="stage" id="stage">
     <div class="tools">
@@ -253,10 +279,22 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
         <button data-view="under">Under</button>
         <button data-view="top">Top</button>
       </div>
+      <button class="seg moretools" id="moreBtn" aria-expanded="false" aria-controls="tools2">More tools</button>
+      <div class="tools2" id="tools2">
       <div class="seg" role="group" aria-label="Cutaway">
         <span>Cutaway</span>
-        <button id="cutBtn" aria-pressed="false">Brake cutaways</button>
+        <button id="engBtn" aria-pressed="false">Engine</button>
+        <button id="cutBtn" aria-pressed="false">Brakes</button>
         <button id="diffBtn" aria-pressed="false">Differential</button>
+      </div>
+      <div class="seg" role="group" aria-label="Truck controls">
+        <span>Truck</span>
+        <button id="hoodBtn" aria-pressed="false">Open hood</button>
+        <button id="lightBtn" aria-pressed="false">Lights</button>
+        <button id="spinBtn" aria-pressed="false">Turn around</button>
+      </div>
+      <label class="seg slide"><span>Take apart</span><input type="range" id="explode" min="0" max="100" value="0" aria-label="Take the truck apart"></label>
+      <div class="seg paints" role="group" aria-label="Paint color"><span>Paint</span><i id="paints"></i></div>
       </div>
     </div>
     <div class="labels" id="labels"></div>
@@ -293,6 +331,8 @@ details.all summary{cursor:pointer;font:600 13.5px var(--body);padding:4px 0}
 <script src="vendor/three/RoomEnvironment.js"></script>
 <script src="vendor/three/RoundedBoxGeometry.js"></script>
 <script src="vendor/three/BufferGeometryUtils.js"></script>
+<script src="course/model-kb.js"></script>
+<script src="course/model-more.js"></script>
 <script>
 (function(){
 const stage=document.getElementById('stage'), panel=document.getElementById('panel');
@@ -341,7 +381,7 @@ const PARTS={
  downpipe:{n:'Exhaust downpipe',s:'exhaust',d:'Carries hot exhaust from the turbo back under the cab to the aftertreatment.',c:'Soot at clamps or rattling hangers.'},
  dpf:{n:'DOC + DPF',s:'exhaust',d:'The diesel oxidation catalyst burns off hydrocarbons; the diesel particulate filter traps soot and cleans itself by burning it off (regeneration). On the DD15 Gen 5, ThermoCoasting uses the engine brake between 900 and 1,500 rpm while coasting to keep this hot, so regens finish sooner. Detroit packs the DOC, DPF, DEF doser and SCR in a single compact housing on the Cascadia; they are drawn apart here so you can see each stage.',c:'Watch the DPF lamp. Run a parked regen when the dash asks for one. A HEST lamp means exhaust is very hot during a regen: park away from grass and anything that burns.'},
  stack:{n:'Exhaust stack',s:'exhaust',d:'Releases cleaned exhaust above the cab. Many trucks use a side exit under the cab instead.',c:'Heat shield tight, no rattles or cracks.'},
- deftank:{n:'DEF tank',s:'def',d:'Diesel exhaust fluid (urea and water) behind a blue cap. Uses about 2–3 gal per 100 gal of diesel. Freezes at 12 °F, so the tank and lines are heated.',c:'Keep it filled. Low DEF cuts engine power; empty limits the truck to 55 mph, and empty and ignored drops it to 5 mph until DEF is added.'},
+ deftank:{n:'DEF tank',s:'def',d:'Diesel exhaust fluid (urea and water) behind a blue cap. Uses about 2–3 gal per 100 gal of diesel. Freezes at 12 °F, so the tank and lines are heated.',c:'Keep it filled. An empty tank or an ignored DEF fault brings a warning, then less power, then a very low speed limit. How fast that happens depends on the truck\'s software. Trucks on original software can end at a 5 mph crawl. Only fresh, certified DEF goes behind the blue cap.'},
  doser:{n:'DEF doser & mixer',s:'def',d:'Sprays a fine mist of DEF into the exhaust between the DPF and the SCR. The mixer spreads it evenly.',c:'White crystal buildup at the doser means a leak or clog.'},
  scr:{n:'SCR catalyst',s:'def',d:'Selective catalytic reduction. DEF breaks down into ammonia, which turns NOx into nitrogen and water.',c:'SCR efficiency codes lead to derate. Do not ignore them.'},
  compressor:{n:'Air compressor & governor',s:'air',d:'Gear-driven off the engine. The governor stops it pumping (cut-out) at about 120–135 psi and starts it again (cut-in) at about 100–110 psi.',c:'Build-up from 85 to 100 psi within 45 seconds at fast idle. Cut-in no lower than 100 psi.'},
@@ -429,7 +469,7 @@ const PARTS={
  psres:{n:'Power steering reservoir',s:'chassis',d:'Holds and filters steering fluid for the pump.',c:'Level between the marks, engine off.'},
  steertires:{n:'Steer tires',s:'chassis',d:'Single tires on the steer axle, usually 295/75R22.5 or 11R22.5, about 40 inches tall. They steer and carry about 12,000 lb. Typical pressure is around 100–110 psi cold; follow the tire maker\'s load chart.',c:'Tread at least 4/32″ in every major groove, no cuts, bulges or exposed cord, even wear, valve cap on.'},
  rims:{n:'Wheels (rims)',s:'chassis',d:'22.5″ × 8.25″ polished aluminum disc wheels; some fleets run steel. The ten oval hand holes give access to valve stems and let brake heat out. On the steer axle the disc faces out and sits proud of the tire. On the drive axles the two wheels of a dual mount back to back, so the outer wheel looks like a deep dish with the hub at the bottom.',c:'No cracks between hand holes or stud holes, no bent or chipped flanges, no welds or repairs. A cracked wheel is out of service. Duals the same size and type.'},
- hubs:{n:'Hubs, studs & lug nuts',s:'chassis',d:'Hub-piloted mounting: the hub\'s pilot pads center the wheel through its bore, and ten studs on a 285.75 mm bolt circle clamp it with two-piece flange nuts, torqued to about 450–500 ft-lb. Steer hubs run in oil behind a cap with a clear window. On drive axles the axle shaft flange bolts to the outside of the hub.',c:'All ten nuts present and tight; rust streaks or shiny metal around a nut mean it is loose. Steer hub oil visible at the line in the window, no oil slung on the wheel or tire. Re-torque 50–100 miles after a wheel goes back on.'},
+ hubs:{n:'Hubs, studs & lug nuts',s:'chassis',d:'Hub-piloted mounting: the hub\'s pilot pads center the wheel through its bore, and ten studs on a 285.75 mm bolt circle clamp it with two-piece flange nuts, tightened with a torque wrench to the number the wheel or hub maker gives (Accuride publishes 450–500 ft-lb for M22 two-piece flange nuts; smaller studs need much less). Steer hubs run in oil behind a cap with a clear window. On drive axles the axle shaft flange bolts to the outside of the hub.',c:'All ten nuts present and tight; rust streaks or shiny metal around a nut mean it is loose. Steer hub oil visible at the line in the window, no oil slung on the wheel or tire. Re-torque 50–100 miles after a wheel goes back on.'},
  airbags:{n:'Air-ride suspension',s:'chassis',d:'Rubber air springs and trailing arms carry the drive axles; shocks damp the bounce.',c:'No bulges or cracks in the bags; truck sitting level.'},
  hcv:{n:'Height control valve',s:'chassis',d:'A linkage arm senses the gap between frame and axle. The valve adds air to the bags when loaded and dumps air when unloaded, holding ride height steady.',c:'Linkage connected. A dump switch in the cab lowers the frame for coupling.'},
  fifthwheel:{n:'Fifth wheel',s:'chassis',d:'Greased steel plate the trailer rests on. The ramps at the back guide the trailer up as you back under; the slot (throat) leads the trailer kingpin into the jaws. The plate rocks a little so the trailer can follow bumps and hills.',c:'Jaws closed around the kingpin with no gap, release handle locked in, plate greased.'},
@@ -451,6 +491,8 @@ const PARTS={
  steps:{n:'Steps & grab handles',s:'body',d:'Use three points of contact getting in and out.',c:'Not cracked; clear of ice, mud or fuel.'},
  mudflaps:{n:'Mud flaps',s:'body',d:'Keep spray and rocks off the trailer and traffic behind.',c:'Present and not dragging.'}
 };
+const KB=window.MODEL_KB||{},KCH=window.MODEL_CH||{},MORE=window.MODEL_MORE||{parts:{},simple:{},flows:[],flowSimple:{},lamps:[],tour:[],driveBest:{}};
+Object.assign(PARTS,MORE.parts);
 Object.values(PARTS).forEach(p=>p.meshes=[]);
 
 /* ================= Flows (real sequences) ================= */
@@ -498,9 +540,9 @@ const FLOWS=[
    paths:[[[0.3,0.302,0.53],[0.02,0.302,0.53],[0.02,0.16,0.53],[0.02,0.16,0.05]]]},
   {t:'Stroke check',d:'Pushrod travel is the key inspection. With 90–100 psi applied, a Type 30 chamber is out of adjustment past 2″ of stroke (2.5″ for long-stroke). The yellow mark shows how far this one travels.',c:MECH,parts:['bk_pushrod','bk_slack'],
    paths:[[[0.21,0.24,0.53],[0.14,0.24,0.53]]]},
-  {t:'Parking or emergency',d:'Pull the yellow knob, or lose air below about 20–45 psi, and air leaves the spring half. The power spring pushes the same pushrod and sets the brake with no air at all.',parts:['bk_spring','bk_pushrod','bk_shoes'],
+  {t:'Parking or emergency',d:'Air OUT means brakes ON. Pull the yellow knob, or lose air below about 20–45 psi, and air leaves the spring half. The power spring pushes the same pushrod and sets the brake with no air at all. Push the knob in and air goes back IN, squeezes the spring and lets the brake go.',parts:['bk_spring','bk_pushrod','bk_shoes'],
    paths:[[[0.42,0.34,0.46],[0.42,0.45,0.46],[0.42,0.6,0.46]]]},
-  {t:'Caging the spring',d:'For towing or service, a release (caging) bolt winds the spring back. Never take a spring chamber apart: the spring holds enough force to kill.',c:MECH,parts:['bk_spring'],
+  {t:'Caging the spring',d:'For towing or service, a release (caging) bolt winds the spring back. A caged spring holds nothing: that wheel has no parking brake, so chock the wheels first. Never take a spring chamber apart: the spring holds enough force to kill.',c:MECH,parts:['bk_spring'],
    paths:[[[0.5,0.302,0.46],[0.64,0.302,0.46]]]}
  ]},
  {id:'steerch',n:'Inside a steer chamber',c:'#5B8CFF',b:'The front brake chamber up close, next to a drive chamber, so you can see the difference.',local:'steer',steps:[
@@ -576,7 +618,7 @@ const FLOWS=[
    paths:[[[-0.95,0.92,-0.95],[-0.95,1.12,-0.68],[-0.85,1.28,-0.3],[-0.75,1.28,0.3],[-0.72,1.25,0.68],[-0.72,1.2,0.9]]]},
   {t:'Dosing',d:'The doser sprays DEF into the exhaust right after the DPF. Heat turns it into ammonia, and the SCR catalyst converts NOx into nitrogen and water.',parts:['doser','scr'],
    paths:[[[-0.72,1.18,0.95],[-0.72,0.98,0.95],[-0.9,0.95,0.95],[-1.25,0.95,0.95],[-1.55,0.95,0.95]]]},
-  {t:'Clean exhaust out',d:'What leaves the stack is mostly nitrogen, water vapor and CO₂. Low DEF or a failed NOx sensor triggers a power derate.',c:CLEAN,parts:['scr','stack'],paths:[stackPath]}
+  {t:'Clean exhaust out',d:'What leaves the stack is mostly nitrogen, water vapor and CO₂. Running out of DEF, or ignoring an emissions fault, brings warnings, then less power, then a low speed limit. The exact steps depend on the truck\'s software.',c:CLEAN,parts:['scr','stack'],paths:[stackPath]}
  ]},
  {id:'regen',n:'DPF regen',c:'#C4602D',b:'How the DPF cleans itself, what the dash lamps mean, and how to run a parked regen.',steps:[
   {t:'Soot builds up',d:'The DPF traps soot from the exhaust. Short runs, idling at docks and stop-and-go hook-and-drop work load it fastest, because the exhaust never gets hot enough to burn it off.',c:'#6B7078',parts:['engine','downpipe','dpf'],rg:{soot:[35,60],temp:[330,380],mode:'Short runs, idling at the dock'},paths:'exh'},
@@ -633,7 +675,7 @@ const FLOWS=[
  ]},
  {id:'wheelend',n:'Wheel end & ABS',c:'#B58A5C',b:'Hub, bearings, lug nuts, drum, kingpins, and how ABS stops a skid.',steps:[
   {t:'Hub and bearings',d:'Each wheel bolts to a hub. The hub spins on two tapered roller bearings on the axle end (the spindle). Steer hubs run in oil behind a cap with a clear window; drive hubs share oil with the axle.',parts:['hubs','steeraxle','fwdaxle'],spin:1,paths:[ring(2.7,.52,-1.29,.12),ring(-2.35,.52,-1.33,.12)]},
-  {t:'Wheel and lug nuts',d:'The wheel is centered by the hub (hub-piloted) and clamped by 10 flange nuts, torqued to about 450–500 ft-lb. Rust streaks or shiny marks around a nut mean it is loose.',c:MECH,parts:['rims','hubs'],spin:1,paths:[ring(2.7,.52,-1.29,.143),ring(-2.35,.52,-1.33,.143)]},
+  {t:'Wheel and lug nuts',d:'The wheel is centered by the hub (hub-piloted) and clamped by 10 flange nuts, tightened in a star pattern to the maker\'s number and checked again after 50–100 miles. Rust streaks or shiny marks around a nut mean it is loose.',c:MECH,parts:['rims','hubs'],spin:1,paths:[ring(2.7,.52,-1.29,.143),ring(-2.35,.52,-1.33,.143)]},
   {t:'Brake drum between hub and wheel',d:'The brake drum is sandwiched between the hub and the wheel and spins with them. The shoes inside press against it to stop the wheel.',parts:['slacks','hubs','bk_drum'],spin:1,paths:[ring(2.7,.52,-1.0,.25),ring(-2.35,.52,-.82,.25)]},
   {t:'Front wheels turn on kingpins',d:'At the front, each hub sits on a steering knuckle that swings on a steering kingpin. The tie rod makes both sides turn together. Grease the kingpins at every PM.',parts:['steerkp','steergear','steeraxle'],steerAnim:1,paths:[[[2.7,.3,-.9],[2.7,.8,-.9]],[[2.7,.3,.9],[2.7,.8,.9]]]},
   {t:'Wheel speed sensors watch every wheel',d:'A sensor at each wheel reads a toothed tone ring on the hub and sends wheel speed to the ABS computer, which compares all the wheels many times a second.',parts:['s_wss','abs','bk_abs'],spin:1,paths:[wire([2.7,.38,-.86],[2.3,1.02,-.3]),wire([-2.35,.38,-.66],[-3.05,1.02,-.2]),wire([-3.7,.38,-.66],[-3.05,1.02,-.2])]},
@@ -716,6 +758,7 @@ const FLOWS=[
    paths:[[[-2.32,1.55,-0.68],[-2.0,1.4,-0.85],[-1.3,1.45,-0.9],[-0.6,1.6,-0.5],[-1.2,1.9,0]],[[-2.32,1.45,-0.68],[-2.0,1.2,-0.9],[-1.57,1.1,-0.95]]]}
  ]}
 ];
+FLOWS.unshift(...MORE.flows.filter(f=>f.local==='eng'));FLOWS.push(...MORE.flows.filter(f=>f.local!=='eng'));
 {const EXH=[[2.38,1.88,0.52],[2.45,1.75,0.62],[1.9,1.45,0.6],[1.5,1.28,0.56],[0.3,1.28,0.56],[0.2,1.1,0.85],[0.15,0.95,0.95],[-0.6,0.95,0.95],[-1.6,0.95,0.95],[-1.76,1.02,0.95],[-1.8,1.25,0.95],[-2.2,1.32,0.95],[-2.2,4.2,0.95]];
  const DPFP=[[0.3,0.95,0.95],[-0.7,0.95,0.95]];
  FLOWS.forEach(f=>f.steps.forEach(st=>{if(st.paths==='exh')st.paths=[EXH];else if(st.paths==='dpf')st.paths=[DPFP,[[0.3,1.05,0.95],[-0.7,1.05,0.95]],[[0.3,0.85,0.95],[-0.7,0.85,0.95]]];}));}
@@ -723,78 +766,8 @@ FLOWS.forEach(f=>{f.partSet=new Set();f.steps.forEach(s=>s.parts.forEach(p=>f.pa
 const flowById=id=>FLOWS.find(f=>f.id===id);
 
 /* ================= Quiz bank ================= */
-const LOC=['zk_kp','zk_dl','df_ring','df_spider','s_ckp','s_nox','s_wss','s_radar','s_dpfdp','cabmount','cabair','steerkp','fwjaws','brakepedal','accel','washres','wipers','jake','hubs','rims','relayvalve','airdryer','compressor','tpv','dpf','scr','deftank','turbo','cac','fifthwheel','steergear','interaxle','batteries','alternator','starter','fuelfilter','thermostat','radiator','wettank','drivechambers','steerchambers','egr','apu','hcv','waterpump','pspump','ecm','condenser','oilfilter','surgetank','footvalve','gladhands','airbags'];
-const MC=[
- {q:'The governor must cut the compressor back in no lower than:',o:['100 psi','60 psi','85 psi','125 psi'],e:'Cut-in below 100 psi is a fail. Cut-out is usually 120–135 psi.'},
- {q:'The low-air warning must come on at or above:',o:['60 psi','20 psi','45 psi','100 psi'],e:'60 psi or higher. Spring brakes start to apply lower, around 20–45 psi.'},
- {q:'Spring brakes typically apply on their own when pressure drops to about:',o:['20–45 psi','60–80 psi','90–100 psi','5–10 psi'],e:'The parking spring wins once air pressure can no longer hold it caged.'},
- {q:'Which gladhand carries brake applications to the trailer?',o:['Blue (service)','Red (emergency)','Green 7-way cord','Yellow'],e:'Red supplies the trailer and releases its spring brakes; blue carries the brake signal.'},
- {q:'Minimum tread depth on steer tires:',o:['4/32″','2/32″','6/32″','1/32″'],e:'Steer tires need 4/32″; all others 2/32″.'},
- {q:'Applied-pressure leak limit for a tractor-trailer, over 1 minute:',o:['4 psi','1 psi','2 psi','8 psi'],e:'4 psi for a combination with brakes held on (3 psi for a single vehicle).'},
- {q:'What does the SCR catalyst need to remove NOx?',o:['DEF','Diesel fuel','Engine oil','Coolant'],e:'DEF breaks down into ammonia, which the SCR uses to turn NOx into nitrogen and water.'},
- {q:'What does the DPF trap?',o:['Soot','NOx','Water','Refrigerant'],e:'It traps soot and burns it off during regeneration.'},
- {q:'Why is the air system split into primary and secondary circuits?',o:['So one failure still leaves braking','To double the pressure','To feed the trailer','To dry the air'],e:'Primary feeds the drive brakes, secondary the steer brakes.'},
- {q:'What does the relay valve do?',o:['Applies the rear brakes fast from the primary tank','Dries the air','Releases the parking brakes','Feeds the trailer emergency line'],e:'A small signal from the foot valve opens it so the rear chambers fill quickly.'},
- {q:'What turns the S-cam?',o:['The slack adjuster','The relay valve','The drum','The ABS sensor'],e:'The pushrod swings the slack adjuster, which twists the camshaft.'},
- {q:'A Type 30 standard-stroke chamber is out of adjustment past:',o:['2″ of stroke','1″ of stroke','3″ of stroke','4″ of stroke'],e:'2″ for standard stroke, 2.5″ for long-stroke, measured at 90–100 psi applied.'},
- {q:'Where and when should you check coolant level?',o:['Surge tank, engine cold','Radiator cap, engine hot','Water pump weep hole','Thermostat housing'],e:'A hot cooling system is under pressure and can spray scalding coolant.'},
- {q:'What does the charge air cooler cool?',o:['Boost air from the turbo','Engine coolant','Transmission oil','Exhaust before the stack'],e:'Cooler intake air is denser, so each cylinder gets more oxygen.'},
- {q:'DEF freezes at about:',o:['12 °F','32 °F','-40 °F','50 °F'],e:'That is why the DEF tank and lines are heated.'},
- {q:'What links the forward and rear drive axles?',o:['Interaxle shaft','Tie rod','Drag link','Carrier bearing'],e:'The power divider on the forward axle sends torque back through it.'},
- {q:'A correctly coupled fifth wheel means:',o:['Jaws locked around the kingpin, no gap','Trailer apron resting on the frame','Kingpin sitting above the jaws','Release handle pulled out'],e:'Also check the release handle is locked in and there is no space between the plate and the trailer.'},
- {q:'What does EGR do?',o:['Recirculates cooled exhaust to cut NOx','Adds boost','Burns soot','Cools the turbo'],e:'Exhaust in the intake lowers flame temperature, which cuts NOx.'},
- {q:'Air build-up from 85 to 100 psi should take no more than:',o:['45 seconds','2 minutes','10 seconds','5 minutes'],e:'At fast idle on a dual air system.'},
- {q:'Normal charging voltage while running:',o:['13.5–14.5 V','12.0 V','16–18 V','24 V'],e:'12.0 V or less while running means the alternator is not charging.'},
- {q:'Which tank should you drain daily if it has no automatic drain?',o:['All air tanks, starting with the supply tank','Only the fuel tanks','The DEF tank','The coolant surge tank'],e:'Water and oil collect in air tanks and can freeze or reach the valves.'},
- {q:'Typical lug nut torque for hub-piloted 22.5″ wheels:',o:['450–500 ft-lb','100–150 ft-lb','250–300 ft-lb','800–900 ft-lb'],e:'On M22 studs with two-piece flange nuts. Re-torque after 50–100 miles when a wheel has been off.'},
- {q:'On a hub-piloted wheel, what centers the wheel on the hub?',o:['Pilot pads on the hub, through the center bore','The tapered lug nuts','The brake drum','The valve stem'],e:'The flange nuts only clamp. That is why the nuts are flat-faced, not tapered.'},
- {q:'Rust streaks running from a lug nut usually mean:',o:['The nut is loose','The wheel is new','The hub oil is low','Normal road salt only'],e:'A loose nut lets the wheel move and wear, leaving rust or shiny metal trails. Check torque right away.'},
- {q:'What does the clear window on a steer hub cap show?',o:['Hub oil level','Brake lining wear','Tire pressure','ABS sensor gap'],e:'Steer and trailer hubs often run in oil. Low oil means a leaking seal and a bearing at risk.'},
- {q:'Where does the DD15 Gen 5 make its peak torque?',o:['About 900 rpm','About 1,500 rpm','About 1,800 rpm','About 2,100 rpm'],e:'Peak torque at 900 rpm and peak power at 1,500 rpm. It is built to cruise low and pull hard without revving.'},
- {q:'On an icy road with an empty trailer, the engine brake should be:',o:['Off or on Low','On High','On Medium','It does not matter'],e:'A strong engine brake can lock the drive wheels on a slick road and jackknife a light truck.'},
- {q:'What does ThermoCoasting do on the DD15?',o:['Uses the engine brake to keep the aftertreatment hot','Shuts the engine off at stops','Cools the turbo after shutdown','Warms the cab with engine heat'],e:'It engages the engine brake between 900 and 1,500 rpm while coasting so regens finish sooner.'},
- {q:'How does the DT12 handle the clutch?',o:['Air-actuated by the transmission computer','A torque converter','The driver always uses a pedal','It has no clutch'],e:'An automated manual with an air-actuated clutch and no torque converter.'},
- {q:'Which DT12 feature uses GPS terrain data to pick gears ahead of hills?',o:['Intelligent Powertrain Management','eCoast','Creep mode','Rock-free mode'],e:'IPM looks at the road ahead; eCoast coasts in neutral when that saves fuel.'},
- {q:'Roughly how much oil does a DD15 take at a change, including the filter?',o:['About 45 qt','About 15 qt','About 25 qt','About 80 qt'],e:'About 45 quarts service fill with the filter, per the Detroit spec sheet.'},
- {q:'Solid DPF lamp. What should you do?',o:['Run a parked regen or get to highway speed','Ignore it until it flashes','Shut the engine off','Add DEF'],e:'Solid means a regen is needed. Highway speed lets the truck do it automatically; otherwise run a parked regen.'},
- {q:'About how long does a parked regen take?',o:['30–45 minutes','2–3 minutes','2 hours','Overnight'],e:'Depends on soot load. It is done when the engine drops to low idle and the DPF lamp stays off.'},
- {q:'Which of these stops a parked regen?',o:['Releasing the parking brake','Turning on the headlights','Opening the door','Running the A/C'],e:'Key off, putting it in gear, pressing the clutch or releasing the parking brake all stop it.'},
- {q:'Solid HEST lamp means:',o:['Exhaust is very hot (above about 977 °F)','The DPF is full','DEF is low','The turbo failed'],e:'You can drive. When parked, keep people and flammables away from the exhaust.'},
- {q:'DPF, Check Engine and Stop Engine all flashing. After a restart you have:',o:['30 seconds to start a parked regen','5 minutes to reach the highway','Until the end of the shift','No time limit'],e:'If a parked regen is not started within 30 seconds, the engine shuts down.'},
- {q:'DEF tank empty and ignored. What happens?',o:['Speed limited to 5 mph','Nothing','Speed limited to 65 mph','The DPF regens'],e:'Empty limits the truck to 55 mph; empty and ignored drops it to 5 mph until DEF is detected.'},
- {q:'Plain water in the washer tank in winter can:',o:['Freeze and crack the tank and lines','Clean better than washer fluid','Damage the DPF','Lower the coolant level'],e:'Use winter-rated washer fluid in the cold. Never coolant.'},
- {q:'Are working windshield wipers and washers required on a truck-tractor?',o:['Yes, both (49 CFR 393.78)','Only wipers','Only in winter','Only on new trucks'],e:'FMCSA requires a working wiping system and washing system that meet FMVSS 104.'},
- {q:'How many pedals does a two-pedal DT12 truck have?',o:['Two: accelerator and brake','Three: clutch, brake, accelerator','One: accelerator only','Four'],e:'The transmission computer works the air clutch. Gears are picked on the steering-column stalk.'},
- {q:'What does pressing the brake pedal actually do?',o:['Opens the foot valve to send air to the brakes','Pushes hydraulic fluid to the calipers','Pulls a cable to the drums','Cuts engine fuel'],e:'The treadle sits on the foot valve, which meters air from both circuits.'},
- {q:'When does the engine brake come in?',o:['When you lift off the accelerator with the switch on','When you press the brake pedal hard','Only below 20 mph','When the parking brake is set'],e:'Lifting off the accelerator stops fueling; with the switch on, the engine brake engages.'},
- {q:'Why keep the cab floor clear around the pedals?',o:['A bottle or mat can jam under the brake pedal','It improves fuel economy','The ECM needs airflow','It is only for appearance'],e:'Anything that rolls under the brake pedal can stop you from braking.'},
- {q:'How thick is a standard trailer kingpin?',o:['About 2 inches','About 1/2 inch','About 6 inches','About 12 inches'],e:'A 2-inch kingpin is standard on highway trailers; some heavy-haul trailers use 3.5-inch.'},
- {q:'What is a high hook?',o:['The kingpin rides on top of the jaws instead of locking in','The trailer is hooked too far back','The landing gear is too high','The gladhands are crossed'],e:'It happens when the trailer is too high. It can look coupled and then drop the trailer.'},
- {q:'Before backing under, the trailer should sit:',o:['A little lower than the middle of the fifth wheel','Much higher than the fifth wheel','Exactly level with the frame rails','On its tires with no landing gear'],e:'Then the plate lifts it slightly and the kingpin goes into the jaws.'},
- {q:'How do you check the jaws after the tug test?',o:['Get out and look with a flashlight','Listen for the click','Watch the air gauge','Honk twice'],e:'No gap at the plate, jaws closed around the shank, handle in, safety latch on.'},
- {q:'What are the steering kingpins?',o:['The pins the front wheels turn on','The trailer coupling pin','The fifth wheel jaws','The parking brake pins'],e:'Each steering knuckle swings on a kingpin at the end of the steer axle. Grease them at every PM.'},
- {q:'Clunk over bumps and the cab rocking usually point to:',o:['Worn cab mount bushings','Low engine oil','A bad alternator','Low DEF'],e:'The cab rides on rubber bushings and air springs. Worn ones let the cab move and knock.'},
- {q:'Where does the cab air suspension get its air?',o:['From the secondary brake tank, through a pressure protection valve','From the turbo','From its own pump','From the tires'],e:'The protection valve shuts if tank pressure drops below about 65–70 psi, so a broken cab air line cannot drain the brakes.'},
- {q:'What does the cab panhard rod do?',o:['Stops the cab swaying side to side','Holds the hood closed','Steers the front wheels','Locks the fifth wheel'],e:'It ties the cab to the frame sideways. More than about 1/16 inch of play at its bushings means replace.'},
- {q:'What is inside a steer brake chamber?',o:['A diaphragm, pushrod and light return spring only','A big parking spring and a diaphragm','A hydraulic piston','An electric motor'],e:'Steer chambers are service-only. The big parking spring is only in the drive-axle chambers.'},
- {q:'All air is lost. What do the steer brakes do?',o:['They release: nothing pushes the diaphragm','They lock on','They apply halfway','They switch to hydraulic'],e:'Emergency and parking braking come from the drive-axle spring brakes.'},
- {q:'Type 20 or 24 standard steer chamber is out of adjustment past:',o:['1¾″ of applied stroke','1″','2½″','3″'],e:'2″ for long-stroke versions. Measure at 90–100 psi applied.'},
- {q:'Engine cranks but will not start, and there is a code for it. Which sensor is the classic cause?',o:['Crankshaft position sensor','Washer fluid sensor','Cab camera','DEF level sensor'],e:'Without the crank signal the ECM does not know when to fire the injectors.'},
- {q:'A sensor code ends in FMI 3 or 4. What should you check first?',o:['The wiring and connector','Replace the sensor right away','The tire pressure','The DEF quality'],e:'FMI 3 and 4 mean voltage too high or too low: usually a wiring or connector problem.'},
- {q:'ABS lamp stays on after start-up. What does it mean?',o:['ABS is off; normal brakes still work, get it fixed soon','The brakes do not work at all','The parking brake is set','DEF is low'],e:'Usually a wheel speed sensor, its gap or wiring.'},
- {q:'What tells the ECM the DPF is full of soot?',o:['The DPF pressure (delta-P) sensor','The oil pressure sensor','The vehicle speed sensor','The coolant sensor'],e:'It compares pressure before and after the filter.'},
- {q:'You drive off with the suspension bags dumped. What happens?',o:['Suspension and load damage: always reinflate first','Better fuel economy','Nothing','The ABS turns off'],e:'The dump switch is for coupling only.'},
- {q:'Minimum brake pad thickness on an air disc brake (FMCSA):',o:['1/8 inch (3.2 mm)','1/32 inch','1/2 inch','1 inch'],e:'Same 1/8″ on steer and drive axles. Drum linings have their own limits (3/16″–1/4″ at the shoe center).'},
- {q:'How is an air disc brake checked for adjustment?',o:['Pad thickness and running clearance, not pushrod stroke','Pushrod stroke over 2 inches','By listening to it','It never needs checking'],e:'The adjuster is inside the caliper; there is no outside slack adjuster.'},
- {q:'One drive wheel is on ice and spinning; the other is stopped. Why?',o:['An open differential sends power to the easiest wheel','The ABS is broken','The engine brake is on','Low tire pressure'],e:'The fix is the diff lock, engaged with no wheel spinning.'},
- {q:'When should you use the wheel diff lock?',o:['Poor traction, low speed, going straight, no wheel spinning','Always on the highway','In tight turns on dry pavement','Only when parking'],e:'It makes turning hard and can break parts on a good road; unlock it once you have traction.'},
- {q:'What does the interaxle (power divider) lock do on a 6×4?',o:['Locks the two drive axles to turn together','Locks the steering','Locks the fifth wheel','Shuts off the engine brake'],e:'For slippery starts. Engage with no wheel spin at low speed; unlock on a good road.'},
- {q:'How long do you pump grease into a fitting?',o:['Until fresh, clean grease comes out of the part','Exactly 2 pumps','Until the gun is empty','Until you hear a click'],e:'Fresh grease coming out means the old, dirty grease has been pushed out. On a U-joint, all four cups.'},
- {q:'Grease is coming out inside the brake drum near the shoes. What does it mean?',o:['The camshaft seal is bad; grease on the linings is a brake defect','Normal, keep pumping','The drum is too hot','The ABS sensor is loose'],e:'Contaminated linings lose grip. Stop greasing and report it.'},
- {q:'Which of these gets NO grease?',o:['Rubber cab mount and air-ride bushings','Kingpins','U-joints','Slack adjusters'],e:'Rubber bushings are dry; grease and oil damage the rubber.'},
- {q:'Your fifth wheel has plastic low-lube pads. What do you do?',o:['Do not grease the plate','Grease it twice as much','Use engine oil instead','Remove the pads'],e:'Low-lube plates are made to run without grease.'},
- {q:'What does the height control valve do?',o:['Keeps ride height steady by adding or dumping bag air','Raises the fifth wheel','Sets tire pressure','Controls cab suspension only'],e:'A linkage senses the frame-to-axle gap.'}
-];
+const LOC=['ec_piston','ec_crank','ec_cam','ec_fly','belt','zk_kp','zk_dl','df_ring','df_spider','s_ckp','s_nox','s_wss','s_radar','s_dpfdp','cabmount','cabair','steerkp','fwjaws','brakepedal','accel','washres','wipers','jake','hubs','rims','relayvalve','airdryer','compressor','tpv','dpf','scr','deftank','turbo','cac','fifthwheel','steergear','interaxle','batteries','alternator','starter','fuelfilter','thermostat','radiator','wettank','drivechambers','steerchambers','egr','apu','hcv','waterpump','pspump','ecm','condenser','oilfilter','surgetank','footvalve','gladhands','airbags'];
+const MC=window.MODEL_MC||[];
 const SIMPLE={
  engine:"The truck's heart. It burns diesel to make the power that turns the wheels, the way your legs push the pedals on a bike.",
  jake:"A brake inside the engine. When you take your foot off the gas, it makes the engine push back and slow the truck, like back-pedaling on a bike, so the real brakes stay cool.",
@@ -935,6 +908,7 @@ const SIMPLE={
  steps:"The steps and handles to climb in and out. Always hold on with three points: two hands and a foot, or two feet and a hand.",
  mudflaps:"Rubber flaps behind the back tires. They stop mud and rocks from flying at the cars behind you."
 };
+Object.assign(SIMPLE,MORE.simple);
 const FLOW_SIMPLE={
  air:"The brakes on a big truck work with squeezed air instead of fluid. The engine turns a pump that sucks in clean air from the air filter and fills tanks with it, and the brake pedal sends that air to cans at each wheel that push the brakes on.",
  brake:"Each wheel has a metal bowl that spins. To stop, air pushes a rod, the rod twists an S-shaped piece, and that pushes two pads against the bowl. A big spring can do the same job if the air runs out.",
@@ -960,6 +934,7 @@ const FLOW_SIMPLE={
  cabsusp:"The driver's room doesn't sit straight on the steel frame. It sits on rubber cushions in front and air balloons in back, so bumps are soaked up before they reach the driver. Worn cushions mean clunks and a shaky ride.",
  hvac:"Air conditioning moves heat out of the cab. A pump squeezes a special gas, the front grill throws the heat outside, and a cold coil cools the air blowing on you."
 };
+Object.assign(FLOW_SIMPLE,MORE.flowSimple);
 const PT_SIMPLE={
  'Leaks under the truck':"Puddles under the truck mean something is leaking out. Better to find it in the yard than on the highway.",
  'Engine oil':"Without enough oil, the engine's metal parts rub and wreck it in minutes.",
@@ -1019,11 +994,11 @@ const DRIVE=[
  {id:'deflow',where:'Highway',t:'DEF almost empty',s:"The DEF gauge is on its last bar and the DEF lamp is on. The next truck stop is 15 miles ahead.",dash:{mph:63,lamps:{def:'on'}},parts:['deftank'],flow:'def',
   o:[["Fill up with fresh DEF (the blue cap) at the next stop",2,"That is all it needs."],
      ["Top it up with water to get by",0,"Water fails the DEF quality sensor and causes a derate. It can also damage the doser and SCR."],
-     ["Keep running, DEF is only for emissions",0,"Empty DEF limits the truck to 55 mph; ignore it and it drops to 5 mph."],
+     ["Keep running, DEF is only for emissions",0,"The truck cuts its own power and then its speed. On many trucks the last step is a 5 mph crawl."],
      ["Pour DEF into the fuel tank because that cap is closer",0,"DEF in the fuel tank destroys the fuel system. DEF goes only in the blue-cap tank."]],
   take:"Keep DEF filled, and only real DEF in the blue-cap tank."},
- {id:'def5',where:'Highway',t:'Speed limited to 5 mph',s:"You ignored the DEF warning for days. Now the dash says the speed is limited to 5 mph.",dash:{mph:5,lamps:{def:'flash',cel:'on'}},parts:['deftank','s_def'],flow:'def',
-  o:[["Get the truck off the road safely and add real DEF; the limit lifts once the system detects good DEF",2,"The limit is set by emissions rules and only clears when DEF is back."],
+ {id:'def5',where:'Highway',t:'Speed limited to 5 mph',s:"You ran the DEF tank dry and ignored the warnings. Now the dash says the speed is limited to 5 mph.",dash:{mph:5,lamps:{def:'flash',cel:'on'}},parts:['deftank','s_def'],flow:'def',
+  o:[["Get the truck off the road safely and add real DEF; the limit lifts once the system detects good DEF",2,"The truck lifts the limit once it sees good DEF in the tank."],
      ["Restart the engine to clear it",0,"The limit comes right back."],
      ["Disconnect the batteries to reset it",0,"It does not reset it, and you can lose other settings."],
      ["Drive the rest of the way on the shoulder at 5 mph",0,"Dangerous for you and other traffic."]],
@@ -1049,7 +1024,7 @@ const DRIVE=[
  {id:'downgrade',where:'Mountain grade',t:'Steep downgrade ahead',s:"Sign: 6% downgrade for the next 5 miles. You are loaded to 80,000 lb, at the top, doing 55 mph.",dash:{mph:55,lamps:{jake:'on'}},parts:['jake','trans','slacks'],flow:'brake',
   o:[["Slow down and pick a low gear before the grade, engine brake on, then use light snub braking: brake to about 5 mph under your safe speed and release",2,"The engine brake and low gear do most of the work; short firm brake applications keep the drums cool."],
      ["Go down at 55 and ride the brakes lightly the whole way",0,"Constant braking overheats the drums and the brakes fade."],
-     ["Put it in neutral to save fuel",0,"Coasting in neutral is illegal and you lose all engine braking."],
+     ["Put it in neutral to save fuel",0,"You lose all engine braking, and many states ban coasting downhill in neutral."],
      ["Use only the engine brake and never touch the service brakes",1,"The engine brake alone may not hold a loaded truck on 6%. Combine it with snub braking."]],
   take:"Pick the gear before the hill, not halfway down."},
  {id:'icejake',where:'Winter road',t:'Icy road, engine brake on High',s:"Light snow and icy patches. You are bobtail (no trailer) and the engine brake is set to HIGH.",dash:{mph:45,lamps:{jake:'on'}},parts:['jake','drivetires'],flow:'pedals',
@@ -1067,7 +1042,7 @@ const DRIVE=[
  {id:'stroke',where:'Pre-trip',t:'Brake stroke too long',s:"Brake check: the right rear drive brake shows 2¼″ of pushrod stroke at 95 psi applied. It is a standard Type 30 chamber.",dash:{mph:0,air:95},parts:['slacks','bk_pushrod','drivechambers'],flow:'brake',
   o:[["Out of adjustment, the limit is 2″. Do not drive; write it up and get the brake checked",2,"Brakes out of adjustment are the most common roadside out-of-service violation."],
      ["Under 3″ is fine",0,"The limit for a Type 30 standard chamber is 2″."],
-     ["Adjust the automatic slack yourself and go",1,"Better than driving it as is, but an automatic slack that goes out of adjustment means something is wrong. A qualified tech should find out why."],
+     ["Adjust the automatic slack yourself and go",0,"An automatic slack that goes out of adjustment is telling you something is broken. Turning it by hand hides the problem. A qualified brake tech has to find out why."],
      ["Drive it, the other brakes make up for it",0,"Weak brakes on one wheel also make the truck pull and stop longer."]],
   take:"Measure the stroke. Over the limit = do not drive."},
  {id:'gap',where:'Coupling',t:'Gap after the tug test',s:"The tug test felt fine, but with a flashlight you see a gap between the trailer plate and the fifth wheel.",dash:{mph:0},parts:['fifthwheel','kingpin','fwjaws','trailer'],flow:'couple',
@@ -1139,7 +1114,7 @@ const DRIVE=[
  {id:'lugrust',where:'Pre-trip',t:'Rust streaks on lug nuts',s:"Walk-around: two lug nuts on a front wheel have rust streaks running from them.",dash:{mph:0},parts:['hubs','rims'],flow:'wheelend',
   o:[["Likely loose. Do not drive until the wheel is checked and torqued by someone qualified",2,"Loose nuts can let a wheel come off."],
      ["It is just road salt",0,"Streaks from the nut itself mean it is moving."],
-     ["Tighten them by hand with your tire iron and go",1,"Better than nothing, but they need a torque wrench to spec (about 450–500 ft-lb) and a recheck."],
+     ["Tighten them by hand with your tire iron and go",0,"A nut that has been running loose may have hurt the stud and the wheel holes. It needs an inspection and a torque wrench, not a guess."],
      ["Report it at the end of the week",0,"A wheel can come off before then."]],
   take:"Rust streaks or shiny marks at a lug nut = loose."},
  {id:'cabclunk',where:'Highway',t:'Cab clunks over bumps',s:"Over bumps and railroad tracks, the cab clunks and rocks more than usual. Everything else works fine.",dash:{mph:55},parts:['cabmount','cabair','cabrod'],flow:'cabsusp',
@@ -1191,6 +1166,7 @@ const DRIVE=[
      ["Use coolant as washer fluid",0,"Coolant smears and can damage the paint and rubber."]],
   take:"Winter = winter washer fluid."}
 ];
+DRIVE.forEach(d=>{const b=MORE.driveBest[d.id],o=d.o.find(x=>x[1]===2);if(b&&o){o[2]=o[0]+'. '+o[2];o[0]=b;}});
 const DLAMP={lowair:['LOW AIR','red'],dpf:['DPF','amb'],hest:['HEST','amb'],cel:['CHECK ENG','amb'],stop:['STOP ENG','red'],def:['DEF','amb'],abs:['ABS','amb'],wif:['WATER IN FUEL','amb'],batt:['BATTERY','red'],oil:['OIL PRESS','red'],jake:['ENG BRAKE','grn'],trl:['TRAILER AIR','red'],coll:['COLLISION','red']};
 
 /* ================= Troubleshooter (from the CMJ Masterclass) ================= */
@@ -1208,7 +1184,7 @@ const FIX=[
   ['Turbo not making boost, or exhaust restriction','Actuator / turbo check → DPF back-pressure data → turbo wheel inspection',['turbo','dpf']],
   ['Fuel supply restriction','Filters → suction vacuum gauge → lift pump pressure → HP pump',['fuelfilter','fuelpump']],
   ['Not the engine: driveline drag or the trailer','Hub temp check → clutch slip test → trailer brake stroke & timing',['hubs','slacks','clutch','gladhands']]]},
- {id:'derate',sys:'Aftertreatment',t:'Emissions derate / DEF lamp',d:'Amber or flashing DEF/MIL, power cut, or 5-mph countdown.',causes:[
+ {id:'derate',sys:'Aftertreatment',t:'Emissions derate / DEF lamp',d:'Amber or flashing DEF/MIL, power cut, or a speed-limit countdown.',causes:[
   ['DEF inducement: fill and verify','Fresh DEF → refractometer test → tank sensor unit',['deftank']],
   ['Dosing problem: clean/replace doser, purge, run SCR test','Doser service → DEF pump pressure test → forced SCR efficiency test',['doser','deftank']],
   ['NOx sensor(s)','FMI check → sensor rationality compare → replace → verify with forced test',['scr','dpf']],
@@ -1277,7 +1253,7 @@ const FIX=[
 ];
 const WHATIF=[
  {t:'A turbo hose leaks',l:'A $40 boot, ignored, becomes a DPF cleaning and a fuel-economy tax.',ch:[['Boost escapes','',['cac','turbo']],['ECM fuels for air that never arrives','',['ecm','rail']],['Black smoke + high exhaust heat','hot',['stack','downpipe']],['Low power on every hill','hot',['engine']],['Extra soot loads the DPF → regens multiply','hot',['dpf']]]},
- {t:'The DEF light is ignored',l:'The countdown runs whether the driver reports it or not. Same-week shop rule.',ch:[['Amber warning: countdown starts','',['deftank']],['25% power derate','hot',['ecm','engine']],['5 mph crawl: federal law','hot',['engine','trans']],['Tow + missed delivery','hot',['fifthwheel']]]},
+ {t:'The DEF light is ignored',l:'The countdown runs whether the driver reports it or not. Same-week shop rule.',ch:[['Amber warning: countdown starts','',['deftank']],['The truck cuts its own power','hot',['ecm','engine']],['Then its speed, down to a crawl','hot',['engine','trans']],['Tow + missed delivery','hot',['fifthwheel']]]},
  {t:'Oil change goes 15k over',l:'The oil looked fine. The sponge was full.',ch:[['Soap additives used up','',['oilfilter']],['Soot & acid circulate uncaptured','',['engine','oilfilter']],['Bearings wear in dirty oil','hot',['engine']],['Hot-idle oil pressure starts dropping','hot',['engine','oilcooler']],['In-frame overhaul arrives early','hot',['engine']]]},
  {t:'A small air leak hisses',l:'Your own fleet lived this one: the repair order that started it all.',ch:[['Compressor pumps far more often','',['compressor']],['Dryer overwhelmed → water in tanks','',['airdryer','wettank']],['Compressor wears out early','hot',['compressor']],['Slow build, morning no-release in winter','hot',['wettank','primtank','sectank','parkknobs']]]},
  {t:'EGR valve sticks open',l:'One sticky valve taxes three systems.',ch:[['Exhaust dilutes idle air','',['egr']],['Rough idle, low power','',['engine','intakeman']],['Extra soot into the DPF','hot',['dpf']],['Regens multiply → fuel burns','hot',['dpf','fueltanks']]]},
@@ -1296,7 +1272,7 @@ const PT=[
  {sec:'A',dir:'eng',t:'Coolant',parts:['surgetank','radiator'],look:['Level in the surge tank sight glass, engine cold','Radiator and hoses: no leaks, cracks or bulges; fins not clogged'],bad:'Low coolant or a leaking, cracked or swollen hose.'},
  {sec:'A',dir:'eng',t:'Power steering fluid',parts:['psres','pspump'],look:['Fluid between the marks','Hoses secure, not leaking or chafed'],bad:'Low fluid or a leaking hose.'},
  {sec:'A',dir:'eng',t:'Washer fluid',parts:['washres','washpump'],look:['Reservoir full or topped up, cap on','In cold weather: winter-rated washer fluid, not plain water'],bad:'Empty reservoir, or a washer that does not spray (wipers and washers are required equipment).'},
- {sec:'A',dir:'front',t:'Belts',parts:['alternator','waterpump','accompressor'],look:['Water pump, alternator and A/C belts tight: about 1/2–3/4″ of play at the center of the span','No cracks, fraying or glazing'],bad:'Loose, cracked, frayed or missing belt.'},
+ {sec:'A',dir:'front',t:'Belts',parts:['belt','alternator','waterpump','accompressor'],look:['Water pump, alternator and A/C belts tight: about 1/2–3/4″ of play at the center of the span','No cracks, fraying or glazing'],bad:'Loose, cracked, frayed or missing belt.'},
  {sec:'A',dir:'eng',t:'Air compressor',parts:['compressor','airdryer'],look:['Mounted secure, no air or oil leaks','Air dryer mounted, lines connected'],bad:'Loose mounting or leaking lines.'},
  {sec:'A',dir:'eng',t:'Steering box and linkage',parts:['steergear'],look:['Gear box mounted secure, no leaks','Pitman arm, drag link and tie rod: no bends or cracks, no missing nuts, bolts or cotter pins'],bad:'Any loose, bent, cracked or missing steering part.'},
  {sec:'A',dir:'front',t:'Front suspension',parts:['steeraxle'],look:['Leaf springs: no cracked, broken, shifted or missing leaves','Spring hangers and U-bolts secure; shocks not leaking'],bad:'Broken or shifted leaf, cracked hanger, or loose U-bolt.'},
@@ -1354,7 +1330,7 @@ const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.target.set(-0.2,1.6,0);controls.enableDamping=true;controls.dampingFactor=.09;
 controls.minDistance=2.2;controls.maxDistance=30;controls.update();
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x3a4048,scene.environment?0.35:0.8));
+const hemi=new THREE.HemisphereLight(0xffffff,0x3a4048,.35);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,1.15);sun.position.set(5,12,-6);sun.castShadow=true;
 Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;
 scene.add(sun);
@@ -1370,8 +1346,8 @@ const truck=new THREE.Group();scene.add(truck);
 const pickables=[], wheels=[];
 const mat=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.6,metalness:.1},o||{}));m.color=lin(c);return m;};
 const M={
- body:mat('#1D4E92',{roughness:.28,metalness:.45}), trim:mat('#16191C',{roughness:.6}),
- glass:mat('#1E2A35',{roughness:.04,metalness:.85,transparent:true,opacity:.9}),
+ body:(()=>{const m=new THREE.MeshPhysicalMaterial({roughness:.42,metalness:.25,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:.7});m.color=lin('#1D4E92');m.userData.paint=1;return m;})(), trim:mat('#16191C',{roughness:.6}),
+ glass:mat('#22303C',{roughness:.03,metalness:.6,transparent:true,opacity:.42}),
  chrome:mat('#E2E6EA',{roughness:.12,metalness:1}), alum:mat('#C9CFD5',{roughness:.28,metalness:.9}),
  satin:mat('#AEB5BC',{roughness:.38,metalness:.85}), steel:mat('#8D959D',{roughness:.42,metalness:.7}), frame:mat('#24282D',{roughness:.6,metalness:.35}),
  engine:mat('#4B5661',{roughness:.5,metalness:.4}), engine2:mat('#66727F',{roughness:.45,metalness:.35}),
@@ -1382,6 +1358,11 @@ const M={
  interior:mat('#3A3F45',{roughness:.85}), defblue:mat('#1F64D6'), core:mat('#3A4149',{roughness:.7,metalness:.3}),
  lining:mat('#6B5A4A',{roughness:.95}), iron:mat('#5E6266',{roughness:.7,metalness:.6})
 };
+const stripes=(w,h,fn,ru,rv)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(ru,rv);t.anisotropy=8;return t;};
+const finTex=stripes(16,16,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#777';g.fillRect(0,0,6,h);g.fillStyle='#bbb';g.fillRect(0,0,w,3);},46,34);
+M.fins=mat('#8F9AA5',{roughness:.5,metalness:.6});M.fins.map=finTex;M.core.map=finTex;
+const treadTex=stripes(64,256,(g,w,h)=>{g.fillStyle='#aaa';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(0,h*.36,w,h*.28);g.fillStyle='#000';[.41,.5,.59].forEach(y=>g.fillRect(0,h*y-3,w,6));g.lineWidth=7;g.strokeStyle='#000';[[.36,.41],[.41,.5],[.5,.59],[.59,.64]].forEach(([a,b],i)=>{g.beginPath();g.moveTo(i%2?10:40,h*a);g.lineTo(i%2?30:20,h*b);g.stroke();});g.fillStyle='#666';for(const y of [.2,.8])g.fillRect(0,h*y,w,4);},44,1);
+M.tire=mat('#17181A',{roughness:.93,side:THREE.DoubleSide});M.tire.bumpMap=treadTex;M.tire.bumpScale=.012;
 M.drumside=M.iron.clone();M.drumside.side=THREE.DoubleSide;M.shell=M.engine2.clone();M.shell.side=THREE.DoubleSide;
 function add(id,geo,m,pos,rot,parent){
   const mesh=new THREE.Mesh(geo,m.clone());
@@ -1399,7 +1380,9 @@ const cyl=(id,r,l,p,m,par,seg)=>add(id,new THREE.CylinderGeometry(r,r,l,seg||28)
 function rod(id,a,b,r,m,seg,par){const A=new V(a[0],a[1],a[2]),B=new V(b[0],b[1],b[2]);
   const mesh=add(id,new THREE.CylinderGeometry(r,r,A.distanceTo(B),seg||12),m,null,null,par);
   mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new V(0,1,0),B.sub(A).normalize());return mesh;}
-function pipe(id,pts,r,m,par){for(let i=0;i<pts.length-1;i++){rod(id,pts[i],pts[i+1],r,m,14,par);if(i>0)add(id,new THREE.SphereGeometry(r,12,8),m,pts[i],null,par);}}
+function pipe(id,pts,r,m,par){const P=[];pts.forEach((a,i)=>{const A=new V(...a);if(i===0||i===pts.length-1){P.push(A);return;}
+    [pts[i-1],pts[i+1]].forEach((q,k)=>{const d=new V(...q).sub(A),l=d.length();P.push(A.clone().add(d.multiplyScalar(Math.min(.42,r*1.9/l))));});});
+  const c=new THREE.CatmullRomCurve3(P,false,'catmullrom',.12);return add(id,new THREE.TubeGeometry(c,Math.max(20,pts.length*12),r,r>.03?18:8,false),m,null,null,par);}
 function shapeOf(cmds){const s=new THREE.Shape();cmds(s);return s;}
 function extrudeShape(id,shape,depth,m,opts,z,warp){
   const o=Object.assign({depth,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3,curveSegments:18},opts||{});
@@ -1429,7 +1412,7 @@ function wheel(id,x,z,w,mode){ // mode: 'steer' | 'dualOuter' | 'dualInner'
   const g=new THREE.Group();g.position.set(x,.52,z);truck.add(g);wheels.push({g,id,steer:mode==='steer'});
   const h=w/2,out=Math.sign(z);
   // tire: 11R22.5 / 295/75R22.5, about 40.5 in tall
-  lathe(id,[[.3,-h+.01],[.44,-h],[.49,-h+.018],[.516,-h+.05],[.526,-h+.08],[.528,0],[.526,h-.08],[.516,h-.05],[.49,h-.018],[.44,h],[.3,h-.01]],M.rubber,[0,0,0],[PI/2,0,0],g,64);
+  lathe(id,[[.3,-h+.01],[.44,-h],[.49,-h+.018],[.516,-h+.05],[.526,-h+.08],[.528,0],[.526,h-.08],[.516,h-.05],[.49,h-.018],[.44,h],[.3,h-.01]],M.tire,[0,0,0],[PI/2,0,0],g,72);
   merged(id,[-.3,-.1,.1,.3].map(f=>[grooveGeo,[0,0,f*w]]),M.black,g);
   // rim barrel and both flanges
   add('rims',new THREE.CylinderGeometry(.286,.286,w-.012,48,1,true),M.rimface,[0,0,0],[PI/2,0,0],g);
@@ -1460,7 +1443,9 @@ function wheel(id,x,z,w,mode){ // mode: 'steer' | 'dualOuter' | 'dualInner'
 }
 
 /* ---------- frame & chassis ---------- */
-[-.43,.43].forEach(z=>box('frame',[7.85,.27,.09],[-0.375,1.085,z],M.frame));
+[-1,1].forEach(sd=>{merged('frame',[[new THREE.BoxGeometry(7.85,.27,.016),[-.375,1.085,sd*.467]],[new THREE.BoxGeometry(7.85,.016,.09),[-.375,1.212,sd*.43]],[new THREE.BoxGeometry(7.85,.016,.09),[-.375,.958,sd*.43]]],M.frame);
+  const bolts=[],bg=new THREE.CylinderGeometry(.013,.013,.014,6);[3.45,3.25,2.0,1.4,.6,-.3,-1.0,-1.95,-2.6,-3.25,-4.05].forEach(x=>[1.02,1.15].forEach(y=>[-.05,.05].forEach(d=>bolts.push([bg,[x+d,y,sd*.481],[PI/2,0,0]]))));merged('frame',bolts,M.steel);});
+[1.75,.6,-1.95,-3.25].forEach(x=>merged('frame',[[new THREE.BoxGeometry(.016,.2,.84),[x,1.085,0]],[new THREE.BoxGeometry(.1,.014,.84),[x,1.185,0]],[new THREE.BoxGeometry(.1,.014,.84),[x,.985,0]]],M.frame));
 [3.45,-0.3,-1.0,-2.6,-4.25].forEach(x=>box('frame',[.1,.16,.86],[x,1.12,0],M.frame));
 box('frame',[.38,.03,1.0],[-2.32,1.33,0],M.satin);
 box('steeraxle',[.12,.14,1.8],[2.7,.52,0],M.frame);
@@ -1516,7 +1501,22 @@ box('landinggear',[.06,.08,1.9],[-2.55,-.04,0],M.steel,null,trailerG);
 /* ---------- engine bay ---------- */
 box('engine',[1.2,.72,.6],[2.45,1.46,0],M.engine);
 box('engine',[1.15,.16,.42],[2.45,1.9,0],M.engine2);
-rbox('jake',[.95,.06,.3],.02,[2.45,2.01,.02],M.black);
+rbox('jake',[1.12,.11,.34],.045,[2.45,2.02,.02],M.black);
+{const b=[],r=[],bg=new THREE.CylinderGeometry(.011,.011,.02,6),rg=new THREE.BoxGeometry(.025,.5,.03);
+ for(let i=0;i<7;i++)[-1,1].forEach(sd=>{b.push([bg,[1.93+i*.173,2.0,.02+sd*.185],null]);r.push([rg,[1.92+i*.177,1.44,sd*.305],null]);});
+ merged('engine',b,M.chrome);merged('engine',r,M.engine);
+ merged('engine',[[new THREE.BoxGeometry(1.26,.035,.66),[2.45,1.8,0]],[new THREE.BoxGeometry(1.1,.03,.6),[2.55,1.105,0]]],M.engine2);
+ cyl('engine',.035,.05,[2.88,2.09,.02],M.yellow,null,16);
+ merged('exhman',cyls.map(x=>[new THREE.CylinderGeometry(.036,.036,.1,14),[x,1.66,.33],[PI/2,0,0]]),M.rust);
+ merged('intakeman',cyls.map(x=>[new THREE.CylinderGeometry(.034,.034,.1,14),[x,1.74,-.31],[PI/2,0,0]]),M.alum);
+ merged('turbo',[2.12,2.38].map(x=>[new THREE.TorusGeometry(.115,.048,14,36),[x,1.89,.52],[0,PI/2,0]]),M.alum);
+ rod('turbo',[2.12,1.99,.52],[2.12,2.04,.6],.05,M.alum,16);cx('turbo',.07,.3,[2.25,1.89,.52],M.steel);
+ rod('turbo',[2.25,1.8,.5],[2.25,1.2,.36],.013,M.steel,8);
+ merged('compressor',[0,1,2,3,4].map(i=>[new THREE.CylinderGeometry(.112,.112,.012,24),[2.64+i*.055,1.35,-.45],[0,0,PI/2]]),M.satin);
+ merged('alternator',[-1,1].map(i=>[new THREE.CylinderGeometry(.105,.105,.02,24),[3.0+i*.055,1.55,.42],[0,0,PI/2]]),M.steel);
+ [[1.55,.42,.045],[1.3,.42,.06],[1.28,.22,.07],[1.12,0,.1]].forEach(([y,z,r],i)=>cx(['alternator','accompressor','waterpump','engine'][i],r,.035,[3.115,y,z],M.black,null,24));
+ const bc=new THREE.CatmullRomCurve3([[1.02,-.03],[1.02,.06],[1.24,.47],[1.5,.475],[1.6,.42],[1.58,.375],[1.37,.21],[1.2,-.07],[1.1,-.105]].map(([y,z])=>new V(3.118,y,z)),true,'catmullrom',.3);
+ add('belt',new THREE.TubeGeometry(bc,90,.012,6,true),M.rubber);}
 box('engine',[.95,.2,.5],[2.6,1.0,0],M.engine);
 box('engine',[.08,.55,.5],[3.06,1.4,0],M.engine2);
 box('intakeman',[1.1,.12,.12],[2.45,1.72,-.36],M.alum);
@@ -1524,13 +1524,13 @@ box('exhman',[1.1,.12,.1],[2.45,1.6,.37],M.rust);
 cx('egr',.065,.45,[2.78,1.84,.42],M.steel);box('egr',[.1,.1,.12],[3.08,1.86,.3],M.engine2);
 cx('turbo',.14,.16,[2.12,1.9,.52],M.alum);cx('turbo',.14,.16,[2.38,1.88,.52],M.rust);
 cx('aircleaner',.2,.55,[1.75,1.85,.75],M.black);rod('aircleaner',[2.0,1.88,.74],[2.08,1.9,.58],.07,M.black);
-box('cac',[.07,.95,1.2],[3.45,1.45,0],M.alum);
-rod('cac',[2.15,2.0,.55],[3.42,1.86,.6],.055,M.black);rod('cac',[3.42,1.86,-.6],[2.5,1.76,-.42],.055,M.black);
-box('condenser',[.03,.9,1.15],[3.53,1.45,0],M.satin);
+box('cac',[.07,.95,1.06],[3.45,1.45,0],M.fins);[-1,1].forEach(sd=>rbox('cac',[.09,.95,.09],.03,[3.45,1.45,sd*.57],M.alum));
+pipe('cac',[[2.12,2.04,.6],[2.35,2.12,.66],[3.2,2.02,.66],[3.43,1.82,.58]],.052,M.alum);pipe('cac',[[3.43,1.82,-.58],[3.2,1.98,-.62],[2.7,1.86,-.55],[2.5,1.74,-.4]],.052,M.alum);[[2.62,2.09,.66],[2.95,2.05,.66]].forEach(p=>cx('cac',.058,.05,p,M.black,null,20));
+box('condenser',[.03,.9,1.15],[3.53,1.45,0],M.fins);
 cyl('drier',.04,.16,[3.42,1.15,-.72],M.black,null,14);
 box('radiator',[.1,.95,1.2],[3.3,1.45,0],M.core);
 box('radiator',[.12,.07,1.12],[3.3,1.96,0],M.black);box('radiator',[.12,.07,1.12],[3.3,.94,0],M.black);
-rod('radiator',[3.06,1.95,0],[3.27,1.98,.3],.04,M.black);rod('radiator',[3.27,.95,.3],[3.1,1.28,.22],.04,M.black);
+pipe('radiator',[[3.06,1.95,0],[3.14,2.03,.12],[3.27,1.97,.34]],.036,M.black);pipe('radiator',[[3.28,.96,.4],[3.18,.98,.34],[3.12,1.2,.24]],.036,M.black);
 const fanG=new THREE.Group();fanG.position.set(3.17,1.48,0);truck.add(fanG);
 cx('fan',.08,.08,[0,0,0],M.black,fanG,16);
 for(let i=0;i<7;i++){const b=box('fan',[.02,.38,.1],[0,0,0],M.black,null,fanG);b.rotation.x=i/7*PI*2;b.translateY(.2);b.rotateY(.35);}
@@ -1550,11 +1550,14 @@ cx('fuelpump',.08,.2,[2.2,1.18,-.4],M.steel);
 cx('rail',.025,1.0,[2.45,2.0,-.24],M.chrome,null,10);
 cyls.forEach(x=>cyl('rail',.025,.08,[x,2.0,-.05],M.chrome,null,10));
 cx('clutch',.33,.26,[1.72,1.3,0],M.alum,null,32);
-box('trans',[.75,.36,.4],[1.2,1.24,0],M.alum);box('trans',[.22,.1,.18],[1.3,1.46,.08],M.black);
+add('trans',new THREE.CylinderGeometry(.24,.32,.16,32),M.alum,[1.5,1.27,0],[0,0,PI/2]);cx('trans',.215,.42,[1.24,1.24,0],M.alum,null,32);cx('trans',.17,.2,[.96,1.23,0],M.alum,null,28);
+merged('trans',[0,1,2,3,4].map(i=>[new THREE.CylinderGeometry(.226,.226,.014,32),[1.06+i*.09,1.24,0],[0,0,PI/2]]),M.satin);
+rbox('trans',[.34,.12,.26],.03,[1.24,1.47,.02],M.black);cx('trans',.05,.1,[.84,1.22,0],M.steel);
 
 /* ---------- fuel, emissions, air, electrical under the cab ---------- */
 cx('fueltanks',.32,1.6,[.3,.9,-.95],M.alum,null,36);cx('fueltanks',.32,.9,[.75,.9,.95],M.alum,null,36);
 [[-.2,-.95],[.8,-.95],[.45,.95],[1.05,.95]].forEach(([x,z])=>cx('fueltanks',.327,.05,[x,.9,z],M.black));
+[[1.1,-.95],[-.5,-.95],[1.2,.95],[.3,.95]].forEach(([x,z],i)=>{const d=add('fueltanks',new THREE.SphereGeometry(.318,32,10,0,2*PI,0,PI/2),M.alum,[x,.9,z],[0,0,i%2?PI/2:-PI/2]);d.scale.y=.16;});
 cyl('fueltanks',.07,.05,[.9,1.23,-.95],M.black,null,14);cyl('fueltanks',.07,.05,[1.0,1.23,.95],M.black,null,14);
 pipe('downpipe',[[2.38,1.82,.55],[2.45,1.7,.62],[1.9,1.42,.6],[1.5,1.28,.56],[.3,1.28,.56],[.2,1.1,.85],[.15,.98,.95]],.05,M.steel);
 cx('dpf',.3,.75,[-.225,.95,.95],M.steel,null,36);cx('doser',.2,.25,[-.725,.95,.95],M.steel);box('doser',[.08,.08,.08],[-.72,1.18,.95],M.black);
@@ -1564,7 +1567,8 @@ box('stack',[.1,.04,.3],[-2.13,3.3,.95],M.black);
 cx('deftank',.26,.6,[-.95,.92,-.95],M.white);cyl('deftank',.06,.05,[-.95,1.19,-.95],M.defblue,null,14);
 rbox('batteries',[.45,.45,.6],.03,[-1.57,.9,-.95],M.black);box('batteries',[.46,.03,.61],[-1.57,1.13,-.95],M.engine2);
 rbox('apu',[.34,.34,.44],.04,[-2.32,1.53,-.68],M.white);box('apu',[.02,.2,.3],[-2.495,1.53,-.68],M.black);
-[[-1.2,'wettank'],[-1.5,'primtank'],[-1.8,'sectank']].forEach(([x,id])=>cz(id,.13,.76,[x,1.0,0],M.black));
+[[-1.2,'wettank'],[-1.5,'primtank'],[-1.8,'sectank']].forEach(([x,id])=>{cz(id,.13,.68,[x,1.0,0],M.black);[-1,1].forEach(sd=>{const d=add(id,new THREE.SphereGeometry(.13,24,10,0,2*PI,0,PI/2),M.black,[x,1.0,sd*.34],[sd*PI/2,0,0]);d.scale.y=.45;});
+  merged(id,[-.2,.2].map(z=>[new THREE.TorusGeometry(.133,.008,6,30),[x,1.0,z]]),M.steel);cyl(id,.018,.05,[x,.85,.2],M.chrome,null,10);});
 cyl('airdryer',.1,.28,[1.45,.95,-.62],M.black);add('airdryer',new THREE.SphereGeometry(.1,16,8,0,PI*2,0,PI/2),M.black,[1.45,1.09,-.62]);
 box('footvalve',[.12,.12,.12],[1.25,1.47,-.45],M.engine2);
 const pedalG={};
@@ -1640,13 +1644,24 @@ const wiperArms=[];
 const hoodShape=shapeOf(s=>{s.moveTo(1.5,1.18);s.lineTo(1.98,1.0);s.lineTo(2.043,.70);
   s.absarc(2.7,.52,.68,PI*.915,PI*.085,true);s.lineTo(3.64,.70);s.lineTo(3.72,1.0);s.lineTo(3.74,1.66);
   s.quadraticCurveTo(3.74,1.93,3.45,1.96);s.quadraticCurveTo(2.4,2.15,1.5,2.3);s.lineTo(1.5,1.18);});
-extrudeShape('hood',hoodShape,2.3,M.body,{bevelThickness:.07,bevelSize:.07,bevelSegments:4,curveSegments:28},0,v=>{
+const hoodMesh=extrudeShape('hood',hoodShape,2.3,M.body,{bevelThickness:.07,bevelSize:.07,bevelSegments:4,curveSegments:28},0,v=>{
   const t=clamp((v.x-1.5)/2.25);v.z*=1-0.085*Math.pow(t,1.6);const u=clamp((v.y-1.72)/.62);v.z*=1-0.15*u*u;});
+function dropTris(mesh,test){const g=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry,p=g.attributes.position,keep=[];const a=new V(),b=new V(),c=new V(),n=new V(),e=new V();
+  for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);n.copy(b).sub(a).cross(e.copy(c).sub(a)).normalize();
+    if(!test((a.x+b.x+c.x)/3,(a.y+b.y+c.y)/3,Math.max(a.z,b.z,c.z)-Math.min(a.z,b.z,c.z),n))keep.push(i,i+1,i+2);}
+  const o=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const at=g.attributes[k];if(!at)continue;const N=at.itemSize,arr=new Float32Array(keep.length*N);keep.forEach((v,j)=>{for(let q=0;q<N;q++)arr[j*N+q]=at.array[v*N+q];});o.setAttribute(k,new THREE.BufferAttribute(arr,N));}
+  mesh.geometry=o;mesh.material.side=THREE.DoubleSide;}
+dropTris(hoodMesh,(x,y,dz,n)=>dz>1.2&&((n.x<-.8&&x<1.6)||(n.y<-.25&&y<1.5)||(y<1.25&&x<3.6)));
 const cabShape=shapeOf(s=>{s.moveTo(-2.05,1.38);s.lineTo(1.5,1.38);s.lineTo(1.55,2.32);s.lineTo(1.18,3.08);
   s.quadraticCurveTo(.96,3.33,.55,3.36);s.quadraticCurveTo(-.05,3.42,-.62,3.84);s.lineTo(-1.92,3.9);
-  s.quadraticCurveTo(-2.05,3.9,-2.05,3.75);s.lineTo(-2.05,1.38);});
-extrudeShape('cab',cabShape,2.32,M.body,{bevelThickness:.08,bevelSize:.08,bevelSegments:4,curveSegments:20},0,v=>{
+  s.quadraticCurveTo(-2.05,3.9,-2.05,3.75);s.lineTo(-2.05,1.38);
+  const w=new THREE.Path();w.moveTo(.35,2.36);w.lineTo(.35,2.98);w.lineTo(1.12,2.98);w.lineTo(1.4,2.36);w.lineTo(.35,2.36);s.holes.push(w);
+  const b=new THREE.Path();b.moveTo(-1.45,2.45);b.lineTo(-1.45,2.75);b.lineTo(-.95,2.75);b.lineTo(-.95,2.45);b.lineTo(-1.45,2.45);s.holes.push(b);});
+const cabMesh=extrudeShape('cab',cabShape,2.32,M.body,{bevelThickness:.08,bevelSize:.08,bevelSegments:4,curveSegments:20},0,v=>{
   const u=clamp((v.y-2.95)/.95);v.z*=1-0.05*u*u;});
+dropTris(cabMesh,(x,y,dz)=>dz>1.5&&((x>.2&&y>2.2&&y<3.02)||(x>-1.6&&x<-.8&&y>2.3&&y<2.9)));
+[-1,1].forEach(s=>box('cab',[.04,.86,.22],[1.435,2.74,s*1.085],M.body,[0,0,.453]));
+rbox('cab',[.34,.03,2.2],.012,[1.36,3.13,0],M.trim,[0,0,-.28]);
 // windshield (two panes) on the slope (1.55,2.32)->(1.18,3.08)
 [-1,1].forEach(s=>box('cab',[.02,.8,.95],[1.44,2.737,s*.505],M.glass,[0,0,.453]));
 box('cab',[.03,.8,.06],[1.44,2.737,0],M.trim,[0,0,.453]);
@@ -1669,10 +1684,10 @@ const doorShape=shapeOf(s=>{s.moveTo(.27,1.42);s.lineTo(1.47,1.42);s.lineTo(1.5,
   rbox('steps',[.38,.05,.24],.015,[1.34,.62,s*1.14],M.satin);rbox('steps',[.38,.05,.24],.015,[1.34,.98,s*1.14],M.satin);
   box('steps',[.4,.5,.02],[1.34,.8,s*1.02],M.trim);
   // headlamps, turn lamps, fog lamps
-  rbox('lights',[.12,.2,.42],.05,[3.8,1.14,s*.83],M.lens,[0,s*.22,0]);cyl('lights',.055,.02,[3.86,1.15,s*.76],M.chrome,null,18).rotation.z=PI/2;
-  rbox('lights',[.08,.06,.16],.02,[3.78,1.0,s*.92],M.amber,[0,s*.22,0]);
-  cx('lights',.045,.04,[3.97,.8,s*.72],M.lens,null,18);
-  box('lights',[.04,.12,.2],[-4.28,1.0,s*.55],M.taillens);
+  rbox('lights',[.12,.2,.42],.05,[3.8,1.14,s*.83],M.lens,[0,s*.22,0]).userData.lamp='head';cyl('lights',.055,.02,[3.86,1.15,s*.76],M.chrome,null,18).rotation.z=PI/2;
+  rbox('lights',[.08,.06,.16],.02,[3.78,1.0,s*.92],M.amber,[0,s*.22,0]).userData.lamp=s<0?'turnL':'turnR';
+  cx('lights',.045,.04,[3.97,.8,s*.72],M.lens,null,18).userData.lamp='fog';
+  box('lights',[.04,.12,.2],[-4.28,1.0,s*.55],M.taillens).userData.lamp=s<0?'tailL':'tailR';box('lights',[.04,.12,.07],[-4.28,1.0,s*.4],M.lens).userData.lamp='rev';
   // mud flaps and side fairing
   box('mudflaps',[.02,.7,.55],[-4.36,.5,s*.97],M.black);box('mudflaps',[.06,.06,.6],[-4.33,.88,s*.97],M.satin);
   const fair=shapeOf(f=>{f.moveTo(1.05,1.37);f.lineTo(-1.82,1.37);f.lineTo(-1.82,.66);f.quadraticCurveTo(-1.8,.56,-1.6,.56);f.lineTo(.8,.56);f.quadraticCurveTo(1.05,.56,1.05,.75);f.lineTo(1.05,1.37);});
@@ -1682,7 +1697,7 @@ const doorShape=shapeOf(s=>{s.moveTo(.27,1.42);s.lineTo(1.47,1.42);s.lineTo(1.5,
   const em=add('fairings',new THREE.ExtrudeGeometry(ext,{depth:.025,bevelEnabled:true,bevelThickness:.008,bevelSize:.008,bevelSegments:1}),M.body,[-2.05,1.6,s*1.24]);
   em.rotation.y=PI+(s>0?.07:-.07);em.position.x=-2.04;
 });
-[-.5,-.25,0,.25,.5].forEach(z=>rbox('lights',[.07,.05,.1],.018,[1.0,3.405,z],M.amber));
+[-.5,-.25,0,.25,.5].forEach(z=>rbox('lights',[.07,.05,.1],.018,[1.0,3.405,z],M.amber).userData.lamp='mark');
 // grille: chrome surround with bars on the hood nose
 (function(){const g=new THREE.Group();g.position.set(3.835,1.36,0);g.rotation.y=PI/2;truck.add(g);
   const tr=(w1,w2,h,r)=>{const s=new THREE.Shape();s.moveTo(-w2+r,-h);s.lineTo(w2-r,-h);s.quadraticCurveTo(w2,-h,w2,-h+r);s.lineTo(w1,h-r);s.quadraticCurveTo(w1,h,w1-r,h);s.lineTo(-w1+r,h);s.quadraticCurveTo(-w1,h,-w1,h-r);s.lineTo(-w2,-h+r);s.quadraticCurveTo(-w2,-h,-w2+r,-h);return s;};
@@ -1694,10 +1709,13 @@ const doorShape=shapeOf(s=>{s.moveTo(.27,1.42);s.lineTo(1.47,1.42);s.lineTo(1.5,
 rbox('bumper',[.24,.34,1.7],.06,[3.86,.82,0],M.satin);
 [-1,1].forEach(s=>rbox('bumper',[.24,.34,.56],.06,[3.7,.82,s*1.04],M.satin,[0,s*.5,0]));
 box('bumper',[.16,.08,1.6],[3.84,.6,0],M.trim);
-// interior
-box('cab',[.5,.4,.5],[.6,1.65,-.55],M.interior);box('cab',[.12,.6,.5],[.38,2.12,-.55],M.interior);
-box('cab',[.5,.4,.5],[.6,1.65,.55],M.interior);box('cab',[.12,.6,.5],[.38,2.12,.55],M.interior);
-box('cab',[.85,.18,2.2],[-1.55,1.85,0],M.interior);box('cab',[.3,.3,2.1],[1.35,2.05,0],M.interior);
+// interior: seats, dash, bunk, cabinets
+M.seat=mat('#4A4038',{roughness:.8});M.liner=mat('#8D9197',{roughness:.95});
+[-.55,.55].forEach(z=>{rbox('cab',[.52,.16,.52],.05,[.62,1.86,z],M.seat);rbox('cab',[.15,.72,.5],.05,[.36,2.22,z],M.seat,[0,0,.12]);rbox('cab',[.1,.2,.3],.04,[.29,2.68,z],M.seat,[0,0,.12]);cyl('cab',.09,.34,[.62,1.6,z],M.trim,null,18);[-1,1].forEach(k=>rbox('cab',[.32,.05,.06],.02,[.58,2.1,z+k*.29],M.seat));});
+box('cab',[3.44,.03,2.3],[-.27,1.43,0],M.interior);
+rbox('cab',[.34,.36,2.2],.08,[1.36,2.08,0],M.interior);rbox('cab',[.1,.2,.62],.03,[1.17,2.2,-.55],M.trim);rbox('cab',[.06,.22,.42],.02,[1.17,2.16,.02],M.trim);
+rbox('cab',[.8,.2,2.2],.06,[-1.58,1.88,0],M.liner);rbox('cab',[.7,.1,.5],.04,[-1.58,2.02,-.8],M.white);box('cab',[.8,.36,2.2],[-1.58,1.62,0],M.interior);
+[-1,1].forEach(sd=>rbox('cab',[.7,.5,.34],.03,[-1.6,3.25,sd*.85],M.liner));
 
 /* ---------- brake corner cutaway (2.6× scale, beside the driver side) ---------- */
 const cutG=new THREE.Group();scene.add(cutG);
@@ -1833,7 +1851,88 @@ function diffTick(t,dt){let m='straight';
 
 /* ---------- steer chamber cutaway (service only) ---------- */
 const steerCG=new THREE.Group();steerCG.position.set(-.55,2.1,-2.7);steerCG.scale.setScalar(BK_SCALE);cutG.add(steerCG);
-const LG={brake:brakeG,steer:steerCG,disc:discG,diff:diffG};
+/* ---------- engine cutaway: six cylinders, crank, cams and valves, all timed together ---------- */
+const engG=new THREE.Group();engG.position.set(2.2,1.02,4.2);engG.scale.setScalar(1.9);scene.add(engG);
+const EFX=[];
+(function(){const st=new THREE.MeshStandardMaterial({color:lin('#2A3036'),roughness:.6,metalness:.3});
+  [-.62,.55].forEach(dx=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.72,16),st);post.position.set(2.2+dx,.36,4.2);post.castShadow=true;scene.add(post);EFX.push(post);});
+  const base=new THREE.Mesh(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(2.3,.05,.9,2,.02):new THREE.BoxGeometry(2.3,.05,.9),st);base.position.set(2.15,.025,4.2);base.castShadow=true;base.receiveShadow=true;scene.add(base);EFX.push(base);
+  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(2.35,1.6,3.6),new V(2.45,1.5,.4)]),new THREE.LineDashedMaterial({color:lin('#8E9AA6'),dashSize:.12,gapSize:.08}));ln.computeLineDistances();scene.add(ln);EFX.push(ln);})();
+const EC={x:[0,1,2,3,4,5].map(i=>.4-.16*i),r:.0645,l:.2,th:0,cyl:[]};
+// firing order 1-5-3-6-2-4 -> crank degrees at which each cylinder fires
+EC.off=[0,0,0,0,0,0];[1,5,3,6,2,4].forEach((c,i)=>{EC.off[c-1]=i*120;});
+M.cast=mat('#6B7480',{roughness:.5,metalness:.4,transparent:true,opacity:.2,side:THREE.DoubleSide});
+M.castS=mat('#59636E',{roughness:.55,metalness:.45});
+const D2R=PI/180;
+EC.crank=new THREE.Group();engG.add(EC.crank);
+{const web=[],pins=[],j=[];
+ EC.x.forEach((x,i)=>{const a=-EC.off[i]*D2R,c=Math.cos(a),n=Math.sin(a);
+  pins.push([new THREE.CylinderGeometry(.022,.022,.05,20),[x,EC.r*c,EC.r*n],[0,0,PI/2]]);
+  [-1,1].forEach(k=>{const g=new THREE.BoxGeometry(.018,.17,.062);web.push([g,[x+k*.034,EC.r*c*.28,EC.r*n*.28],[a,0,0]]);
+    web.push([new THREE.CylinderGeometry(.05,.05,.018,24),[x+k*.034,-EC.r*c*.6,-EC.r*n*.6],[0,0,PI/2]]);});});
+ for(let i=0;i<7;i++)j.push([new THREE.CylinderGeometry(.027,.027,.07,20),[.48-.16*i,0,0],[0,0,PI/2]]);
+ merged('ec_crank',web,M.steel,EC.crank);merged('ec_crank',pins,M.chrome,EC.crank);merged('ec_crank',j,M.chrome,EC.crank);
+ cx('ec_crank',.075,.035,[.55,0,0],M.black,EC.crank,32);cx('ec_crank',.02,.06,[.57,0,0],M.steel,EC.crank,14);
+ cx('ec_fly',.17,.035,[-.585,0,0],M.steel,EC.crank,56);
+ merged('ec_fly',Array.from({length:48},(_,i)=>{const a=i/48*2*PI;return [new THREE.BoxGeometry(.02,.012,.009),[-.578,.173*Math.cos(a),.173*Math.sin(a)],[a,0,0]];}),M.chrome,EC.crank);
+ merged('ec_fly',Array.from({length:8},(_,i)=>{const a=i/8*2*PI;return [new THREE.CylinderGeometry(.009,.009,.012,6),[-.606,.06*Math.cos(a),.06*Math.sin(a)],[0,0,PI/2]];}),M.black,EC.crank);}
+// gears: crank gear, idler, two cam gears (twice the teeth of the crank gear)
+const gearG=(r,n,x,y,z,m,par)=>{const G=new THREE.Group();G.position.set(x,y,z);(par||engG).add(G);cx('ec_gears',r-.006,.022,[0,0,0],m,G,40);
+  merged('ec_gears',Array.from({length:n},(_,i)=>{const a=i/n*2*PI;return [new THREE.BoxGeometry(.022,.012,.009),[0,r*Math.cos(a),r*Math.sin(a)],[a,0,0]];}),m,G);box('ec_gears',[.024,r*.9,.008],[0,r*.4,0],M.yellow,null,G);return G;};
+EC.g0=gearG(.025,10,-.525,0,0,M.chrome);EC.g1=gearG(.1,40,-.525,.1243,.0132,M.satin);EC.g2=gearG(.099,40,-.525,.3222,.0343,M.alum);
+// block, liners, head, pan (see-through)
+merged('ec_block',EC.x.map(x=>[new THREE.CylinderGeometry(.062,.062,.2,28,1,true),[x,.215,0]]),mat('#AEB9C4',{roughness:.25,metalness:.5,transparent:true,opacity:.2,side:THREE.DoubleSide}),engG);
+box('ec_block',[1.0,.23,.012],[0,.2,-.085],M.cast,null,engG);box('ec_block',[1.0,.02,.2],[0,.1,0],M.cast,null,engG);
+[-.495,.495].forEach(x=>box('ec_block',[.012,.42,.19],[x,.11,0],M.cast,null,engG));
+rbox('ec_block',[.98,.1,.2],.02,[0,-.12,0],M.cast,null,engG);
+merged('ec_head',[[new THREE.BoxGeometry(1.0,.012,.19),[0,.322,0]],[new THREE.BoxGeometry(1.0,.075,.012),[0,.36,-.09]]],M.castS,engG);
+box('ec_head',[1.0,.075,.012],[0,.36,.09],M.cast,null,engG);
+// cams
+EC.camI=new THREE.Group();EC.camI.position.set(0,.47,.05);engG.add(EC.camI);EC.camE=new THREE.Group();EC.camE.position.set(0,.47,-.05);engG.add(EC.camE);
+[[EC.camI,455,-1],[EC.camE,265,1]].forEach(([G,pk,dir])=>{cx('ec_cam',.013,1.02,[-.01,0,0],M.chrome,G,16);
+  merged('ec_cam',EC.x.flatMap((x,i)=>{const a=PI-dir*(EC.off[i]+pk)/2*D2R;return [[new THREE.CylinderGeometry(.022,.022,.03,24),[x,0,0],[0,0,PI/2]],[new THREE.CylinderGeometry(.011,.011,.03,16),[x,.026*Math.cos(a),.026*Math.sin(a)],[0,0,PI/2]]];}),M.alum,G);
+  const cg=gearG(.05,20,-.525,0,0,dir<0?M.alum:M.satin,G);});
+const valveGeo=(()=>{const g=new THREE.LatheGeometry([[0,0],[.02,0],[.021,.004],[.006,.016],[.004,.03],[.004,.1],[.009,.102],[.009,.108],[0,.108]].map(p=>new V2(p[0],p[1])),20);return g;})();
+const springGeo=(()=>{const pts=[];for(let i=0;i<=70;i++){const a=i/70*5*2*PI;pts.push(new V(.011*Math.cos(a),i/70*.045,.011*Math.sin(a)));}return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.0018,5,false);})();
+M.gas=mat('#3B8FF0',{roughness:.6,metalness:0,transparent:true,opacity:.55});
+const gasGeo=new THREE.CylinderGeometry(.057,.057,1,28);gasGeo.translate(0,-.5,0);
+EC.x.forEach((x,i)=>{const o={};
+  o.p=new THREE.Group();engG.add(o.p);
+  lathe('ec_piston',[[0,-.045],[.045,-.045],[.0565,-.04],[.0575,.026],[.055,.03],[.04,.03],[.03,.016],[.012,.02],[0,.022]],M.alum,[0,0,0],null,o.p,32);
+  merged('ec_piston',[.02,.011,.002].map(y=>[new THREE.TorusGeometry(.058,.0022,6,36),[0,y,0],[PI/2,0,0]]),M.black,o.p);
+  o.p.position.x=x;
+  o.r=new THREE.Group();engG.add(o.r);
+  merged('ec_rod',[[new THREE.BoxGeometry(.018,.15,.022),[0,0,0]],[new THREE.TorusGeometry(.026,.009,10,24),[0,-.1,0],[0,PI/2,0]],[new THREE.TorusGeometry(.015,.007,10,20),[0,.1,0],[0,PI/2,0]]],M.satin,o.r);
+  o.iv=new THREE.Group();o.ev=new THREE.Group();[[o.iv,.026,M.blue],[o.ev,-.026,M.rust]].forEach(([G,z,m])=>{G.position.set(x,.318,z);engG.add(G);add('ec_valve',valveGeo,m,null,null,G);add('ec_valve',springGeo,M.yellow,[0,.05,0],null,G);});
+  cyl('ec_inj',.009,.11,[x,.375,0],M.chrome,engG,14);cyl('ec_inj',.014,.05,[x,.43,0],M.black,engG,14);cyl('ec_inj',.004,.02,[x,.315,0],M.steel,engG,10);
+  o.gas=add('ec_piston',gasGeo,M.gas,[x,.316,0],null,engG);o.gas.castShadow=false;o.gas.raycast=()=>{};
+  o.spray=new THREE.Mesh(new THREE.ConeGeometry(.045,.04,20,1,true),new THREE.MeshBasicMaterial({color:lin('#FFD27A'),transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false,toneMapped:false}));o.spray.position.set(x,.295,0);o.spray.raycast=()=>{};engG.add(o.spray);EFX.push(o.spray);
+  o.lbl=x;EC.cyl.push(o);});
+const GAS={intake:lin('#3B8FF0'),comp:lin('#F2C230'),fire:lin('#FF4A16'),exh:lin('#8A9099')};
+const bump=(d,c,w)=>{let q=((d-c+360)%720+720)%720-360;return Math.abs(q)<w?.5+.5*Math.cos(q/w*PI):0;};
+function engTick(dt){
+  let m='run',spd=150;const f=S.flow&&flowById(S.flow);
+  if(f&&f.local==='eng'&&S.focus!=null)m=f.steps[S.focus].eg;
+  if(m==='jake'||m==='coast')spd=120;else if(m!=='run')spd=95;if(reduce)spd*=.35;
+  EC.th=(EC.th+spd*dt)%720;const th=EC.th;
+  EC.crank.rotation.x=th*D2R;EC.camI.rotation.x=-th/2*D2R;EC.camE.rotation.x=th/2*D2R;
+  EC.g0.rotation.x=th*D2R;EC.g1.rotation.x=-th*D2R*.25;EC.g2.rotation.x=th*D2R*.25;
+  EC.cyl.forEach((o,i)=>{const d=((th-EC.off[i])%720+720)%720,a=d*D2R,py=EC.r*Math.cos(a),pz=EC.r*Math.sin(a),y=py+Math.sqrt(EC.l*EC.l-pz*pz);
+    o.p.position.y=y;const dy=y-py,dz=-pz;o.r.position.set(EC.x[i],(py+y)/2,pz/2);o.r.rotation.x=Math.atan2(dz,dy);
+    const li=bump(d,455,125),le=Math.max(bump(d,265,125),m==='jake'?bump(d,712,34)*.55:0);
+    o.iv.position.y=.318-.02*li;o.ev.position.y=.318-.02*le;
+    const st=d<180?'fire':d<360?'exh':d<540?'intake':'comp';
+    const top=y+.03,h=Math.max(.004,.316-top);o.gas.scale.y=h;
+    const want={intake:'intake',compression:'comp',power:'fire',exhaust:'exh'}[m];const show=!want||want===st;
+    const mt=o.gas.material;let col=GAS[st],op=.55;const nofuel=m==='jake'||m==='coast';
+    if(nofuel&&st==='fire'){col=m==='jake'?GAS.exh:GAS.comp;op=m==='jake'?.1:.5*(1-d/200);}
+    if(st==='comp')op=.3+.5*(d-540)/180;
+    mt.color.copy(col);const hot=st==='fire'&&!nofuel?Math.max(0,1-d/170):0;mt.emissive.copy(GAS.fire);mt.emissiveIntensity=hot*1.6;
+    if(st==='fire'&&!nofuel)mt.color.lerp(GAS.exh,Math.max(0,(d-90)/110));
+    mt.opacity=show?op*.9:.05;mt.transparent=true;mt.depthWrite=false;
+    const inj=!nofuel&&show&&(d>706||d<34);o.spray.visible=inj&&engG.visible;});}
+
+const LG={brake:brakeG,steer:steerCG,disc:discG,diff:diffG,eng:engG};
 (function(){const st=new THREE.MeshStandardMaterial({color:lin('#2A3036'),roughness:.6,metalness:.3});
   const h=2.1-.2*BK_SCALE;const post=new THREE.Mesh(new THREE.CylinderGeometry(.04,.055,h,16),st);post.position.set(-.55+.05,h/2,-2.7);post.castShadow=true;cutG.add(post);
   const base=new THREE.Mesh(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(.7,.05,.6,2,.02):new THREE.BoxGeometry(.7,.05,.6),st);base.position.set(-.5,.025,-2.7);base.castShadow=true;base.receiveShadow=true;cutG.add(base);
@@ -1876,12 +1975,65 @@ scene.updateMatrixWorld(true);
 document.getElementById('meta').textContent=`6×4 sleeper tractor · DD15 / DT12 · ${Object.keys(PARTS).length} parts · ${FLOWS.length} flows`;
 const partBox=id=>{const b=new THREE.Box3();PARTS[id].meshes.forEach(m=>b.expandByObject(m));return b;};
 
+/* ---------- things bolted to the body disappear with it ---------- */
+[['lights',m=>!/^(tail|rev)/.test(m.userData.lamp||'')],['s_cam',()=>true],['s_radar',()=>true],['wipers',()=>true]].forEach(([id,f])=>PARTS[id].meshes.forEach(m=>{if(f(m))m.userData.onBody=1;}));
+/* ---------- hood tips forward on hinges near the bumper ---------- */
+const hoodG=new THREE.Group();hoodG.position.set(3.72,.86,0);truck.add(hoodG);hoodG.updateMatrixWorld(true);
+[...truck.children].forEach(o=>{if(o===hoodG)return;let id=null;o.traverse(m=>{if(!id&&m.userData.part)id=m.userData.part;});if(!id)return;
+  const c=new THREE.Box3().setFromObject(o).getCenter(new V());
+  if(id==='hood'||((id==='lights'||id==='mirrors')&&c.x>2.9&&c.y>.95))hoodG.attach(o);});
+let hoodA=0;
+/* ---------- take the truck apart ---------- */
+const EXP=[];
+truck.updateMatrixWorld(true);
+[...truck.children].forEach(o=>{let id=null;if(o===hoodG)id='hood';else o.traverse(m=>{if(!id&&m.userData.part)id=m.userData.part;});if(!id)return;
+  if(['fifthwheel','fwjaws','kingpin','trailer','landinggear','frame'].includes(id)||o.userData.floor)return;
+  const c=new THREE.Box3().setFromObject(o).getCenter(new V()),b=partBox(id),pc=b.getCenter(new V());const both=b.min.z<-.3&&b.max.z>.3&&Math.abs(pc.z)<.2;
+  const z=both?(Math.abs(c.z)>.3?Math.sign(c.z)*.7:0):pc.z;const d=new V(0,0,z*.95);const sys=PARTS[id].s;
+  if(id==='cab'||id==='wipers'||id==='s_cam'||(id==='mirrors'&&c.x<2.9)||(id==='lights'&&c.y>3)||(id==='fairings'&&c.y>2)||(id==='steps'&&c.y>1.4)||id==='washpump'&&c.y>2.2)d.set(-.5,2.5,0);
+  else if(id==='hood')d.set(1.9,2.7,0);
+  else if(id==='bumper'||id==='s_radar'||(id==='lights'&&c.x>3))d.set(1.9,0,0);
+  else if(id==='fairings')d.set(0,0,Math.sign(c.z)*1.5);
+  else if(c.x>1.62&&c.y>1.05&&id!=='steergear')d.set((pc.x-2.45)*1.5,.95+Math.max(0,pc.y-1.45)*1.1,(both?0:pc.z)*1.5);
+  else if(id==='trans'||id==='clutch')d.set(-.15,.75,0);
+  else if(id==='steergear'||id==='brakepedal'||id==='accel'||id==='footvalve'||id==='parkknobs'||id==='hvac'||id==='pdm'||id==='nopedal')d.set(0,.7,0);
+  else if(sys==='chassis'||id==='drivetires'||id==='slacks'||id==='drivechambers'||id==='steerchambers')d.set(0,-.05,z*.95);
+  else if(/tank$/.test(id)&&sys==='air')d.set(0,-.5,0);
+  else if(id==='driveshaft'||id==='interaxle')d.set(0,-.35,0);
+  else if(id==='stack')d.set(-.2,.5,1.1);
+  EXP.push({o,b:o.position.clone(),d});});
+let expCur=0;
+function truckTick(dt){
+  const he=S.hood?1:0;if(Math.abs(he-hoodA)>.0005){hoodA+=(he-hoodA)*Math.min(1,dt*(reduce?60:4));hoodG.rotation.z=-1.18*hoodA;}
+  if(Math.abs(S.explode-expCur)>.0005){expCur+=(S.explode-expCur)*Math.min(1,dt*(reduce?60:7));if(Math.abs(S.explode-expCur)<.001)expCur=S.explode;EXP.forEach(e=>e.o.position.copy(e.b).addScaledVector(e.d,expCur));}
+  if(S.lampMode)lampTick();}
+function setExplode(v){S.explode=v;const e=document.getElementById('explode');if(+e.value!==Math.round(v*100))e.value=Math.round(v*100);}
+function setHood(on){S.hood=on;document.getElementById('hoodBtn').setAttribute('aria-pressed',on);}
+/* ---------- lamps ---------- */
+const LAMP_MODES={drive:['Headlights',['head','mark','tailL','tailR']],brake:['Brake lights',['tailL+','tailR+']],left:['Left turn',['turnL*','tailL*']],right:['Right turn',['turnR*','tailR*']],hazard:['4-way flashers',['turnL*','turnR*','tailL*','tailR*']],rev:['Reverse',['rev']]};
+const LAMP_COL={head:'#FFF6DC',fog:'#FFF6DC',rev:'#FFFFFF',mark:'#FFA21F',turnL:'#FF9A1A',turnR:'#FF9A1A',tailL:'#FF1D12',tailR:'#FF1D12'};
+const beamTex=stripes(4,128,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#fff');q.addColorStop(.35,'#555');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,h);},1,1);
+const lampMs=PARTS.lights.meshes.filter(m=>m.userData.lamp);const beams=[];
+[-1,1].forEach(sd=>{const g=new THREE.ConeGeometry(1.3,7,32,1,true);g.translate(0,-3.5,0);const b=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:lin('#FFF1C4'),transparent:true,opacity:.34,alphaMap:beamTex,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));b.position.set(3.88,1.14,sd*.83);b.rotation.z=PI/2-.07;b.visible=false;b.raycast=()=>{};scene.add(b);beams.push(b);});
+function lampTick(){const on=LAMP_MODES[S.lampMode][1],blink=(performance.now()/1000%0.8)<.45||reduce;
+  lampMs.forEach(m=>{const k=m.userData.lamp;const e=on.find(x=>x.replace(/[+*]/,'')===k);if(!e){m.material.emissiveIntensity=0;return;}
+    const lit=e.endsWith('*')?(blink?1.5:0):e.endsWith('+')?1.7:/tail/.test(k)?.55:1.5;m.material.emissive.copy(lin(LAMP_COL[k]));m.material.emissiveIntensity=lit;});}
+function setLamps(mode){S.lampMode=mode;const night=!!mode;document.getElementById('lightBtn').setAttribute('aria-pressed',night);
+  if(mode){setHood(false);setExplode(0);}
+  beams.forEach(b=>b.visible=mode==='drive'&&S.body!=='hidden');sun.intensity=night?.22:1.15;fill.intensity=night?.12:.35;hemi.intensity=night?.12:.35;
+  pickables.forEach(m=>{const mt=m.material;if(mt.userData.env0==null)mt.userData.env0=mt.envMapIntensity==null?1:mt.envMapIntensity;mt.envMapIntensity=mt.userData.env0*(night?.22:1);});
+  readTheme();render();}
+/* ---------- paint ---------- */
+const PAINTS=[['Blue','#1D4E92'],['Red','#A31621'],['White','#E9ECEF'],['Black','#15171A'],['Green','#1F5B3A'],['Orange','#D9620F']];
+function setPaint(i){pickables.forEach(m=>{if(m.material.userData.paint)m.material.color.copy(lin(PAINTS[i][1]));});document.querySelectorAll('.sw').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));try{localStorage.setItem('sta-paint',i);}catch(e){}}
+
 /* ================= State & visuals ================= */
-const S={sel:null,hover:null,body:'solid',flow:null,focus:null,playing:false,tab:'parts',q:'',stepT:0,iso:null,cut:false,diffCut:false,quiz:null,pt:null,ptOpen:false,ctx:false,fix:null,hl:null,drv:null,prevCtx:false};
+const S={engCut:false,tour:null,seen:null,lampMode:null,explode:0,sel:null,hover:null,body:'solid',flow:null,focus:null,playing:false,tab:'parts',q:'',stepT:0,iso:null,cut:false,diffCut:false,quiz:null,pt:null,ptOpen:false,ctx:false,fix:null,hl:null,drv:null,prevCtx:false};
 const OUTLINE=new Set(['frame','steeraxle','steertires','drivetires','rims']);
 let accent=lin('#F2B33D');
 const BLACK=new THREE.Color(0);
 const diffShown=()=>!!(S.diffCut||(S.hl&&[...S.hl.on].some(x=>PARTS[x]&&PARTS[x].dc))||S.flow==='diff'||(S.sel&&PARTS[S.sel]&&PARTS[S.sel].dc)||(S.quiz&&!S.quiz.done&&S.quiz.list[S.quiz.i].id&&PARTS[S.quiz.list[S.quiz.i].id].dc));
+const engShown=()=>!!(S.engCut||(S.hl&&[...S.hl.on].some(x=>PARTS[x]&&PARTS[x].ec))||(S.flow&&flowById(S.flow).local==='eng')||(S.sel&&PARTS[S.sel]&&PARTS[S.sel].ec)||(S.quiz&&!S.quiz.done&&S.quiz.list[S.quiz.i].id&&PARTS[S.quiz.list[S.quiz.i].id].ec));
 const greaseShown=()=>!!(S.flow==='grease'||(S.sel&&PARTS[S.sel]&&PARTS[S.sel].zk)||(S.iso==='lube'));
 const trailerShown=()=>S.flow==='couple'||!!(S.hl&&S.hl.on.has('kingpin'))||['kingpin','trailer','landinggear','fwjaws'].includes(S.sel)||!!(S.pt&&!S.pt.end&&PT[S.pt.i].parts.includes('kingpin'))||!!(S.quiz&&!S.quiz.done&&S.quiz.list[S.quiz.i].id==='kingpin');
 const cutVisible=()=>!!(S.cut||(S.hl&&[...S.hl.on].some(x=>PARTS[x]&&PARTS[x].s==='brake'))||S.flow==='brake'||S.flow==='steerch'||S.flow==='disc'||(S.sel&&PARTS[S.sel].s==='brake'));
@@ -1898,32 +2050,33 @@ function updateSelFX(){const id=S.sel&&PARTS[S.sel]&&PARTS[S.sel].meshes[0]&&PAR
 function refresh(){
   const f=S.flow?flowById(S.flow):null;
   const focusSet=f&&S.focus!=null?new Set(f.steps[S.focus].parts):null;
-  const fc=f?lin(f.c):null, ic=S.iso?lin(SYS[S.iso].c):null, cv=cutVisible(), trOn=trailerShown(), dcOn=diffShown(), zkOn=greaseShown();
+  const fc=f?lin(f.c):null, ic=S.iso?lin(SYS[S.iso].c):null, cv=cutVisible(), trOn=trailerShown(), dcOn=diffShown(), zkOn=greaseShown(), ecOn=engShown();
   const ptSet=S.pt&&!S.pt.end?new Set(PT[S.pt.i].parts):null;
   const hl=!f&&S.hl?S.hl:null;
-  cutG.visible=cv;diffG.visible=dcOn;DFX.forEach(o=>o.visible=dcOn);
+  cutG.visible=cv;diffG.visible=dcOn;DFX.forEach(o=>o.visible=dcOn);engG.visible=ecOn;EFX.forEach(o=>o.visible=ecOn);
   for(const id in PARTS){const p=PARTS[id];const isBody=p.s==='body';
     for(const m of p.meshes){const mt=m.material;
-      if((isBody&&S.body==='hidden')||(p.s==='brake'&&!cv)||(p.tr&&!trOn)||(p.dc&&!dcOn)||(p.zk&&!zkOn)){m.visible=false;continue;}m.visible=true;
+      if((isBody&&S.body==='hidden')||(m.userData.onBody&&S.body==='hidden'&&!(f&&f.partSet.has(id))&&!(hl&&hl.on.has(id))&&!(ptSet&&ptSet.has(id))&&S.sel!==id&&S.iso!==p.s)||(p.s==='brake'&&!cv)||(p.tr&&!trOn)||(p.dc&&!dcOn)||(p.ec&&!ecOn)||(p.zk&&!zkOn)){m.visible=false;continue;}m.visible=true;
       let op=1,em=BLACK,ei=0;
       if(isBody&&S.body==='ghost')op=.1;
-      if(f){if(f.partSet.has(id)){em=fc;ei=focusSet?(focusSet.has(id)?(p.s==='brake'?.14:.32):.04):(p.s==='brake'?.05:.22);}else if(p.s!=='brake'){if(S.ctx)op=Math.min(op,.13);else if(OUTLINE.has(id)&&f.id!=='brake')op=Math.min(op,.07);else{m.visible=false;m.castShadow=false;continue;}}}
+      if(f){if(f.partSet.has(id)&&(p.ec||f.local!=='eng')){em=fc;ei=focusSet?(focusSet.has(id)?(p.s==='brake'||p.ec?.14:.32):p.ec?0:.04):(p.ec?0:p.s==='brake'?.05:.22);}else if(p.s!=='brake'){if(S.ctx)op=Math.min(op,.13);else if(OUTLINE.has(id)&&f.id!=='brake')op=Math.min(op,.07);else{m.visible=false;m.castShadow=false;continue;}}}
       else if(hl){if(hl.on.has(id)){em=hl.col;ei=.5;}else if(hl.dim.has(id)){em=hl.col;ei=.14;op=Math.min(op,.5);}else if(S.ctx)op=Math.min(op,.12);else if(OUTLINE.has(id))op=Math.min(op,.07);else{m.visible=false;m.castShadow=false;continue;}}
       else if(ptSet){if(ptSet.has(id)){em=accent;ei=.38;}else if(!isBody)op=Math.min(op,.3);}
       else if(S.sel&&!S.iso&&id!==S.sel){op=Math.min(op,isBody?.06:.32);}
       else if(S.iso){if(p.s===S.iso){em=ic;ei=.3;}else if(S.ctx)op=Math.min(op,.12);else if(OUTLINE.has(id))op=Math.min(op,.07);else{m.visible=false;m.castShadow=false;continue;}}
       if(id===S.hover){em=accent;ei=Math.max(ei,.3);}
-      if(id===S.sel){em=accent;ei=.85;op=1;}
+      if(id===S.sel){em=accent;ei=.4;op=1;}
       const o=op*mt.userData.base;const tr=o<.999;m.userData.ghost=o<.2&&!(id===S.sel);
       if(mt.transparent!==tr)mt.needsUpdate=true;
       mt.opacity=o;mt.transparent=tr;mt.depthWrite=!tr;m.castShadow=!tr;
       mt.emissive.copy(em);mt.emissiveIntensity=ei;}}
-  updateSelFX();
+  updateSelFX();if(S.lampMode)lampTick();
 }
 function readTheme(){const cs=getComputedStyle(document.documentElement);const g=n=>cs.getPropertyValue(n).trim();
-  scene.background=new THREE.Color(g('--stage')||'#D9DFE5');accent=lin(g('--accent')||'#F2B33D');
+  scene.background=new THREE.Color(S.lampMode?'#0B1016':g('--stage')||'#D9DFE5');accent=lin(g('--accent')||'#F2B33D');
   if(grid){scene.remove(grid);grid.geometry.dispose();}
-  grid=new THREE.GridHelper(40,40,lin(g('--grid1')||'#AEB8C2'),lin(g('--grid2')||'#C6CED6'));grid.material.transparent=true;grid.material.opacity=.75;grid.material.toneMapped=false;grid.position.y=.001;scene.add(grid);
+  grid=new THREE.GridHelper(40,40,lin(S.lampMode?'#25313C':g('--grid1')||'#AEB8C2'),lin(S.lampMode?'#18222B':g('--grid2')||'#C6CED6'));
+  grid.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('void main() {','varying vec3 vP;\nvoid main() {\nvP=position;');sh.fragmentShader=sh.fragmentShader.replace('void main() {','varying vec3 vP;\nvoid main() {').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=1.-smoothstep(5.,17.,length(vP.xz));');};grid.material.transparent=true;grid.material.opacity=.75;grid.material.toneMapped=false;grid.position.y=.001;scene.add(grid);
   refresh();}
 readTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readTheme);
@@ -2004,12 +2157,13 @@ function setView(k){const [t,p]=viewPos(k);flyTo(t,p);}
 const labelEls=new Map();
 function labelSpecs(){const out=[];
   if(S.flow&&S.focus==null){const f=flowById(S.flow);flowObjs.forEach((o,i)=>{const cv=o.curves[0];if(!cv)return;const v=cv.c.getPointAt(.5,new V());if(f.local)LG[f.local].localToWorld(v);out.push({key:'_n'+i,step:i,pos:v,text:String(i+1),cls:'num',bg:f.steps[i].c&&f.steps[i].c!==MECH?f.steps[i].c:f.c});});return out;}
-  if(S.flow&&S.focus!=null)flowById(S.flow).steps[S.focus].parts.forEach(id=>out.push({key:id,id,text:PARTS[id].n}));
+  if(S.flow&&S.focus!=null&&!(flowById(S.flow).local==='eng'&&stage.clientWidth<600))flowById(S.flow).steps[S.focus].parts.forEach(id=>out.push({key:id,id,text:PARTS[id].n}));
   if(S.hl&&!S.flow)S.hl.on.forEach(id=>out.push({key:id,id,text:PARTS[id].n}));
   if(S.pt&&!S.pt.end)PT[S.pt.i].parts.forEach(id=>{if(!out.some(o=>o.id===id))out.push({key:id,id,text:PARTS[id].n});});
   if(S.sel){const k=out.findIndex(o=>o.id===S.sel);if(k>=0)out.splice(k,1);out.push({key:'sel_'+S.sel,id:S.sel,text:PARTS[S.sel].n,cls:'selp'});}
   if(cutG.visible)out.push({key:'_cut',pos:brakeG.localToWorld(new V(.1,.72,.2)),text:'Drive axle brake · 2.6× size',cls:'big'});
   if(cutG.visible)out.push({key:'_cut3',pos:discG.localToWorld(new V(0,.5,0)),text:'Air disc brake · on many newer trucks',cls:'big'});
+  if(engG.visible&&stage.clientWidth>=600)out.push({key:'_eng',pos:engG.localToWorld(new V(0,.6,0)),text:'Inside the engine · cylinder 1 at the front',cls:'big'});
   if(diffG.visible)out.push({key:'_diff',pos:diffG.localToWorld(new V(0,.32,0)),text:'Differential · cutaway',cls:'big'});
   if(DK.gauge.visible)out.push({key:'_g3',pos:discG.localToWorld(new V(0,.21,.05)),text:'1/8″ min pad',cls:'warn'});
   if(cutG.visible)out.push({key:'_cut2',pos:steerCG.localToWorld(new V(.15,.2,0)),text:'Steer chamber · no parking spring',cls:'big'});
@@ -2060,31 +2214,39 @@ function discBox(){const b=new THREE.Box3();['dk_rotor','dk_caliper','dk_chamber
 function gearBox(){const b=new THREE.Box3();['df_ring','df_carrier','df_spider'].forEach(id=>b.union(partBox(id)));return b;}
 function diffBox(){const b=new THREE.Box3();['df_housing','df_side','df_pinion'].forEach(id=>b.union(partBox(id)));return b;}
 function cutBox(){const b=new THREE.Box3();['bk_drum','bk_service','bk_spring','bk_slack','st_housing','dk_rotor'].forEach(id=>b.union(partBox(id)));return b;}
-function select(id,doFly){S.sel=id;if((!S.quiz||S.quiz.done)&&!S.pt&&!S.drv)S.tab='parts';
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('sta-seen')||'[]').filter(x=>PARTS[x]));}catch(e){}
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}catch(e){}}
+const ENG_DIR=new V(.35,.42,1);
+function engBox(){const b=new THREE.Box3();['ec_block','ec_fly','ec_cam','ec_crank'].forEach(id=>b.union(partBox(id)));return b;}
+function select(id,doFly){S.sel=id;if((!S.quiz||S.quiz.done)&&!S.pt&&!S.drv){S.tab='parts';if(!S.tour)setHash(id);if(!seen.has(id)){seen.add(id);try{localStorage.setItem('sta-seen',JSON.stringify([...seen]));}catch(e){}}}
   if(doFly){if(PARTS[id].s!=='body'&&PARTS[id].s!=='brake'&&S.body==='solid')setBody('ghost');}
   refresh();
-  if(doFly){if(PARTS[id].dc){scene.updateMatrixWorld(true);flyToBox(diffBox(),2.6,DF_DIR);}else if(PARTS[id].s==='brake')flyToBox(id.startsWith('st_')?steerBox():id.startsWith('dk_')?discBox():cutBox(),id.startsWith('st_')||id.startsWith('dk_')?2.2:3,id.startsWith('dk_')?DK_DIR:BK_DIR);else flyToBox(partBox(id),3);}
+  if(doFly){if(PARTS[id].ec){scene.updateMatrixWorld(true);flyToBox(engBox(),2.4,ENG_DIR);}else if(PARTS[id].dc){scene.updateMatrixWorld(true);flyToBox(diffBox(),2.6,DF_DIR);}else if(PARTS[id].s==='brake')flyToBox(id.startsWith('st_')?steerBox():id.startsWith('dk_')?discBox():cutBox(),id.startsWith('st_')||id.startsWith('dk_')?2.2:3,id.startsWith('dk_')?DK_DIR:BK_DIR);else flyToBox(partBox(id),3);}
   render();panel.scrollTop=0;}
-function startFlow(id){exitPT(true);clearFix(true);S.flow=id;S.focus=null;S.playing=false;S.tab='flows';S.iso=null;S.sel=null;
+function calm(){S.tour=null;setExplode(0);setHood(false);if(S.lampMode)setLamps(null);if(S.engCut){S.engCut=false;document.getElementById('engBtn').setAttribute('aria-pressed',false);}}
+function startFlow(id){if(id!=='engine'&&id!=='jakein'||S.explode||S.hood||S.lampMode||S.tour)calm();exitPT(true);clearFix(true);if(S.quiz)S.quiz=null;S.flow=id;S.focus=null;S.playing=false;S.tab='flows';S.iso=null;S.sel=null;
   if(S.body==='solid'&&id!=='brake')setBody('ghost');
   const f=flowById(id);refresh();scene.updateMatrixWorld(true);buildFlow(f);
-  focusStep(0,true);
+  focusStep(0,true);setHash('flow-'+id);
   refresh();render();panel.scrollTop=0;}
 function stopFlow(){cabBags.forEach(m=>m.scale.y=1);driveBags.forEach(m=>m.scale.y=1);wiperArms.forEach(P=>P.rotation.x=PI/2);pedalG.accel.rotation.z=pedalG.brake.rotation.z=.62;S.flow=null;S.focus=null;S.playing=false;clearFlow();wheels.forEach(w=>{if(w.steer)w.g.rotation.y=0;});swSpin.rotation.z=0;refresh();render();}
 function focusStep(i,doFly){S.focus=i;S.stepT=0;applyFocus();refresh();render();
-  if(doFly&&i!=null&&flowObjs[i]){if(S.flow==='pedals'&&flowById('pedals').steps[i].press){const b=partBox('accel').union(partBox('brakepedal'));flyToBox(b,1.5,new V(-.35,.75,-1));}else if(S.flow==='disc'){flyToBox(i===5?partBox('dk_pads'):discBox(),i===5?1.8:2.4,DK_DIR);}else if(S.flow==='diff'){if(i===5){scene.updateMatrixWorld(true);flyToBox(diffBox().union(partBox('interaxle')),4,DF_DIR);}else flyToBox(i===6?diffBox():gearBox(),2.6,DF_DIR);}else if(S.flow==='steerch'){if(i===5)flyToBox(cutBox(),3,BK_DIR);else flyToBox(i===6?partBox('st_rod'):steerBox(),i===6?1.6:2.2,BK_DIR);}else if(S.flow==='brake')flyToBox(i===0||i===4||i===5?partBox('bk_spring'):i===1?partBox('bk_service'):i===3?partBox('bk_pushrod'):cutBox(),i===3?2.2:2.9,BK_DIR);else if(S.flow==='grease')flyToBox(flowObjs[i].bb,2.3,new V(.7,.75,-1));else flyToBox(flowObjs[i].bb,5.5);}}
+  if(doFly&&i!=null&&flowObjs[i]){if(flowById(S.flow).local==='eng'){scene.updateMatrixWorld(true);flyToBox(engBox(),2.4,ENG_DIR);}else if(S.flow==='pedals'&&flowById('pedals').steps[i].press){const b=partBox('accel').union(partBox('brakepedal'));flyToBox(b,1.5,new V(-.35,.75,-1));}else if(S.flow==='disc'){flyToBox(i===5?partBox('dk_pads'):discBox(),i===5?1.8:2.4,DK_DIR);}else if(S.flow==='diff'){if(i===5){scene.updateMatrixWorld(true);flyToBox(diffBox().union(partBox('interaxle')),4,DF_DIR);}else flyToBox(i===6?diffBox():gearBox(),2.6,DF_DIR);}else if(S.flow==='steerch'){if(i===5)flyToBox(cutBox(),3,BK_DIR);else flyToBox(i===6?partBox('st_rod'):steerBox(),i===6?1.6:2.2,BK_DIR);}else if(S.flow==='brake')flyToBox(i===0||i===4||i===5?partBox('bk_spring'):i===1?partBox('bk_service'):i===3?partBox('bk_pushrod'):cutBox(),i===3?2.2:2.9,BK_DIR);else if(S.flow==='grease')flyToBox(flowObjs[i].bb,2.3,new V(.7,.75,-1));else flyToBox(flowObjs[i].bb,5.5);}}
 function setIso(k){exitPT(true);clearFix(true);S.iso=S.iso===k?null:k;if(S.iso&&S.flow)stopFlow();if(S.iso&&S.body==='solid')setBody('ghost');refresh();render();}
 
 /* ---------- quiz ---------- */
 let best=null;try{best=JSON.parse(localStorage.getItem('sta-best')||'null');}catch(e){}
-function startQuiz(){exitDrive(true);exitPT(true);clearFix(true);if(S.flow)stopFlow();S.sel=null;S.iso=null;setCut(false);setBody('ghost');
-  const locs=shuffle(LOC).slice(0,5).map(id=>({type:'loc',id}));
-  const mcs=shuffle(MC).slice(0,5).map(q=>({type:'mc',q:q.q,e:q.e,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))}));
-  S.quiz={list:shuffle(locs.concat(mcs)),i:0,score:0,answered:false,pick:null,done:false};S.tab='quiz';setView('iso');refresh();render();}
-function answerLoc(id){const z=S.quiz,q=z.list[z.i];z.answered=true;z.pick=id;if(id===q.id)z.score++;S.sel=q.id;refresh();flyToBox(partBox(q.id),3.2);render();}
-function answerMc(k){const z=S.quiz,q=z.list[z.i];z.answered=true;z.pick=k;if(q.opts[k].ok)z.score++;render();}
+let miss=new Set();try{miss=new Set(JSON.parse(localStorage.getItem('sta-miss')||'[]'));}catch(e){}
+function mark(k,ok){if(ok)miss.delete(k);else miss.add(k);try{localStorage.setItem('sta-miss',JSON.stringify([...miss]));}catch(e){}}
+function startQuiz(only){calm();only=only===true;exitDrive(true);exitPT(true);clearFix(true);if(S.flow)stopFlow();S.sel=null;S.iso=null;setCut(false);setBody('ghost');
+  const mL=LOC.filter(x=>miss.has('p:'+x)),mQ=MC.filter(x=>miss.has('q:'+x.q));const mix=(m,all,n)=>only?shuffle(m).slice(0,n):shuffle(m).slice(0,2).concat(shuffle(all.filter(x=>!m.includes(x)))).slice(0,n);
+  const locs=mix(mL,LOC,5).map(id=>({type:'loc',id}));
+  const mcs=mix(mQ,MC,only?10-locs.length:5).map(q=>({type:'mc',q:q.q,e:q.e,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))}));
+  S.quiz={list:shuffle(locs.concat(mcs)),i:0,score:0,answered:false,pick:null,done:false,only};S.tab='quiz';setView('iso');refresh();render();}
+function answerLoc(id){const z=S.quiz,q=z.list[z.i];z.answered=true;z.pick=id;if(id===q.id)z.score++;mark('p:'+q.id,id===q.id);S.sel=q.id;refresh();flyToBox(partBox(q.id),3.2);render();}
+function answerMc(k){const z=S.quiz,q=z.list[z.i];z.answered=true;z.pick=k;if(q.opts[k].ok)z.score++;mark('q:'+q.q,q.opts[k].ok);render();}
 function nextQ(){const z=S.quiz;z.i++;z.answered=false;z.pick=null;S.sel=null;
-  if(z.i>=z.list.length){z.done=true;if(best==null||z.score>best){best=z.score;try{localStorage.setItem('sta-best',JSON.stringify(best));}catch(e){}}}
+  if(z.i>=z.list.length){z.done=true;if(z.list.length===10&&!z.only&&(best==null||z.score>best)){best=z.score;try{localStorage.setItem('sta-best',JSON.stringify(best));}catch(e){}}}
   else if(z.list[z.i].type==='loc')setView('iso');
   refresh();render();}
 
@@ -2109,7 +2271,7 @@ function updateGaugeVis(){const it=S.pt&&!S.pt.end?PT[S.pt.i]:null;const on=!!(i
 function ribbonFit(){const de=!dashEl.hidden;const on=S.flow==='regen'||!gaugeEl.hidden||de;ribbon.style.right=on?`${((de?dashEl.offsetWidth:gaugeEl.offsetWidth)||214)+24}px`:'';}
 function ptBox(it){const b=new THREE.Box3();it.parts.forEach(id=>b.union(partBox(id)));return b;}
 function startPT(i){clearFix(true);if(S.flow)stopFlow();S.quiz=null;S.iso=null;S.sel=null;if(S.cut)setCut(false);
-  S.pt={i:0,done:new Set(),def:new Set(),end:false,run:null};S.tab='pretrip';gotoPT(i||0);}
+  calm();S.pt={i:0,done:new Set(),def:new Set(),end:false,run:null};S.tab='pretrip';gotoPT(i||0);}
 function gotoPT(i){const P=S.pt;P.i=i;P.end=false;const it=PT[i];setBody(it.body||'ghost');S.sel=null;
   P.run=it.sim?{key:it.sim,t0:performance.now(),done:false,res:''}:null;
   refresh();scene.updateMatrixWorld(true);flyToBox(ptBox(it),it.dir==='cab'?5:4.4,new V(...PT_DIR[it.dir||'eng']));
@@ -2145,7 +2307,7 @@ function setDash(d,where){if(!d){dashEl.hidden=true;stage.classList.toggle('gaug
   document.getElementById('dWhere').textContent=where||'';
   const ks=Object.keys(v.lamps);document.getElementById('dLamps').innerHTML=ks.length?ks.map(k=>`<span class="lamp ${DLAMP[k][1]} on ${v.lamps[k]==='flash'?'flash':''}">${DLAMP[k][0]}</span>`).join(''):'<span class="nolamp">No warning lamps</span>';
   ribbonFit();}
-function startDrive(){exitPT(true);if(S.flow)stopFlow();S.quiz=null;S.iso=null;S.sel=null;if(S.cut)setCut(false);S.fix=null;
+function startDrive(){calm();exitPT(true);if(S.flow)stopFlow();S.quiz=null;S.iso=null;S.sel=null;if(S.cut)setCut(false);S.fix=null;
   if(!S.drv)S.prevCtx=S.ctx;S.ctx=true;setBody('ghost');let mile=0;
   const list=shuffle(DRIVE).slice(0,10).map(sc=>{mile+=6+Math.floor(Math.random()*34);return{sc,mile,opts:shuffle(sc.o.map(o=>({t:o[0],g:o[1],w:o[2]}))),pick:null};});
   S.drv={list,i:0,pts:0,done:false};S.tab='quiz';showScenario();}
@@ -2177,12 +2339,12 @@ const HL_COL=lin('#E8552F'), HL_COL2=lin('#F2B33D');
 function setHL(on,dim,col,fly){S.hl={on:new Set(on),dim:new Set(dim||[]),col:col||HL_COL};S.sel=null;refresh();
   if(fly){const b=new THREE.Box3();new Set([...on,...(dim||[])]).forEach(id=>b.union(partBox(id)));scene.updateMatrixWorld(true);flyToBox(b,4.2);}}
 function clearFix(silent){exitDrive(true);S.fix=null;if(S.hl){S.hl=null;if(!silent)refresh();}}
-function openTree(i){exitDrive(true);if(S.flow)stopFlow();exitPT(true);S.iso=null;S.fix={type:'tree',i,c:null};
+function openTree(i){calm();exitDrive(true);if(S.flow)stopFlow();exitPT(true);S.iso=null;S.fix={type:'tree',i,c:null};
   const all=[...new Set(FIX[i].causes.flatMap(c=>c[2]))];setHL([],all,HL_COL2,true);render();panel.scrollTop=0;}
 function pickCause(k){const z=S.fix;z.c=k;const all=[...new Set(FIX[z.i].causes.flatMap(c=>c[2]))];const on=FIX[z.i].causes[k][2];
   setHL(on,all.filter(x=>!on.includes(x)),HL_COL,true);render();}
 let chainTimer=null;
-function openChain(i){exitDrive(true);if(S.flow)stopFlow();exitPT(true);S.iso=null;S.fix={type:'chain',i,step:-1};
+function openChain(i){calm();exitDrive(true);if(S.flow)stopFlow();exitPT(true);S.iso=null;S.fix={type:'chain',i,step:-1};
   const all=[...new Set(WHATIF[i].ch.flatMap(c=>c[2]))];setHL([],all,HL_COL2,true);render();panel.scrollTop=0;playChain();}
 function playChain(){clearTimeout(chainTimer);const z=S.fix;if(!z||z.type!=='chain')return;z.step=-1;
   const tick=()=>{if(!S.fix||S.fix!==z)return;z.step++;const w=WHATIF[z.i];if(z.step>=w.ch.length){render();return;}
@@ -2191,7 +2353,8 @@ function playChain(){clearTimeout(chainTimer);const z=S.fix;if(!z||z.type!=='cha
   chainTimer=setTimeout(tick,reduce?100:900);}
 function renderFix(){const z=S.fix;let h='';
   const link=`<a class="btn" href="${SITE}" target="_blank" rel="noopener">Open the full Troubleshooter ↗</a>`;
-  if(!z){h+=`<h2>Troubleshoot</h2><p>From your CMJ Heavy-Duty Masterclass. Pick a symptom to see where to look on the truck, cheapest checks first. For the full question-by-question diagnosis, use the Troubleshooter on the Masterclass site.</p><div class="row">${link}</div>
+  if(z&&z.type==='lamp')return renderLamp();
+  if(!z){h+=`<h2>Something wrong?</h2><p>Start with what you see: a dash light, or how the truck acts.</p><div class="label">A dash light is on</div><div class="flist">${lampCards(MORE.lamps)}</div><h2 style="margin-top:28px">Troubleshoot</h2><p>Pick a symptom to see where to look on the truck, cheapest checks first. For the full question-by-question diagnosis, use the Troubleshooter on the Masterclass site.</p><div class="row">${link}</div>
     <div class="label">Pick your symptom</div><div class="flist">${FIX.map((f,i)=>`<button class="fcard" data-fix="${i}"><span class="dot" style="--c:var(--no)"></span><b>${f.t}</b><em>${f.causes.length} causes</em><small>${f.sys} · ${f.d}</small></button>`).join('')}</div>
     <div class="label" style="margin-top:22px">What happens if…</div><p>Watch a small problem travel through the truck. This is why little things become big bills.</p><div class="flist" style="margin-top:10px">${WHATIF.map((w,i)=>`<button class="fcard" data-chain="${i}"><span class="dot" style="--c:#E8A21A"></span><b>${w.t}…</b><em>${w.ch.length} steps</em></button>`).join('')}</div>`;return h;}
   if(z.type==='tree'){const f=FIX[z.i];
@@ -2242,29 +2405,72 @@ function regenTick(){const on=S.flow==='regen';if(rp.hidden===on){rp.hidden=!on;
 /* ================= Panel ================= */
 const flowsWith=id=>FLOWS.filter(f=>f.partSet.has(id));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function partDetail(id,backLabel){const p=PARTS[id],sy=SYS[p.s];const fl=flowsWith(id);
-  let h=backLabel?`<button class="back" data-act="list">← ${backLabel}</button>`:'';
+const PORD=()=>SYS_ORDER.flatMap(k=>Object.keys(PARTS).filter(id=>PARTS[id].s===k));
+const CHN={drivetrain:'Drivetrain',cooling:'The Cooling System',fuel:'The Fuel System',air:'Air Intake & Turbocharging',aftertreatment:'EGR & Aftertreatment',brakes:'Air Brakes',electrical:'Electrical & Charging',sensors:'Sensors & the ECM',hvac:'HVAC & Climate Systems',pm:'PM Schedules & Checklists',dot:'DOT Compliance',suspension:'Suspension, Steering & Wheel End',detroit:'Detroit DD13 / DD15',lube:'Lubrication',chassisadv:'Advanced Chassis, Tires & Alignment',trailer:'Trailer & Reefer Systems',networks:'Vehicle Networks',adas:'ADAS & Electronic Safety',economics:'Fleet Economics',diesel:'Diesel Fundamentals'};
+function lampButtons(){return `<div class="label">Turn them on</div><div class="lampset">${Object.keys(LAMP_MODES).map(k=>`<button class="btn" data-lamps="${k}" aria-pressed="${S.lampMode===k}">${LAMP_MODES[k][0]}</button>`).join('')}<button class="btn" data-lamps="">Off</button></div>`;}
+function partDetail(id,backLabel){const p=PARTS[id],sy=SYS[p.s],k=KB[id]||{};const fl=flowsWith(id);
+  let h=backLabel?`<div class="pnav"><button class="back" data-act="list">← ${backLabel}</button><div><button class="btn" data-act="pprev" aria-label="Previous part">←</button><button class="btn" data-act="pnext" aria-label="Next part">→</button></div></div>`:'';
   h+=`<div class="sys"><span class="dot" style="--c:${sy.c}"></span>${sy.n}</div><h2>${p.n}</h2>
-    <div class="simple"><div class="label">In simple words</div><p>${SIMPLE[id]}</p></div>
-    <div class="label">How it works</div><p>${p.d}</p>
-    <div class="label">Pre-trip / PM check</div><p class="check">${p.c}</p>`;
+    <div class="simple"><div class="label">In simple words</div><p>${SIMPLE[id]}</p></div>`;
+  if(k.w)h+=`<div class="label">Why the truck needs it</div><p>${k.w}</p>`;
+  h+=`<div class="label">How it works</div><p>${p.d}</p>`;
+  if(id==='lights')h+=lampButtons();
   if(fl.length)h+=`<div class="label">Watch it work</div><div class="chips">${fl.map(f=>`<button class="chipbtn" data-flow="${f.id}"><span class="dot" style="--c:${f.c}"></span>${f.n}</button>`).join('')}</div>`;
+  if(k.y)h+=`<div class="label">Warning signs</div><ul class="signs">${k.y.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  h+=`<div class="label">What to check</div><p class="check">${p.c}</p>`;
+  if(k.x)h+=`<div class="stopbox"><b>STOP · STAY SAFE</b><p>${k.x}</p></div>`;
+  if(k.r)h+=`<div class="label">Works together with</div><div class="chips">${k.r.map(x=>`<button class="chipbtn" data-part="${x}"><span class="dot" style="--c:${SYS[PARTS[x].s].c}"></span>${PARTS[x].n}</button>`).join('')}</div>`;
+  const ch=k.h||KCH[p.s];if(ch)h+=`<a class="learn" href="/${ch}"><span style="flex:1">${CHN[ch]||'Masterclass'}<small>Read the full Masterclass chapter</small></span>→</a>`;
   return h;}
+/* ---------- guided tour ---------- */
+function startTour(){if(S.flow)stopFlow();exitPT(true);clearFix(true);calm();S.quiz=null;S.iso=null;if(S.cut)setCut(false);S.tour={i:0};S.tab='parts';setHash('tour');tourStop(0);}
+function tourStop(i){S.tour.i=i;const [id,body]=MORE.tour[i];S.sel=id;setBody(body);scene.updateMatrixWorld(true);
+  if(id==='hood')setView('iso');else{const c=partBox(id).getCenter(new V());flyToBox(id==='steertires'||id==='drivetires'||id==='drivechambers'?new THREE.Box3().setFromObject(PARTS[id].meshes[0].parent===truck?PARTS[id].meshes[0]:PARTS[id].meshes[0].parent):partBox(id),4.4,new V(c.x>1.5?.8:-.35,.55,c.z>.4?1:-1));}
+  refresh();render();panel.scrollTop=0;}
+function endTour(){S.tour=null;S.sel=null;setHash('');setBody('solid');setView('iso');refresh();render();}
+function renderTour(){const i=S.tour.i,T=MORE.tour,[id,,t,d]=T[i];
+  return `<div class="qprog"><span>Stop ${i+1} of ${T.length}</span><span>First tour</span></div><div class="qbar"><i style="width:${(i+1)/T.length*100}%"></i></div><h2>${t}</h2><p class="sit">${d}</p>
+   <div class="row"><button class="btn" data-act="tprev" ${i?'':'disabled'}>← Back</button><button class="btn primary" data-act="tnext">${i===T.length-1?'Finish':'Next stop →'}</button></div>
+   <div class="row"><button class="btn" data-part="${id}" data-more="1">More about the ${PARTS[id].n.toLowerCase().replace('detroit dd15','Detroit DD15').replace('detroit dt12','Detroit DT12').replace(/^def /,'DEF ').replace('doc + dpf','DPF')}</button><button class="btn" data-act="tend">End tour</button></div>`;}
+/* ---------- dash lights ---------- */
+const LC={red:['#D8352A','#fff'],amb:['#F0A81C','#1B1303'],blue:['#2F6FD1','#fff'],grn:['#22875A','#fff']};
+function openLamp(i){calm();exitDrive(true);if(S.flow)stopFlow();exitPT(true);S.quiz=null;S.iso=null;S.tab='fix';if(S.body==='solid')setBody('ghost');S.fix={type:'lamp',i};setHash('light-'+MORE.lamps[i].id);setHL(MORE.lamps[i].p,[],lin(LC[MORE.lamps[i].c][0]),true);render();panel.scrollTop=0;}
+function renderLamp(){const L=MORE.lamps[S.fix.i],c=LC[L.c];return `<button class="back" data-act="fixhome">← All problems</button><div><span class="lampbig" style="--c:${c[0]};--k:${c[1]}">${L.n}</span></div><h2>${L.t}</h2><p>${L.m}</p>
+  <div class="label">What to do</div><ol class="look">${L.f.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="label">Parts to look at</div><div class="chips">${L.p.map(x=>`<button class="chipbtn" data-part="${x}"><span class="dot" style="--c:${SYS[PARTS[x].s].c}"></span>${PARTS[x].n}</button>`).join('')}</div>
+  ${L.w?`<div class="label">Watch the system</div><div class="chips"><button class="chipbtn" data-flow="${L.w}"><span class="dot" style="--c:${flowById(L.w).c}"></span>${flowById(L.w).n}</button></div>`:''}
+  <p class="meta" style="margin-top:18px">Lamp names, colors and steps differ between trucks. Your driver’s manual has the final word.</p>`;}
+const lampCards=ls=>ls.map(L=>`<button class="fcard lampcard" data-lamp="${MORE.lamps.indexOf(L)}"><span class="pip" style="--c:${LC[L.c][0]}"></span><b>${L.n}</b><em>${L.t}</em><small>${L.m}</small></button>`).join('');
+/* ---------- search over everything ---------- */
+const SYN={doors:'cab',gas:'fuel diesel',antifreeze:'coolant',adblue:'def',muffler:'dpf stack',breaks:'brake',tyre:'tire',tires:'tire','5th':'fifth',jake:'engine brake','a/c':'a/c hvac',ac:'a/c',generator:'alternator',hose:'gladhands',smoke:'smoke dpf',noise:'whine clunk hiss knock',leak:'leak drip'};
+function matcher(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean).map(x=>[x].concat((SYN[x]||'').split(' ').filter(Boolean)));return t=>{t=t.toLowerCase();return w.every(a=>a.some(x=>t.includes(x)));};}
+const FGROUP=[['Engine & exhaust',['engine','jakein','fuel','exhaust','def','regen','cool','oil']],['Brakes & air',['air','brake','steerch','disc','wheelend']],['Moving & steering',['power','diff','steer','pedals','airsusp','cabsusp','grease']],['Trailer',['couple']],['Electrical, sensors & comfort',['elec','can','sensors','hvac','wash']]];
+const fcard=f=>`<button class="fcard" data-flow="${f.id}"><span class="dot" style="--c:${f.c}"></span><b>${f.n}</b><em>${f.steps.length} steps</em><small>${f.b}</small></button>`;
 function render(){
   let h=`<div class="tabs" role="tablist">${[['parts','Parts'],['flows','Flows'],['pretrip','Pre-trip'],['fix','Fix'],['quiz','Test']].map(([t,l])=>`<button role="tab" data-tab="${t}" aria-selected="${S.tab===t}">${l}</button>`).join('')}</div>`;
   if(S.tab==='parts'){
-    if(S.sel)h+=partDetail(S.sel,'All parts');
+    if(S.tour)h+=renderTour();
+    else if(S.sel)h+=partDetail(S.sel,'All parts');
     else{
-      h+=`<input class="search" id="q" type="search" placeholder="Find a part (e.g. relay valve, DPF)" value="${esc(S.q)}" aria-label="Find a part">`;
-      const q=S.q.trim().toLowerCase();let any=false;
-      SYS_ORDER.forEach(k=>{const ids=Object.keys(PARTS).filter(id=>PARTS[id].s===k&&(!q||PARTS[id].n.toLowerCase().includes(q)||PARTS[id].d.toLowerCase().includes(q)));
+      h+=`<input class="search" id="q" type="search" placeholder="Search parts, problems, lights…" value="${esc(S.q)}" aria-label="Search parts, problems and dash lights"><!--top-->`;
+      const q=S.q.trim();let any=false;const M_=matcher(q),tot=Object.keys(PARTS).length;
+      if(!q)h+=`<button class="bigcard tourcard" data-act="tour"><b>New here? Take the tour</b><small>${MORE.tour.length} short stops around the truck, in plain words.</small></button><div class="seenbar"><span>${seen.size} of ${tot} parts explored</span><div class="qbar"><i style="width:${seen.size/tot*100}%"></i></div></div>`;
+      const pText=id=>{const k=KB[id]||{};return PARTS[id].n+' '+SYS[PARTS[id].s].n+' '+(SIMPLE[id]||'')+' '+PARTS[id].d+' '+(k.y||[]).join(' ');};
+      SYS_ORDER.forEach(k=>{const ids=Object.keys(PARTS).filter(id=>PARTS[id].s===k&&(!q||M_(pText(id))));
         if(!ids.length)return;any=true;
-        h+=`<div class="group"><button class="ghead" data-iso="${k}" aria-pressed="${S.iso===k}"><span class="dot" style="--c:${SYS[k].c}"></span>${SYS[k].n}<em>${S.iso===k?'Show all':'Show only this'}</em></button>${ids.map(id=>`<button class="item" data-part="${id}">${PARTS[id].n}</button>`).join('')}</div>`;});
+        h+=`<div class="group"><button class="ghead" data-iso="${k}" aria-pressed="${S.iso===k}"><span class="dot" style="--c:${SYS[k].c}"></span>${SYS[k].n}<em>${S.iso===k?'Show all':'Show only this'}</em></button>${ids.sort((a,b)=>q?(M_(PARTS[b].n)-M_(PARTS[a].n)):0).map(id=>`<button class="item" data-part="${id}">${PARTS[id].n}${seen.has(id)?'<span class="tick" title="You opened this one">✓</span>':''}</button>`).join('')}</div>`;});
+      if(q){const fs=FLOWS.filter(f=>M_(f.n+' '+f.b+' '+f.steps.map(x=>x.t).join(' '))),ls=MORE.lamps.filter(L=>M_(L.n+' '+L.m)),xs=FIX.map((f,i)=>[f,i]).filter(([f])=>M_(f.t+' '+f.d+' '+f.sys));
+        const nm=Object.keys(PARTS).filter(id=>M_(PARTS[id].n));
+        let top='';if(nm.length)top+=`<div class="label">Best matches</div>${nm.slice(0,6).map(id=>`<button class="item" data-part="${id}"><span class="dot" style="--c:${SYS[PARTS[id].s].c}"></span>${PARTS[id].n}</button>`).join('')}`;
+        if(ls.length)top+=`<div class="label">Dash lights</div><div class="flist">${lampCards(ls.slice(0,3))}</div>`;
+        if(xs.length)top+=`<div class="label">Problems</div><div class="flist">${xs.slice(0,3).map(([f,i])=>`<button class="fcard" data-fix="${i}"><span class="dot" style="--c:var(--no)"></span><b>${f.t}</b><em>${f.causes.length} causes</em><small>${f.d}</small></button>`).join('')}</div>`;
+        if(fs.length)top+=`<div class="label">Watch it move</div><div class="flist">${fs.slice(0,4).map(fcard).join('')}</div>`;
+        if(top){any=true;h=h.replace('<!--top-->',top+'<div class="label" style="margin-top:22px">Every part that mentions it</div>');}}
       if(!any)h+=`<p class="empty">No part matches “${esc(S.q)}”.</p>`;
     }
   }else if(S.tab==='flows'){
     const f=S.flow?flowById(S.flow):null;
-    if(!f){h+=`<div class="flist">${FLOWS.map(f=>`<button class="fcard" data-flow="${f.id}"><span class="dot" style="--c:${f.c}"></span><b>${f.n}</b><em>${f.steps.length} steps</em><small>${f.b}</small></button>`).join('')}</div>`;}
+    if(!f){h+=`<h2>Watch it move</h2><p>Pick a system. The truck fades away and you see only what matters, one step at a time.</p>`+FGROUP.map(([t,ids])=>`<div class="label">${t}</div><div class="flist">${ids.map(flowById).filter(Boolean).map(fcard).join('')}</div>`).join('');}
     else{h+=`<button class="back" data-act="flows">← All flows</button>
       <div class="fhead"><span class="dot" style="--c:${f.c}"></span><h2>${f.n}</h2></div>
       ${FLOW_SIMPLE[f.id]?`<div class="simple"><div class="label">In simple words</div><p>${FLOW_SIMPLE[f.id]}</p></div>`:''}
@@ -2279,11 +2485,11 @@ function render(){
     if(S.drv){h+=renderDrive();}
     else if(!z){h+=`<h2>Test yourself</h2>
       <button class="bigcard" data-act="drive"><b>Driving test</b><small>10 random situations on the road, at the dock and in the yard: warning lamps, breakdowns, coupling, weather. Pick what you would do. ${driveBest!=null?`Your best: ${driveBest}%.`:''}</small></button>
-      <button class="bigcard" data-act="quiz"><b>Parts quiz</b><small>Ten questions: five where you find the part on the truck, five on specs and how systems work. ${best!=null?`Your best: ${best} / 10.`:''}</small></button>`;}
+      <button class="bigcard" data-act="quiz"><b>Parts quiz</b><small>Ten questions: five where you find the part on the truck, five on specs and how systems work. ${best!=null?`Your best: ${best} / 10.`:''}</small></button>${miss.size?`<button class="bigcard" data-act="missed"><b>Practice my misses</b><small>${miss.size} ${miss.size===1?'question':'questions'} you got wrong before. Get one right and it leaves this list.</small></button>`:''}`;}
     else if(z.done){const pct=z.score/z.list.length;
       h+=`<div class="label">Result</div><div class="score">${z.score} / ${z.list.length}</div>
       <p>${pct===1?'Perfect run. You know this truck.':pct>=.7?'Solid. Review the misses in the Parts tab.':'Worth another lap. Try the flows first, then retake it.'}</p>
-      <div class="row"><button class="btn primary" data-act="quiz">Try again</button><button class="btn" data-tab="flows">Go to flows</button></div>${best!=null?`<p class="meta">Your best: ${best} / 10</p>`:''}`;}
+      <div class="row"><button class="btn primary" data-act="quiz">Try again</button>${miss.size?'<button class="btn" data-act="missed">Practice my misses</button>':''}<button class="btn" data-tab="flows">Go to flows</button></div>${best!=null?`<p class="meta">Your best: ${best} / 10</p>`:''}`;}
     else{const q=z.list[z.i];
       h+=`<div class="qprog"><span>Question ${z.i+1} of ${z.list.length}</span><span>Score ${z.score}</span></div><div class="qbar"><i style="width:${(z.i/z.list.length)*100}%"></i></div>`;
       if(q.type==='loc'){h+=`<p class="qq">Find the <span style="color:var(--accent)">${PARTS[q.id].n}</span>.</p>`;
@@ -2294,7 +2500,7 @@ function render(){
         if(z.answered){const ok=q.opts[z.pick].ok;h+=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':'Not quite'}</b>${q.e}</div>`;}}
       h+=`<div class="row"><button class="btn primary" data-act="next" ${z.answered?'':'disabled'}>${z.i===z.list.length-1?'See result':'Next question'}</button><button class="btn" data-act="quitquiz">Quit</button></div>`;}
   }
-  h+=`<p class="note">Simplified 6×4 sleeper tractor with a Detroit DD15 engine and DT12 transmission in a typical North American layout; exact positions vary by make, model and spec. Pressures, temperatures and limits are typical values. Your OEM manual and FMCSA rules govern.</p>`;
+  h+=`<p class="note">This is a teaching model of a 6×4 sleeper tractor with a Detroit DD15 engine and DT12 gearbox. Shapes are simplified, and part locations and numbers differ from truck to truck. Always use the service information for your truck and the current FMCSA rules. Not yet reviewed by a certified technician.</p>`;
   panel.innerHTML=h;
   const pa=document.getElementById('ptall');if(pa)pa.addEventListener('toggle',()=>{S.ptOpen=pa.open;});
   const q=document.getElementById('q');if(q)q.addEventListener('input',e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos);});
@@ -2308,14 +2514,22 @@ function updateRibbon(){let html='';
   else if(z&&!z.done){const q=z.list[z.i];html=`<span class="dot" style="--c:var(--accent)"></span><div><b>Quiz ${z.i+1} / ${z.list.length}</b><br><small>${q.type==='loc'?(z.answered?'Answer shown in the panel':`Click the ${esc(PARTS[q.id].n)}`):'Answer in the panel'}</small></div>`;}
   else if(S.flow){const f=flowById(S.flow),st=S.focus!=null?f.steps[S.focus]:null;
     html=`<span class="dot" style="--c:${f.c}"></span><div><b>${f.n}</b><br><small>${st?`Step ${S.focus+1} of ${f.steps.length}: ${st.t}`:`Overview · tap a number to open that step`}</small></div><button class="btn" data-act="ctx">${S.ctx?'System only':'Show truck'}</button><button class="btn" data-act="stop">Stop</button><button class="btn nb" data-act="fprev" ${S.focus==null||S.focus===0?'disabled':''} aria-label="Previous step">←</button><button class="btn primary nn" data-act="fnext" aria-label="Next step">${S.focus==null?'Start':S.focus===f.steps.length-1?'Done':'Next →'}</button>`;}
+  else if(S.tour){const T=MORE.tour,i=S.tour.i;html=`<span class="dot" style="--c:var(--accent)"></span><div><b>${esc(T[i][2])}</b><br><small>Stop ${i+1} of ${T.length}</small></div><button class="btn nb" data-act="tprev" ${i?'':'disabled'} aria-label="Previous stop">←</button><button class="btn primary nn" data-act="tnext">${i===T.length-1?'Finish':'Next →'}</button>`;}
+  else if(S.fix&&S.fix.type==='lamp'){const L=MORE.lamps[S.fix.i];html=`<span class="dot" style="--c:${LC[L.c][0]}"></span><div><b>${esc(L.n)}</b><br><small>${esc(L.t)}</small></div><button class="btn" data-act="fixhome">Clear</button>`;}
   else if(S.fix){const z=S.fix;const ttl=z.type==='tree'?FIX[z.i].t:WHATIF[z.i].t+'…';const sub=z.type==='tree'?(z.c==null?'All suspect parts shown':FIX[z.i].causes[z.c][0]):(z.step>=0&&z.step<WHATIF[z.i].ch.length?`Step ${z.step+1}: ${WHATIF[z.i].ch[z.step][0]}`:'');
     html=`<span class="dot" style="--c:var(--no)"></span><div><b>${esc(ttl)}</b><br><small>${esc(sub)}</small></div><button class="btn" data-act="ctx">${S.ctx?'System only':'Show truck'}</button><button class="btn" data-act="fixhome">Clear</button>`;}
   else if(S.iso){html=`<span class="dot" style="--c:${SYS[S.iso].c}"></span><div><b>${SYS[S.iso].n}</b><br><small>${S.ctx?'Rest of the truck faded':'Shown on its own'}</small></div><button class="btn" data-act="ctx">${S.ctx?'System only':'Show truck'}</button><button class="btn" data-act="isoclear">Show all</button>`;}
   ribbon.hidden=!html;hint.hidden=!!html;ribbon.innerHTML=html;ribbonFit();}
 function onAct(a){
-  if(a==='list'){S.sel=null;refresh();render();}
-  else if(a==='flows'||a==='stop'){stopFlow();}
-  else if(a==='all'){S.playing=false;focusStep(null,false);if(S.flow==='brake'||S.flow==='steerch'||S.flow==='disc')flyToBox(cutBox(),3,BK_DIR);else if(S.flow==='diff')flyToBox(diffBox(),2.6,DF_DIR);else{const b=new THREE.Box3();flowObjs.forEach(o=>b.union(o.bb));flyToBox(b,6);}}
+  if(a==='list'){S.sel=null;setHash('');refresh();render();}
+  else if(a==='tour')startTour();
+  else if(a==='tnext'){if(S.tour.i<MORE.tour.length-1)tourStop(S.tour.i+1);else endTour();}
+  else if(a==='tprev'){if(S.tour.i>0)tourStop(S.tour.i-1);}
+  else if(a==='tend')endTour();
+  else if(a==='pprev'||a==='pnext'){const o=PORD(),i=o.indexOf(S.sel);select(o[(i+(a==='pnext'?1:-1)+o.length)%o.length],true);}
+  else if(a==='missed')startQuiz(true);
+  else if(a==='flows'||a==='stop'){stopFlow();setHash('');}
+  else if(a==='all'){S.playing=false;focusStep(null,false);if(S.flow==='brake'||S.flow==='steerch'||S.flow==='disc')flyToBox(cutBox(),3,BK_DIR);else if(flowById(S.flow).local==='eng')flyToBox(engBox(),2.4,ENG_DIR);else if(S.flow==='diff')flyToBox(diffBox(),2.6,DF_DIR);else{const b=new THREE.Box3();flowObjs.forEach(o=>b.union(o.bb));flyToBox(b,6);}}
   else if(a==='fnext'){const f=flowById(S.flow);S.playing=false;if(S.focus==null)focusStep(0,true);else if(S.focus<f.steps.length-1)focusStep(S.focus+1,true);else{focusStep(null,false);onAct('all');}}
   else if(a==='fprev'){S.playing=false;if(S.focus>0)focusStep(S.focus-1,true);}
   else if(a==='play'){if(S.playing){S.playing=false;render();}else{S.playing=true;focusStep(S.focus==null?0:S.focus,true);}}
@@ -2325,7 +2539,7 @@ function onAct(a){
   else if(a==='drive')startDrive();
   else if(a==='dnext')nextDrive();
   else if(a==='driveexit'){exitDrive(false);setView('iso');}
-  else if(a==='fixhome'){clearTimeout(chainTimer);clearFix(false);render();}
+  else if(a==='fixhome'){clearTimeout(chainTimer);clearFix(false);setHash('');render();}
   else if(a==='chainplay'){playChain();}
   else if(a==='ptstart')startPT(0);
   else if(a==='ptok')ptNext(false);
@@ -2339,13 +2553,15 @@ function onAct(a){
 panel.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.tab){S.tab=t.dataset.tab;render();return;}
   if(t.dataset.iso){setIso(t.dataset.iso);return;}
-  if(t.dataset.part){select(t.dataset.part,true);return;}
+  if(t.dataset.part){S.tour=null;clearTimeout(chainTimer);if(S.fix)clearFix(true);if(S.flow){const id=t.dataset.part;stopFlow();select(id,true);return;}select(t.dataset.part,true);return;}
+  if(t.dataset.lamp!=null){openLamp(+t.dataset.lamp);return;}
+  if(t.dataset.lamps!=null){setLamps(t.dataset.lamps||null);return;}
   if(t.dataset.flow){startFlow(t.dataset.flow);return;}
   if(t.dataset.step!=null){S.playing=false;focusStep(+t.dataset.step,true);return;}
   if(t.dataset.opt!=null){answerMc(+t.dataset.opt);return;}
   if(t.dataset.dopt!=null){answerDrive(+t.dataset.dopt);return;}
   if(t.dataset.review){const fid=t.dataset.review;exitDrive(true);startFlow(fid);return;}
-  if(t.dataset.fix!=null){openTree(+t.dataset.fix);return;}
+  if(t.dataset.fix!=null){S.tab='fix';openTree(+t.dataset.fix);return;}
   if(t.dataset.cause!=null){pickCause(+t.dataset.cause);return;}
   if(t.dataset.chain!=null){openChain(+t.dataset.chain);return;}
   if(t.dataset.ptgo!=null){const i=+t.dataset.ptgo;if(!S.pt)startPT(i);else gotoPT(i);return;}
@@ -2361,8 +2577,26 @@ ribbon.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.d
 document.querySelectorAll('[data-body]').forEach(b=>b.addEventListener('click',()=>setBody(b.dataset.body)));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 document.getElementById('diffBtn').addEventListener('click',()=>{S.diffCut=!S.diffCut;document.getElementById('diffBtn').setAttribute('aria-pressed',S.diffCut);refresh();if(S.diffCut){scene.updateMatrixWorld(true);flyToBox(diffBox(),2.6,DF_DIR);}});
+const $=id=>document.getElementById(id);
+$('paints').innerHTML=PAINTS.map(([n,c],i)=>`<button class="sw" title="${n}" aria-label="${n} paint" aria-pressed="${!i}" style="--c:${c}"><b></b></button>`).join('');
+document.querySelectorAll('.sw').forEach((b,i)=>b.addEventListener('click',()=>setPaint(i)));
+try{const p0=+localStorage.getItem('sta-paint');if(p0>0&&PAINTS[p0])setPaint(p0);}catch(e){}
+$('hoodBtn').addEventListener('click',()=>{const on=!S.hood;if(on){if(S.flow)stopFlow();if(S.lampMode)setLamps(null);setExplode(0);if(S.body==='hidden')setBody('solid');flyTo(new V(2.6,1.7,0),new V(1.9,4.7,-6.6).sub(new V(2.6,1.7,0)).multiplyScalar(viewScale()).add(new V(2.6,1.7,0)));}setHood(on);});
+$('lightBtn').addEventListener('click',()=>{if(S.lampMode){setLamps(null);return;}if(S.flow)stopFlow();if(S.body!=='solid')setBody('solid');S.sel=null;setLamps('drive');});
+$('spinBtn').addEventListener('click',()=>{S.spin=!S.spin;$('spinBtn').setAttribute('aria-pressed',S.spin);});
+$('explode').addEventListener('input',e=>{if(S.flow)stopFlow();if(S.lampMode)setLamps(null);setHood(false);if(!S.explode&&+e.target.value>0){setView('iso');}S.explode=e.target.value/100;});
+$('explode').addEventListener('change',()=>{if(S.explode>.25){const t=new V(0,2.1,0);flyTo(t,new V(10.5,6.2,-13).sub(t).multiplyScalar(viewScale()).add(t));}});
+$('moreBtn').addEventListener('click',()=>{const o=$('tools2').classList.toggle('open');$('moreBtn').setAttribute('aria-expanded',o);});
+/* links such as /model#dpf, /model#flow-air, /model#light-def, /model#tour */
+function openHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}if(!h)return;
+  if(h==='tour')startTour();else if(h==='pretrip')startPT(0);else if(h==='lights-on')setLamps('drive');
+  else if(h.startsWith('flow-')){if(flowById(h.slice(5)))startFlow(h.slice(5));}
+  else if(h.startsWith('light-')){const i=MORE.lamps.findIndex(x=>x.id===h.slice(6));if(i>=0)openLamp(i);}
+  else if(PARTS[h]){if(S.flow)stopFlow();S.tour=null;select(h,true);}}
+addEventListener('hashchange',openHash);
+document.getElementById('engBtn').addEventListener('click',()=>{S.engCut=!S.engCut;document.getElementById('engBtn').setAttribute('aria-pressed',S.engCut);refresh();if(S.engCut){scene.updateMatrixWorld(true);flyToBox(engBox(),2.4,ENG_DIR);}});
 document.getElementById('cutBtn').addEventListener('click',()=>{const on=!S.cut;setCut(on);if(on){scene.updateMatrixWorld(true);flyToBox(cutBox(),3,BK_DIR);}});
-addEventListener('keydown',e=>{if(S.flow&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();onAct('fnext');return;}if(e.key==='ArrowLeft'){e.preventDefault();onAct('fprev');return;}}if(e.key==='Escape'&&S.sel&&document.activeElement.id!=='q'&&!(S.quiz&&!S.quiz.done)){S.sel=null;refresh();render();}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();S.tab='parts';S.sel=null;S.tour=null;if(!S.flow)refresh();render();const q=document.getElementById('q');if(q)q.focus();return;}if(S.tour&&!/INPUT/.test(document.activeElement.tagName)&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();onAct(e.key==='ArrowRight'?'tnext':'tprev');return;}if(S.flow&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();onAct('fnext');return;}if(e.key==='ArrowLeft'){e.preventDefault();onAct('fprev');return;}}if(e.key==='Escape'&&S.sel&&!S.tour&&document.activeElement.id!=='q'&&!(S.quiz&&!S.quiz.done)){S.sel=null;refresh();render();}});
 
 /* ================= Loop ================= */
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -2372,6 +2606,7 @@ const clock=new THREE.Clock();let t=0;
 function loop(){const dt=Math.min(clock.getDelta(),.05);t+=dt;
   if(fly){let k=Math.min(1,(performance.now()-fly.s)/fly.dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     controls.target.lerpVectors(fly.t0,fly.t1,k);camera.position.lerpVectors(fly.p0,fly.p1,k);if(k>=1)fly=null;}
+  if(S.spin&&!fly&&!down){const o=camera.position.clone().sub(controls.target).applyAxisAngle(UPV,-dt*.35);camera.position.copy(controls.target).add(o);}
   controls.update();
   if(hoverEv){const e=hoverEv;hoverEv=null;setHover(pick(e),e);}
   if(S.flow){tickFlow(t);if(S.flow!=='brake')fanG.rotation.x+=dt*14;
@@ -2389,12 +2624,13 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);t+=dt;
   if(S.drv&&!S.drv.done&&!S.flow){const m=S.drv.list[S.drv.i].sc.dash.mph||0;if(m)wheels.forEach(w=>w.g.rotation.z-=dt*m/18);}
   if(cutG.visible){brakeTick(t,dt);steerTick(t,dt);discTick(t,dt);}
   if(diffG.visible)diffTick(t,dt);
-  regenTick();trailerTick(dt);
+  if(engG.visible)engTick(dt);
+  regenTick();trailerTick(dt);truckTick(dt);
   if(S.pt&&S.pt.run){const r=S.pt.run,sm=SIM[r.key],u=clamp((performance.now()-r.t0)/1000/sm.dur);const st=sm.f(u);drawGauge(st);
     if(u>=1&&!r.done){r.done=true;r.res=st.res;render();}}
-  if(S.sel){const k=.7+.25*Math.sin(t*4);PARTS[S.sel].meshes.forEach(m=>m.material.emissiveIntensity=k);selGhostMat.opacity=.16+.14*(.5+.5*Math.sin(t*4));}
+  if(S.sel){const k=.3+.14*Math.sin(t*4);PARTS[S.sel].meshes.forEach(m=>m.material.emissiveIntensity=k);selGhostMat.opacity=.07+.11*(.5+.5*Math.sin(t*4));}
   renderer.render(scene,camera);updateLabels();requestAnimationFrame(loop);}
-render();refresh();loop();
+render();refresh();loop();openHash();
 })();
 </script>
 

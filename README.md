@@ -17,3 +17,11 @@ Semi truck maintenance course and fleet tools for CMJ. Live at https://fleet-pro
 Run locally: `npm start`, then open http://localhost:3000. Publish: double-click `deploy.bat`.
 
 The course is educational. A certified technician has not reviewed it yet.
+
+## 3D truck page (`/model`)
+
+- `model.html`: the 3D truck, animations and screens.
+- `course/model-kb.js`: per-part knowledge (why, warning signs, STOP notes, linked parts).
+- `course/model-more.js`: inside-the-engine parts, extra flows, dash lights, tour, quiz questions.
+- `course/links3d.js`: the "See it in 3D" links under each chapter title.
+- Direct links: `/model#dpf`, `/model#flow-air`, `/model#light-def`, `/model#tour`, `/model#pretrip`.
