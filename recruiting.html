@@ -7,7 +7,7 @@
 <meta name="description" content="The CMJ driver-recruiting playbook: scripts, pay math, objection handling, red flags, and a live-call toolkit — built to sound like dispatch, not a pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1b1d22; --ink-soft:#3d4149; --ink-mute:#6b7078;
@@ -244,6 +244,8 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
   .scrim.on{display:block}
 }
 </style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -253,18 +255,18 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
       <div class="sub">Driver Recruiting Playbook</div>
     </div>
     <nav class="nav" id="nav"></nav>
-    <a class="back" href="/onboarding">✅ Driver Onboarding SOP</a>
+    <a class="back" href="/onboarding">Driver Onboarding SOP</a>
     <a class="back" href="/" style="margin-top:8px">← Heavy-Duty Masterclass</a>
   </aside>
   <div class="scrim" id="scrim"></div>
 
   <div class="main">
     <div class="topbar">
-      <button class="btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <button class="btn menu-btn" id="menuBtn" aria-label="Menu"></button>
       <span class="ttl">CMJ Recruiter Playbook</span>
       <span class="spacer"></span>
       <span class="prog" id="prog"></span>
-      <button class="btn" id="darkBtn" aria-label="Toggle theme">🌙 Dark</button>
+      <button class="btn" id="darkBtn" aria-label="Toggle theme">Dark</button>
     </div>
     <div class="wrap" id="content">
 <section class="blk" id="principles" data-title="Overview &amp; Principles" data-grp="Foundations" data-n="01">
@@ -450,18 +452,18 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
 
   <h3>Rented vs Leased vs Financed — what's the difference?</h3>
   <div class="grid g3">
-    <div class="card"><h5>🔑 Rented</h5>
+    <div class="card"><h5>Rented</h5>
       <p><b>Like renting a bike for the day.</b> You pay to borrow the truck for a short time, then give it back. You never own it.</p>
       <p><b>Who owns it:</b> the rental company — the title stays in their name.</p>
       <p><b>Plates:</b> the truck usually already wears the rental company's plates. If you run it under your own authority, you bring the <b>rental agreement</b> and their ownership paperwork / written permission.</p>
     </div>
-    <div class="card"><h5>📄 Leased</h5>
+    <div class="card"><h5>Leased</h5>
       <p><b>"Use it now, maybe keep it later."</b> You use the truck for years and pay every month. Two kinds: <b>lease-to-own</b> (you keep it at the end) and a plain lease (you give it back).</p>
       <p><b>Who owns it:</b> the leasing company — their name is on the title until you finish.</p>
       <p><b>Plates:</b> you register it in your business name. Bring the <b>lease agreement</b> (NJ wants it notarized, at least 12 months) plus proof of who holds the title.</p>
       <p class="sub" style="color:var(--ink-mute);font-size:12px">Heads up: "leased" can also mean leasing your truck <em>onto a carrier</em> — that's about whose authority you run under, not the truck's plate. Different thing.</p>
     </div>
-    <div class="card"><h5>🏦 Financed</h5>
+    <div class="card"><h5>Financed</h5>
       <p><b>You bought it with a bank loan.</b> The truck is yours — but the bank sticks a note on it (a <b>lien</b>) that says "if he stops paying, it's ours," until the loan is done.</p>
       <p><b>Who owns it:</b> you. Your name is on the title, with the lender listed as lienholder.</p>
       <p><b>Plates:</b> register in your name. Bring the <b>original title</b> (with the lien on it), the <b>loan document</b>, and the <b>bill of sale</b>.</p>
@@ -963,7 +965,7 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
   <div class="kick">Reference</div>
   <h2 class="title">Industry Glossary</h2>
   <p class="lede">Trucking has its own language. If a driver throws a term at you and you go silent, you lose credibility.</p>
-  <input id="glosSearch" class="btn" style="width:100%;max-width:360px;padding:9px 12px;margin-bottom:6px" placeholder="🔍 Filter terms…">
+  <input id="glosSearch" class="btn" style="width:100%;max-width:360px;padding:9px 12px;margin-bottom:6px" placeholder="Filter terms…">
   <div id="glosList">
     <div class="card" data-term="bol bill of lading"><span class="code">BOL</span><br>Bill of Lading. The paperwork that travels with a load.</div>
     <div class="card" data-term="bobtail"><span class="code">Bobtail</span><br>Driving the truck without any trailer attached.</div>
@@ -1005,7 +1007,7 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
     </div>
     <div class="foot">
       © 2026 <b>CMJ Fleet</b> · Recruiter Playbook · Internal training use.
-      &nbsp;·&nbsp; <a href="https://t.me/adam_cooper" target="_blank" rel="noopener">✈ @adam_cooper</a>
+      &nbsp;·&nbsp; <a href="https://t.me/adam_cooper" target="_blank" rel="noopener">@adam_cooper</a>
     </div>
   </div>
 </div>
@@ -1078,7 +1080,7 @@ ul.dash li:before{content:"—";position:absolute;left:0;color:var(--accent)}
 
   /* ---- Dark mode ---- */
   var darkBtn=document.getElementById('darkBtn');
-  function applyTheme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'☀️ Light':'🌙 Dark';LS.set('rp_theme',t);}
+  function applyTheme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'Light':'Dark';LS.set('rp_theme',t);}
   applyTheme(LS.get('rp_theme','light'));
   darkBtn.onclick=function(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
 

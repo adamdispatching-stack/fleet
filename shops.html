@@ -7,7 +7,7 @@
 <meta name="description" content="CMJ fleet's directory of most-visited repair shops, Samsara/ELD install locations, tire shops, DOT inspection and service vendors — searchable, with directions and visit tallies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1b1d22; --ink-soft:#3d4149; --ink-mute:#6b7078;
@@ -96,31 +96,33 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--ink-mute);font-size:13px;text-align:center}
 @media(max-width:560px){.panel .g2{grid-template-columns:1fr}.wrap{padding:18px 16px 90px}}
 </style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
 <div class="topbar">
   <span class="logo">CMJ <b>Shops</b></span>
   <span class="spacer"></span>
   <a class="btn" href="/">← Masterclass</a>
-  <button class="btn" id="darkBtn">🌙 Dark</button>
+  <button class="btn" id="darkBtn">Dark</button>
 </div>
 
 <div class="wrap">
   <div class="head">
     <h1>Shops &amp; Service Directory</h1>
-    <div class="sub">The places we send trucks — dealerships, repair shops, Samsara / ELD installs, tires, DOT inspections and more. Search, get directions, and tap <b>+1</b> each time you use one to keep the most-visited on top.</div>
+    <div class="sub">Where we send trucks. Tap <b>+</b> each time you use a shop to keep it near the top.</div>
   </div>
 
   <div class="stats" id="stats"></div>
 
   <div class="toolbar">
-    <input class="search" id="search" placeholder="🔍 Search name, address, or notes…">
+    <input class="search" id="search" placeholder="Search name, address, or notes…">
     <select id="sort">
       <option value="visits">Sort: Most visited</option>
       <option value="name">Sort: Name A–Z</option>
       <option value="new">Sort: Recently added</option>
     </select>
-    <button class="btn pri" id="addBtn">＋ Add shop</button>
+    <button class="btn pri" id="addBtn">Add shop</button>
   </div>
 
   <div class="chips" id="chips"></div>
@@ -141,8 +143,8 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
       <button class="btn pri" id="saveBtn">Save shop</button>
       <button class="btn" id="cancelBtn">Cancel</button>
       <span class="spacer" style="flex:1"></span>
-      <button class="btn sm" id="exportBtn">⬇ Export list</button>
-      <button class="btn sm" id="importBtn">⬆ Import</button>
+      <button class="btn sm" id="exportBtn">Export list</button>
+      <button class="btn sm" id="importBtn">Import</button>
       <input type="file" id="importFile" accept="application/json" style="display:none">
       <button class="btn sm" id="resetBtn">↺ Reset to defaults</button>
     </div>
@@ -200,7 +202,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
   /* theme */
   var darkBtn=$('#darkBtn');
-  function theme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'☀️ Light':'🌙 Dark';LS.set(THEME,t);}
+  function theme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'Light':'Dark';LS.set(THEME,t);}
   theme(LS.get(THEME,'light'));
   darkBtn.onclick=function(){theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
 
@@ -246,14 +248,14 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
         '<div class="r1"><span class="badge '+catCls(s.cat)+'">'+esc(s.cat)+'</span>'+
         '<span class="visits"><button class="plus" title="Add a visit">+</button> <b>'+s.visits+'</b> visit'+(s.visits===1?'':'s')+'</span></div>'+
         '<h3>'+esc(s.name||s.cat)+'</h3>'+
-        '<div class="addr"><span class="pin">📍</span><span>'+esc(s.addr)+'</span></div>'+
-        (s.phone?'<div class="ph">📞 <a href="tel:'+esc(s.phone.replace(/[^0-9+]/g,''))+'">'+esc(s.phone)+'</a></div>':'')+
+        '<div class="addr"><span>'+esc(s.addr)+'</span></div>'+
+        (s.phone?'<div class="ph"><a href="tel:'+esc(s.phone.replace(/[^0-9+]/g,''))+'">'+esc(s.phone)+'</a></div>':'')+
         (s.notes?'<div class="notes">'+esc(s.notes)+'</div>':'')+
         '<div class="acts">'+
-          '<a class="btn" target="_blank" rel="noopener" href="'+mapLink(s.addr)+'">🧭 Directions</a>'+
-          '<button class="btn copy">📋 Copy</button>'+
-          '<button class="btn edit">✏️ Edit</button>'+
-          '<button class="btn del">🗑 Delete</button>'+
+          '<a class="btn" target="_blank" rel="noopener" href="'+mapLink(s.addr)+'">Directions</a>'+
+          '<button class="btn copy">Copy</button>'+
+          '<button class="btn edit">Edit</button>'+
+          '<button class="btn del">Delete</button>'+
         '</div>';
       el.querySelector('.plus').onclick=function(){s.visits++;save();render();};
       el.querySelector('.copy').onclick=function(){copy(s.addr);};

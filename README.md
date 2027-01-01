@@ -26,3 +26,9 @@ The course is educational. A certified technician has not reviewed it yet.
 - `course/model-shapes.js`: the realistic part shapes and metal surfaces.
 - `course/links3d.js`: the "See it in 3D" links under each chapter title.
 - Direct links: `/model#dpf`, `/model#flow-air`, `/model#light-def`, `/model#tour`, `/model#pretrip`.
+
+## Design
+
+- `site.css`: the look of every page (colors, type, spacing). Loaded last, so change the design here.
+- `site.js`: the menu at the top of every page and the light/dark switch. Add or rename menu links in `LINKS`.
+- One accent color (blue) for things you can press. Red, amber and green are only for warnings and results.

@@ -7,7 +7,7 @@
 <meta name="description" content="Create a ready-to-sign truck lease agreement — pick a template, fill in the details, sign, and download a PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1b1d22; --ink-soft:#3d4149; --ink-mute:#6b7078;
@@ -150,6 +150,8 @@ body.embed .previewwrap{top:14px}
   .unit{grid-template-columns:1fr 1fr}
 }
 </style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
 <div class="appbar">
@@ -160,13 +162,13 @@ body.embed .previewwrap{top:14px}
   <span class="crumb">Documents&nbsp; /&nbsp; <b>Lease Agreement</b></span>
   <span class="sp"></span>
   <span class="chip" id="savedChip">● Ready</span>
-  <button class="icbtn" id="darkBtn">🌙 Dark</button>
+  <button class="icbtn" id="darkBtn">Dark</button>
   <a class="icbtn" href="/recruiting">← Playbook</a>
 </div>
 
 <div class="page">
   <h1 class="h1">Create lease agreement</h1>
-  <div class="sub">Complete the details below, review your document, and generate a ready-to-sign PDF.</div>
+  <div class="sub">Fill in the details, check the preview, then download the PDF.</div>
 
   <div class="steps">
     <div class="step on" data-step="1"><div class="num">1</div><div class="lab">Details<small>Enter information</small></div></div>
@@ -186,18 +188,18 @@ body.embed .previewwrap{top:14px}
         <button class="nav" id="tpl_next" aria-label="Next style">▶</button>
       </div>
 
-      <div class="sechd"><span class="ic">👤</span><h3>Owner details</h3></div>
+      <div class="sechd"><span class="ic"></span><h3>Owner details</h3></div>
       <div class="g2">
         <div><label class="fld">Owner full name</label><input id="l_owner" placeholder="e.g. SAMPSON TYMEN R"></div>
         <div><label class="fld">Agreement date</label><input id="l_date" type="date"></div>
       </div>
       <label class="fld">Owner address</label><input id="l_addr" placeholder="e.g. 1255 MAGIE AVE STE 255 UNION, NJ 07083">
 
-      <div class="sechd"><span class="ic">🚚</span><h3>Equipment</h3></div>
+      <div class="sechd"><span class="ic"></span><h3>Equipment</h3></div>
       <div id="l_units"></div>
       <button class="btn wide" id="l_add" type="button">＋ Add equipment</button>
 
-      <div class="sechd"><span class="ic">✍️</span><h3>Terms &amp; signatures</h3></div>
+      <div class="sechd"><span class="ic"></span><h3>Terms &amp; signatures</h3></div>
       <div class="g2">
         <div><label class="fld">Agreement term</label><input id="l_term" value="five years"></div>
         <div><label class="fld">Notice to terminate</label><input id="l_notice" value="fifteen days"></div>
@@ -206,13 +208,13 @@ body.embed .previewwrap{top:14px}
 
       <label class="fld" style="margin-top:14px">Carrier's agent — draw or upload a signature</label>
       <canvas id="l_sig_agent" class="sigpad" aria-label="Carrier agent signature pad"></canvas>
-      <div class="sigpad-row"><span class="sigpad-hint">✍ Draw here, or</span><span style="display:flex;gap:14px"><button type="button" class="link-btn" id="l_sig_agent_up">⬆ Upload image</button><button type="button" class="link-btn" id="l_sig_agent_clr">Clear</button></span></div>
+      <div class="sigpad-row"><span class="sigpad-hint">Draw here, or</span><span style="display:flex;gap:14px"><button type="button" class="link-btn" id="l_sig_agent_up">Upload image</button><button type="button" class="link-btn" id="l_sig_agent_clr">Clear</button></span></div>
       <input type="file" id="l_sig_agent_file" accept="image/*" style="display:none">
       <div id="l_sig_agent_saved" style="font-size:11px;color:var(--green);margin-top:3px"></div>
 
       <label class="fld" style="margin-top:12px">Independent contractor — draw or upload a signature</label>
       <canvas id="l_sig_owner" class="sigpad" aria-label="Contractor signature pad"></canvas>
-      <div class="sigpad-row"><span class="sigpad-hint">✍ Draw here, or</span><span style="display:flex;gap:14px"><button type="button" class="link-btn" id="l_sig_owner_up">⬆ Upload image</button><button type="button" class="link-btn" id="l_sig_owner_clr">Clear</button></span></div>
+      <div class="sigpad-row"><span class="sigpad-hint">Draw here, or</span><span style="display:flex;gap:14px"><button type="button" class="link-btn" id="l_sig_owner_up">Upload image</button><button type="button" class="link-btn" id="l_sig_owner_clr">Clear</button></span></div>
       <input type="file" id="l_sig_owner_file" accept="image/*" style="display:none">
 
       <details class="card2"><summary>Carrier letterhead (pre-filled — tap to edit)</summary><div class="bd">
@@ -241,7 +243,7 @@ body.embed .previewwrap{top:14px}
     <span class="msg" id="l_msg"></span>
     <span class="sp"></span>
     <button class="btn" id="l_clear" type="button">Clear</button>
-    <button class="btn pri" id="l_gen">⬇ Generate PDF</button>
+    <button class="btn pri" id="l_gen">Generate PDF</button>
   </div>
 </div>
 
@@ -608,7 +610,7 @@ body.embed .previewwrap{top:14px}
   try{if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');}catch(e){}
   var LS={g:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}},s:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
   var darkBtn=document.getElementById('darkBtn');
-  function theme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'☀️ Light':'🌙 Dark';LS.s('cmj_lease_theme',t);}
+  function theme(t){document.documentElement.setAttribute('data-theme',t);darkBtn.textContent=t==='dark'?'Light':'Dark';LS.s('cmj_lease_theme',t);}
   theme(LS.g('cmj_lease_theme','light'));
   darkBtn.onclick=function(){theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
 
